@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LOVE XP</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#150d28;--c1:#231742;--c2:#33236a;--pk:#ff6fb5;--vi:#a78bfa;--tx:#f7f0ff;--mu:#a597cc}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tx);background:radial-gradient(circle at 20% 0,#3a1a6b,var(--bg) 55%) fixed;padding-bottom:90px;min-height:100vh}
+.card{background:linear-gradient(145deg,var(--c1),var(--c2));border-radius:22px;padding:15px;margin:11px 14px;box-shadow:0 8px 24px #0005;animation:in .4s both}
+@keyframes in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+h2{margin:18px 18px 4px;font-size:18px}h3{margin:0 0 10px}
+.mu{color:var(--mu)}.sm{font-size:13px;margin-top:4px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hero{text-align:center;background:linear-gradient(145deg,#4b2490,#a0348f)}
+.lvl{font-size:20px;font-weight:800;margin:6px 0}
+.bal{font-size:46px;font-weight:900;margin:2px 0 10px}.bal small{font-size:16px;font-weight:600;opacity:.8}
+.bar{height:13px;border-radius:9px;background:#0005;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--pk),#ffd1ec);transition:width .9s}
+.ico{font-size:34px;width:48px;text-align:center}.grow{flex:1;min-width:0}
+.xp{font-weight:800;color:var(--pk);white-space:nowrap}
+button{font:inherit;border:0;border-radius:14px;padding:10px 14px;color:#fff;font-weight:700;background:linear-gradient(90deg,var(--pk),var(--vi));cursor:pointer}
+button:active{transform:scale(.96)}button.g{background:#ffffff1f}button:disabled{opacity:.35}
+input{width:100%;margin:5px 0;padding:11px;border-radius:12px;border:1px solid #ffffff30;background:#0003;color:var(--tx);font:inherit}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#1d1238ee;backdrop-filter:blur(12px);padding:6px 4px calc(6px + env(safe-area-inset-bottom));border-top:1px solid #ffffff18}
+nav div{flex:1;text-align:center;font-size:11px;color:var(--mu);padding:4px 0;border-radius:12px}
+nav div b{display:block;font-size:22px;font-weight:400}nav .on{color:#fff;background:#ffffff18}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:11px 14px}.grid .card{margin:0;text-align:center}
+.off{filter:grayscale(1);opacity:.4}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:9px;background:#ffffff1f;margin-left:4px}
+.plus{color:#7dffb0;font-weight:800}.minus{color:#ff8aa0;font-weight:800}
+.float{position:fixed;left:50%;top:32%;font-size:50px;font-weight:900;color:var(--pk);text-shadow:0 0 24px var(--pk);animation:fl 1.7s forwards;pointer-events:none;z-index:9}
+@keyframes fl{0%{opacity:0;transform:translate(-50%,20px) scale(.5)}20%{opacity:1;transform:translate(-50%,0) scale(1.25)}100%{opacity:0;transform:translate(-50%,-130px)}}
+#toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:#000d;padding:11px 18px;border-radius:16px;transition:.3s;z-index:20;max-width:90%}
+#toast.show{transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;z-index:10}.ov .card{width:100%}
+label{display:block;margin:8px 0}label input{width:auto;margin-right:6px}
+</style></head><body>
+<div id="app"><div class="card">Загрузка… 💗</div></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbxXZjc8_bsFpyRsjkjuYoeI_IOrZNl2ddhTh5J-O6730ZEHG-tS38mPNxEzgi2-LTmv/exec';
+const tg=window.Telegram&&Telegram.WebApp;
+if(tg){tg.ready();tg.expand();try{tg.setHeaderColor('#150d28');tg.setBackgroundColor('#150d28')}catch(e){}}
+let S=null,tab='home',busy=false;
+const q=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const uuid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+const on=v=>v===true||String(v).toLowerCase()==='true';
+const fmt=i=>{try{return new Date(i).toLocaleString('ru',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}catch(e){return i}};
+function toast(t){const e=q('#toast');e.textContent=t;e.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',2800)}
+function ask(t,cb){tg&&tg.showConfirm?tg.showConfirm(t,ok=>ok&&cb()):confirm(t)&&cb()}
+function burst(t){const e=document.createElement('div');e.className='float';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800);try{tg.HapticFeedback.notificationOccurred('success')}catch(x){}}
+
+async function api(action,params,reqId){
+  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({initData:tg?tg.initData:'',action,params:params||{},reqId})});
+  const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data}
+async function act(action,params,msg){
+  if(busy)return;busy=true;
+  try{await api(action,params,uuid());toast(msg||'Готово ✨');await load()}catch(e){toast('⚠️ '+e.message)}
+  busy=false}
+async function load(first){
+  try{const n=await api('getState');
+    if(S&&S.player&&n.player){const d=Number(n.player.balance)-Number(S.player.balance);if(d>0)burst('+'+d+' XP')}
+    S=n;render()}
+  catch(e){if(first)q('#app').innerHTML='<div class="card">⚠️ '+esc(e.message)+'</div>';else toast('⚠️ '+e.message)}}
+
+const TYPE={task:'Задание',bonus:'Бонус',penalty:'Штраф',manual_deduction:'Списание',reward_purchase:'Награда',reward_refund:'Возврат'};
+const ST={pending:'⏳ ждёт',approved:'✓',done:'✓',refunded:'↩ возврат',rejected:'✕'};
+
+function render(){
+  const adm=S.role==='ADMIN';
+  const tabs=[['home','🏠','Главная'],['shop','🎁','Награды'],['tro','🏆','Успехи'],['his','📜','История']];
+  if(adm)tabs.push(['adm','⚙️','Админ']);
+  const pc=S.requests.filter(r=>r.status==='pending').length;
+  q('#nav').innerHTML=tabs.map(t=>`<div class="${tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}"><b>${t[1]}</b>${t[2]}${t[0]==='adm'&&pc?' ('+pc+')':''}</div>`).join('');
+  q('#app').innerHTML=!S.player?'<div class="card">Игрок не найден в таблице Users</div>':({home,shop,tro,his,adm:admin}[tab])();
+}
+
+function home(){
+  const p=S.player,L=p.level,adm=S.role==='ADMIN';
+  const left=L.next?(L.next.min-p.total_earned)+' XP до «'+esc(L.next.name)+'»':'Максимальный уровень 👑';
+  let h=`<div class="card hero"><div class="mu">${adm?'Игрок: '+esc(p.name):'Привет, '+esc(p.name)} 💗</div>
+  <div class="lvl">✨ Level ${L.level} · ${esc(L.name)}</div><div class="bal">${p.balance} <small>${esc(S.currency)}</small></div>
+  <div class="bar"><i style="width:${Math.round(L.progress*100)}%"></i></div><div class="mu sm">${left}</div><div class="mu sm">🔥 Серия: ${p.streak} дн.</div></div><h2>Задания</h2>`;
+  S.tasks.forEach(t=>{
+    const n=S.requests.filter(r=>r.type==='task'&&r.status==='pending'&&String(r.item_id)===String(t.id)).length;
+    h+=`<div class="card row"><div class="ico">${esc(t.icon)||'⭐'}</div><div class="grow"><b>${esc(t.title)}</b>${on(t.active)?'':'<span class="tag">скрыто</span>'}<div class="mu sm">${esc(t.description)}</div><div class="xp">+${t.xp} XP</div>${n?'<div class="mu sm">⏳ на проверке: '+n+'</div>':''}</div>
+    ${adm?'':`<button data-a="task" data-id="${esc(t.id)}">Готово</button>`}</div>`});
+  return h||'<div class="card">Заданий пока нет</div>'}
+
+function shop(){
+  const p=S.player,adm=S.role==='ADMIN';
+  let h=`<h2>Магазин наград</h2><div class="card row"><span class="mu">Баланс</span><span class="xp">${p.balance} XP</span></div>`;
+  S.requests.filter(r=>r.type==='reward'&&r.status==='pending').forEach(r=>h+=`<div class="card">⏳ «${esc(r.title)}» — ждёт выполнения</div>`);
+  S.rewards.forEach(r=>{
+    h+=`<div class="card">${r.image?`<img src="${esc(r.image)}" style="width:100%;border-radius:14px;margin-bottom:8px">`:''}
+    <div class="row"><div class="grow"><b>${esc(r.title)}</b>${on(r.available)?'':'<span class="tag">скрыто</span>'}<div class="mu sm">${esc(r.description)}</div><div class="xp">${r.cost} XP</div></div>
+    ${adm?'':`<button data-a="buy" data-id="${esc(r.id)}" data-n="${esc(r.title)}" data-c="${r.cost}" ${Number(p.balance)<Number(r.cost)?'disabled':''}>Обменять</button>`}</div></div>`});
+  return h}
+
+function tro(){
+  const L=S.player.level;
+  let h='<h2>Достижения</h2><div class="grid">'+S.achievements.map(a=>`<div class="card ${a.earned?'':'off'}"><div class="ico" style="width:auto;font-size:42px">${esc(a.icon)}</div><b>${esc(a.title)}</b><div class="mu sm">${esc(a.description)}</div></div>`).join('')+'</div><h2>Уровни</h2>';
+  S.levels.forEach(l=>h+=`<div class="card row ${Number(l.level)>L.level?'off':''}"><b>Level ${l.level} · ${esc(l.name)}</b><span class="mu">от ${l.min_xp} XP${Number(l.level)===L.level?' 👈':''}</span></div>`);
+  return h}
+
+function his(){
+  let h='<h2>История</h2>';
+  S.ledger.forEach(l=>{const a=Number(l.amount);
+    h+=`<div class="card row"><div class="grow"><b>${esc(l.reason)}</b><div class="mu sm">${fmt(l.ts)} · ${TYPE[l.type]||esc(l.type)}<span class="tag">${ST[l.status]||esc(l.status)}</span></div></div><span class="${a>0?'plus':'minus'}">${a>0?'+':''}${a}</span></div>`});
+  return S.ledger.length?h:h+'<div class="card">Пока пусто</div>'}
+
+function admin(){
+  const pend=S.requests.filter(r=>r.status==='pending');
+  let h='<h2>Заявки</h2>';
+  h+=pend.map(r=>`<div class="card row"><div class="grow"><b>${r.type==='task'?'📝':'🎁'} ${esc(r.title)}</b><div class="mu sm">${r.amount} XP · ${fmt(r.created_at)}</div></div><button data-a="ok" data-id="${esc(r.id)}">✓</button><button class="g" data-a="no" data-id="${esc(r.id)}">✕</button></div>`).join('')||'<div class="card mu">Новых заявок нет</div>';
+  h+=`<h2>Баллы вручную</h2><div class="card"><input id="amt" type="number" inputmode="numeric" placeholder="Сколько XP"><input id="why" placeholder="Причина (видна обоим)"><div class="row"><button data-a="adj" data-s="1">＋ Начислить</button><button class="g" data-a="adj" data-s="-1">－ Списать</button></div></div>`;
+  h+='<h2>Штрафы</h2>'+S.penalties.map(p=>`<div class="card row"><div class="grow"><b>${esc(p.title)}</b><div class="minus">−${p.xp} XP</div></div><button class="g" data-a="pen" data-id="${esc(p.id)}" data-n="${esc(p.title)}">Применить</button></div>`).join('');
+  [['Tasks','tasks','Задания','xp'],['Rewards','rewards','Награды','cost'],['Penalties','penalties','Штрафы','xp']].forEach(([sh,k,name,nk])=>{
+    h+=`<h2>${name}: правила</h2>`+S[k].map(i=>`<div class="card row"><div class="grow">${esc(i.title)} <span class="mu">${i[nk]} XP</span></div><button class="g" data-a="edit" data-sh="${sh}" data-id="${esc(i.id)}">✏️</button><button class="g" data-a="del" data-sh="${sh}" data-id="${esc(i.id)}" data-n="${esc(i.title)}">🗑</button></div>`).join('')+`<div class="card"><button data-a="edit" data-sh="${sh}" data-id="">＋ Добавить</button></div>`});
+  return h}
+
+function openForm(sh,it){
+  it=it||{};const nk=sh==='Rewards'?'cost':'xp',ak=sh==='Rewards'?'available':'active';
+  q('#modal').innerHTML=`<div class="ov"><div class="card"><h3>${it.id?'Изменить':'Добавить'}</h3>
+  <input id="f_title" placeholder="Название" value="${esc(it.title)}"><input id="f_desc" placeholder="Описание" value="${esc(it.description)}">
+  <input id="f_num" type="number" inputmode="numeric" placeholder="Количество XP" value="${esc(it[nk])}">
+  ${sh==='Tasks'?`<input id="f_icon" placeholder="Иконка (эмодзи)" value="${esc(it.icon)}">`:''}${sh==='Rewards'?`<input id="f_img" placeholder="Ссылка на картинку (необязательно)" value="${esc(it.image)}">`:''}
+  <label><input id="f_on" type="checkbox" ${it.id&&!on(it[ak])?'':'checked'}>Включено</label>
+  <div class="row"><button class="g" data-a="close">Отмена</button><button data-a="save" data-sh="${sh}" data-id="${esc(it.id||'')}">Сохранить</button></div></div></div>`}
+
+const H={
+  tab:d=>{tab=d.id;render();scrollTo(0,0)},
+  task:d=>act('submitTask',{taskId:d.id},'Отправлено на проверку 💌'),
+  buy:d=>ask('Обменять '+d.c+' XP на «'+d.n+'»?',()=>act('buyReward',{rewardId:d.id},'Заявка отправлена 🎁')),
+  ok:d=>act('approveRequest',{requestId:d.id},'Подтверждено ✅'),
+  no:d=>ask('Отклонить заявку?',()=>act('rejectRequest',{requestId:d.id},'Отклонено')),
+  adj:d=>{const a=Number(q('#amt').value),w=q('#why').value.trim();
+    if(!a||!w)return toast('Укажите число и причину');act('adjustPoints',{amount:a*Number(d.s),reason:w},'Готово ✨')},
+  pen:d=>ask('Применить штраф «'+d.n+'»? Он должен быть заранее согласован.',()=>act('applyPenalty',{penaltyId:d.id},'Штраф применён')),
+  del:d=>ask('Удалить «'+d.n+'»?',()=>act('deleteItem',{sheet:d.sh,id:d.id},'Удалено')),
+  edit:d=>{const k={Tasks:'tasks',Rewards:'rewards',Penalties:'penalties'}[d.sh];openForm(d.sh,S[k].find(x=>String(x.id)===d.id))},
+  close:()=>q('#modal').innerHTML='',
+  save:async d=>{const nk=d.sh==='Rewards'?'cost':'xp',ak=d.sh==='Rewards'?'available':'active';
+    const it={title:q('#f_title').value.trim(),description:q('#f_desc').value.trim()};
+    if(d.id)it.id=d.id;it[nk]=q('#f_num').value;it[ak]=q('#f_on').checked;
+    if(q('#f_icon'))it.icon=q('#f_icon').value.trim();if(q('#f_img'))it.image=q('#f_img').value.trim();
+    await act('saveItem',{sheet:d.sh,item:it},'Сохранено ✨');q('#modal').innerHTML=''}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&H[b.dataset.a])H[b.dataset.a](b.dataset)});
+setInterval(()=>{const t=document.activeElement&&document.activeElement.tagName;if(!busy&&!q('#modal').innerHTML&&t!=='INPUT'&&!document.hidden)load()},30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!q('#modal').innerHTML)load()});
+load(true);
+</script></body></html>
