@@ -383,8 +383,10 @@ let PREV=null,PVD={day:12,h:12},PVT=0,MIC=null,BLOWN=false;const BD=()=>PREV||S.
 function showBubble(txt,host){host=host||q('.gbox');if(!host)return;const old=host.querySelector('.bub');if(old)old.remove();const el=document.createElement('div');el.className='bub';el.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';host.appendChild(el);const m=String(txt||'…').trim();
   if(m==='…'||m==='...'){setTimeout(()=>el.remove(),2400);return}
   setTimeout(()=>{el.textContent=m},1000);setTimeout(()=>el.remove(),5200)}
+let WSEC=false;
 function openCake(){const b=BD();if(!b)return;
-  q('#modal').innerHTML=`<div class="ov"><div class="card cks"><div class="row"><h3>🎂 ${esc((b.cake||{}).title||'С днём рождения!')}</h3><button class="g" data-a="close">✕</button></div><div class="ckbig">${cakeHtml(false)}</div><p class="ckt">${esc((b.cake||{}).text||'Загадай желание и задуй свечи.')}</p><button data-a="blowmic" style="width:100%">🎤 Подуть в микрофон</button><button class="g" id="holdbtn" style="margin-top:10px;width:100%">…или нажми и держи 2 секунды</button></div></div>`;
+  q('#modal').innerHTML=`<div class="ov"><div class="card cks"><div class="row"><h3>🎂 ${esc((b.cake||{}).title||'С днём рождения!')}</h3><button class="g" data-a="close">✕</button></div><div class="ckbig">${cakeHtml(false)}</div><p class="ckt">${esc((b.cake||{}).text||'Загадай желание и задуй свечи.')}</p><textarea id="wishtxt" maxlength="500" rows="3" placeholder="Твоё желание… (можно не писать)" style="width:100%;margin:0 0 8px;padding:11px;border-radius:12px;border:1px solid #ffffff30;background:#0003;color:var(--tx);font:inherit;resize:none"></textarea><button class="g" id="wishsec" style="width:100%;margin-bottom:14px">🤫 Оставлю в тайне</button><button data-a="blowmic" style="width:100%">🎤 Подуть в микрофон</button><button class="g" id="holdbtn" style="margin-top:10px;width:100%">…или нажми и держи 2 секунды</button></div></div>`;
+  WSEC=false;const wt=q('#wishtxt'),ws=q('#wishsec');ws.onclick=()=>{WSEC=!WSEC;wt.disabled=WSEC;if(WSEC)wt.value='';wt.placeholder=WSEC?'Желание останется только твоим 🤫':'Твоё желание… (можно не писать)';ws.textContent=WSEC?'✍️ Лучше напишу':'🤫 Оставлю в тайне'};
   const hb=q('#holdbtn');let t=0;hb.onpointerdown=()=>{hb.classList.add('hold');t=setTimeout(blowOut,1800)};hb.onpointerup=hb.onpointerleave=()=>{clearTimeout(t);hb.classList.remove('hold')}}
 async function startBlow(){try{const st=await navigator.mediaDevices.getUserMedia({audio:true}),ac=new (window.AudioContext||window.webkitAudioContext)(),an=ac.createAnalyser();an.fftSize=512;ac.createMediaStreamSource(st).connect(an);MIC={st,ac};
   const d=new Uint8Array(an.fftSize);let loud=0;toast('Дуй на микрофон 🌬️');
@@ -394,7 +396,7 @@ function stopMic(){if(MIC){try{MIC.st.getTracks().forEach(t=>t.stop());MIC.ac.cl
 function blowOut(){if(BLOWN)return;const c=q('.ckbig .cake');if(!c)return;BLOWN=true;stopMic();const us=[...c.querySelectorAll('.ckc u')];
   us.forEach((u,i)=>setTimeout(()=>{u.style.display='none';c.querySelector('.ckc').insertAdjacentHTML('beforeend','<s class="smk" style="left:'+(14+i*18)+'%"></s>')},i*180));
   setTimeout(()=>{confetti();try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}},1000);
-  if(!(PREV&&PREV.preview))act('blowCandles',{},null,()=>{if(S.birthday)S.birthday.blown=true});
+  if(!(PREV&&PREV.preview))act('blowCandles',{wish:(q('#wishtxt')||{}).value||'',secret:WSEC},null,()=>{if(S.birthday)S.birthday.blown=true});
   setTimeout(()=>{BLOWN=false;openBday(true)},2600)}
 function pvRender(){PVD.day=Number(q('#pvd').value);PVD.h=Number(q('#pvh').value);const tm={m:12,d:PVD.day>15?20:PVD.day,h:PVD.h},her=Object.assign({},S.partner,{mood:'calm',mood_ts:''});
   q('#pvroom').innerHTML=`<div class="card catbox pvr" style="margin:0;min-height:300px">${bdLayer(tm)}${catSVG(her,'pr',PVD.day>=15)}</div>`;
