@@ -75,6 +75,12 @@ img.cat{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .gbox.s2{animation:rustle 3.2s ease-in-out infinite}@keyframes rustle{0%,70%,100%{transform:none}74%{transform:rotate(-5deg)}78%{transform:rotate(5deg)}82%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}}
 .gbox.s3{animation:bob 3.6s ease-in-out infinite}
 .gbox.tap{animation:tapb .5s}@keyframes tapb{30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.94) rotate(4deg)}}
+.gbox.t1{animation:t1k .5s}@keyframes t1k{40%{transform:scale(1.08)}}
+.gbox.t2{animation:t2k .6s}@keyframes t2k{20%{transform:rotate(-9deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(4deg)}}
+.gbox.t3{animation:t3k .8s}@keyframes t3k{10%{transform:translate(-5px,2px) rotate(-10deg) scale(1.1)}20%{transform:translate(6px,-3px) rotate(9deg)}30%{transform:translate(-6px,2px) rotate(-8deg) scale(1.08)}45%{transform:translate(5px,-2px) rotate(7deg)}60%{transform:translate(-3px,1px) rotate(-4deg)}80%{transform:translate(2px,0) rotate(2deg)}100%{transform:none}}
+.gbox.tw{animation:twk .9s}@keyframes twk{15%{transform:rotate(-6deg) translateY(-3px)}30%{transform:rotate(6deg)}45%{transform:rotate(-4deg)}60%{transform:rotate(3deg)}100%{transform:none}}
+.bxwrap.gl::before{content:'';position:absolute;left:-14px;right:-14px;bottom:-8px;height:60px;border-radius:50%;background:radial-gradient(closest-side,#ff4fa099,transparent);animation:glp 2.6s ease-in-out infinite;z-index:-1;pointer-events:none}@keyframes glp{50%{opacity:.25;transform:scale(1.25)}}
+.bxe{position:absolute;left:50%;margin-left:-13px;bottom:40px;width:26px;height:6px;display:flex;justify-content:space-between;opacity:0;animation:peek 11s infinite;z-index:2;pointer-events:none}.bxe i{width:7px;height:6px;border-radius:50%;background:#ffe27a;box-shadow:0 0 6px 2px #ffd36b}@keyframes peek{0%,60%{opacity:0;transform:scaleY(1)}63%{opacity:1}68%{transform:scaleY(.1)}71%{transform:scaleY(1)}82%{opacity:1}85%,100%{opacity:0}}
 .gbear{position:absolute;right:3%;bottom:44px;width:66px;z-index:3;cursor:default}.gbear[data-st="5"]{cursor:pointer}.gbear svg{display:block;overflow:visible}.gbear.tw{animation:btw .9s}@keyframes btw{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}100%{transform:none}}.zp{animation:zpg 1.4s ease-in-out infinite}@keyframes zpg{50%{opacity:.3}}
 .gbox .bl{position:absolute;bottom:62px;pointer-events:none}.gbox .sp{position:absolute;font-size:16px;animation:tw 2s infinite;pointer-events:none}
 @keyframes gf{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}
@@ -351,6 +357,7 @@ const BX={
  garland(){const f=[[20,'#ff7fb5',14],[55,'#ffd36b',21],[90,'#8fd3ff',24],[125,'#b79cff',20],[160,'#ff7fb5',15],[195,'#ffd36b',16],[230,'#8fd3ff',17],[265,'#b79cff',14]];
   return `<svg class="bd-garl" viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M0 4Q75 34 150 12T300 6" fill="none" stroke="#e9d5ff" stroke-width="1.6"/>${f.map(([x,c,y])=>`<path d="M${x-10} ${y}L${x+10} ${y}L${x} ${y+17}Z" fill="${c}"/>`).join('')}</svg>`}
 };
+function boxInner(p){const lift=Math.max(0,(p-.72)/.28)*13;return `<div class="bxwrap ${p>.6?'wig':''} ${p>=.3?'gl':''}" style="--p:${p.toFixed(3)};--lift:${lift.toFixed(1)}"><div class="bxg"></div><div class="bxl"></div><div class="bxb"><i class="bxp"></i><i class="bxt"></i><i class="bxr"></i></div><div class="bxw">🎀</div>${p>=.3?'<div class="bxe"><i></i><i></i></div>':''}</div>`}
 function cakeHtml(out){return `<div class="cake ${out?'out':''}"><div class="ckc">${[0,1,2,3,4].map(i=>`<i style="left:${14+i*18}%"><u style="animation-delay:${i*.17}s"></u></i>`).join('')}</div><div class="ck2"></div><div class="ck1"></div><div class="ckp"></div></div>`}
 function bdLayer(tm){const b=bdInfo(tm);if(!b)return'';const f=b.f,ph=b.phase,late=ph==='day'||ph==='after',eve=ph==='eve';let o='';const fi=x=>`<div class="fi">${x}</div>`;
   if(late||(eve&&f>=.25))o+=fi(`<div class="bd-lights">${Array.from({length:14},(_,i)=>`<i style="left:${4+i*7}%;color:${['#ffd36b','#ff7fb5','#8fd3ff','#b79cff'][i%4]};background:currentColor;animation-delay:${(i%5)*.36}s"></i>`).join('')}</div>`);
@@ -359,6 +366,7 @@ function bdLayer(tm){const b=bdInfo(tm);if(!b)return'';const f=b.f,ph=b.phase,la
   if(late||(eve&&f>=.75))o+=fi(`<div class="bd-gifts">${BX.gifts()}</div>`);
   if(late||(eve&&f>=.92))o+=fi(`<div class="bd-conf">${Array.from({length:16},(_,i)=>`<b style="left:${(i*37)%96}%;background:${['#ff7fb5','#ffd36b','#8fd3ff','#b79cff'][i%4]};animation-delay:${(i%7)*.8}s;animation-duration:${5+(i%4)}s"></b>`).join('')}</div>`);
   if(late){const out=!tm&&S&&S.birthday&&S.birthday.blown;o+=`<div class="gbox" data-a="gbox">${cakeHtml(out)}</div>`+bearHtml((tm&&PREV)?PREV:(S&&S.birthday))}
+  else{const pr=ph==='eve'?.45+.5*f:(b.stage===1?0:b.stage===2?.2:.3);o+=`<div class="gbox" data-a="gbox" data-st="${b.stage}">${boxInner(pr)}</div>`}
   return o}
 
 const banner=()=>'<div class="ban">AEGIS ГОЛУБОЙ<small>♥ LOVE XP ♥</small></div>';
@@ -440,8 +448,20 @@ function showNote(n){q('#modal').innerHTML=`<div class="ov"><div class="card cks
 function openZip(){const b=S.birthday;if(!b||!b.bear)return;if(b.bear.opened&&b.bear.note)return showNote(b.bear.note);
  q('#modal').innerHTML=`<div class="ov"><div class="card cks"><div class="row"><h3>🧸</h3><button class="g" data-a="close">✕</button></div><div class="ckbig" style="padding:6px 0 14px">${bearSVG(b.bear.skin,5,150)}</div><p class="ckt">Потяни молнию</p><input id="zipr" type="range" min="0" max="100" value="0" style="width:100%"></div></div>`;
  const z=q('#zipr');z.onchange=async()=>{if(Number(z.value)<95){z.value=0;return}z.disabled=true;try{const r=await api('openBear',{},uuid());b.bear.opened=true;b.bear.note=r.note;showNote(r.note);try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}}catch(e){toast('⚠️ '+e.message);z.value=0;z.disabled=false}}}
-function idleBear(){const bb=q('.gbear');if(bb&&!document.hidden&&Number(bb.dataset.st)>=4&&Math.random()<.5){bb.classList.remove('tw');void bb.offsetWidth;bb.classList.add('tw');setTimeout(()=>bb.classList.remove('tw'),1000)}setTimeout(idleBear,5000+Math.random()*9000)}
-setTimeout(idleBear,6000);
+let TAPS=[],LASTMSG='';
+function scramble(el,m){const G='█▒░#@$&*!?%',A=Array.from(m),t0=Date.now(),D=650;(function f(){if(!el.isConnected)return;const k=Math.min(1,(Date.now()-t0)/D),n=Math.floor(A.length*k);let o=A.slice(0,n).join('');for(let i=n;i<A.length;i++)o+=A[i]===' '?' ':G[Math.floor(Math.random()*G.length)];el.textContent=o;if(k<1)requestAnimationFrame(f);else el.textContent=m})()}
+function showBubble(txt,host,st){host=host||q('.gbox');if(!host)return;const old=host.querySelector('.bub');if(old)old.remove();const el=document.createElement('div');el.className='bub';el.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';host.appendChild(el);const m=String(txt||'…').trim();
+  if(m==='…'||m==='...'){setTimeout(()=>el.remove(),2400);return}
+  setTimeout(()=>{if(!el.isConnected)return;if(st>=2)scramble(el,m);else el.textContent=m},1000);
+  setTimeout(()=>el.remove(),1000+Math.max(3200,m.length*95)+(st>=2?700:0))}
+
+
+function boxFx(host,lv){const h=host||q('.gbox');if(!h)return;['t1','t2','t3'].forEach(c=>h.classList.remove(c));void h.offsetWidth;const c='t'+lv;h.classList.add(c);setTimeout(()=>h.classList.remove(c),900);try{tg.HapticFeedback.impactOccurred(lv>=3?'heavy':'light')}catch(e){}}
+function idleBox(){const h=q('.gbox');if(h&&h.querySelector('.bxwrap')&&!document.hidden&&Number(h.dataset.st)>=2&&Math.random()<.6){h.classList.remove('tw');void h.offsetWidth;h.classList.add('tw');setTimeout(()=>h.classList.remove('tw'),1000)}const bb=q('.gbear');if(bb&&!document.hidden&&Number(bb.dataset.st)>=4&&Math.random()<.5){bb.classList.remove('tw');void bb.offsetWidth;bb.classList.add('tw');setTimeout(()=>bb.classList.remove('tw'),1000)}
+  setTimeout(idleBox,5000+Math.random()*9000)}
+setTimeout(idleBox,6000);
+let TAPN=0,TAPT=0;
+function countTap(){TAPN++;clearTimeout(TAPT);TAPT=setTimeout(()=>{const n=TAPN;TAPN=0;if(n>0)api('boxTaps',{n:Math.min(n,30)},uuid()).catch(()=>{})},4000)}
 let WSEC=false;
 function openCake(){const b=BD();if(!b)return;
   q('#modal').innerHTML=`<div class="ov"><div class="card cks"><div class="row"><h3>🎂 ${esc((b.cake||{}).title||'С днём рождения!')}</h3><button class="g" data-a="close">✕</button></div><div class="ckbig">${cakeHtml(false)}</div><p class="ckt">${esc((b.cake||{}).text||'Загадай желание и задуй свечи.')}</p><textarea id="wishtxt" maxlength="500" rows="3" placeholder="Твоё желание… (можно не писать)" style="width:100%;margin:0 0 8px;padding:11px;border-radius:12px;border:1px solid #ffffff30;background:#0003;color:var(--tx);font:inherit;resize:none"></textarea><button class="g" id="wishsec" style="width:100%;margin-bottom:14px">🤫 Оставлю в тайне</button><button data-a="blowmic" style="width:100%">🎤 Подуть в микрофон</button><button class="g" id="holdbtn" style="margin-top:10px;width:100%">…или нажми и держи 2 секунды</button></div></div>`;
@@ -461,7 +481,7 @@ function pvRender(nf){PVD.day=Number(q('#pvd').value);PVD.h=Number(q('#pvh').val
   q('#pvroom').innerHTML=`<div class="card catbox pvr" style="margin:0;min-height:300px">${bdLayer(tm)}${catSVG(her,'pr',PVD.day>=15)}</div>`;
   q('#pvlbl').textContent='Декабрь, '+(PVD.day>15?PVD.day+', после дня рождения':PVD.day+(PVD.day===14?', '+PVD.h+':00 МСК':''));bind3d();
   if(nf===true)return;clearTimeout(PVT);PVT=setTimeout(async()=>{try{PREV=await api('bdayPreview',{day:PVD.day});if(PREV&&PREV.bear&&q('#pvroom'))pvRender(true)}catch(e){}},250)}
-function previewRoom(){q('#modal').innerHTML=`<div class="ov"><div class="card"><div class="row"><h3>🎛 Её комната</h3><button class="g" data-a="close">✕</button></div><div id="pvroom"></div><div class="mu sm" id="pvlbl" style="text-align:center;margin-top:6px"></div><input id="pvd" type="range" min="1" max="31" value="${PVD.day}" style="margin-top:8px"><input id="pvh" type="range" min="0" max="23" value="${PVD.h}"><div class="mu sm">Верхний ползунок: день декабря (с 16-го: после дня рождения, видно мишку по дням), нижний: час по Москве (важен для 14-го: украшения появляются постепенно).</div><div class="row" style="margin-top:8px"><button class="g" data-a="close">Закрыть</button><button data-a="pvblow">Показать торт</button></div></div></div>`;
+function previewRoom(){q('#modal').innerHTML=`<div class="ov"><div class="card"><div class="row"><h3>🎛 Её комната</h3><button class="g" data-a="close">✕</button></div><div id="pvroom"></div><div class="mu sm" id="pvlbl" style="text-align:center;margin-top:6px"></div><input id="pvd" type="range" min="1" max="31" value="${PVD.day}" style="margin-top:8px"><input id="pvh" type="range" min="0" max="23" value="${PVD.h}"><div class="mu sm">Верхний ползунок: день декабря (с 16-го: после дня рождения, видно мишку по дням), нижний: час по Москве (важен для 14-го). Нажмите на коробку, чтобы увидеть её реакцию.</div><div class="row" style="margin-top:8px"><button class="g" data-a="close">Закрыть</button><button data-a="pvblow">Показать торт</button></div></div></div>`;
   q('#pvd').oninput=q('#pvh').oninput=pvRender;pvRender()}
 function openBday(noFx){const b=BD();if(!b||!b.wishes)return;const s=b.stats||{};
   q('#modal').innerHTML=`<div class="ov bdv"><div class="card bds"><div class="row"><h3>🎂 С днём рождения!</h3><button class="g" data-a="close">✕</button></div><div class="ltr"><b>${esc(b.letter.title)}</b><p>${esc(b.letter.text).replace(/\n/g,'<br>')}</p></div><h3>🌟 Золотые желания</h3>${b.wishes.map(w=>`<div class="card row wish ${w.used?'off':''}"><div class="grow"><b>${esc(w.icon)} ${esc(w.title)}</b><div class="mu sm">${esc(w.text)}</div></div><button data-a="wish" data-n="${w.n}" ${w.used?'disabled':''}>${w.used?'Использовано':'Хочу!'}</button></div>`).join('')}<h3>📊 Твой год в цифрах</h3><div class="stats"><div><b>${s.earned}</b>XP заработано</div><div><b>${s.tasks}</b>заданий</div><div><b>${s.rewards}</b>наград</div><div><b>${s.days}</b>дней вместе в приложении</div><div><b>${s.pets}</b>поглаживаний кота</div><div><b>${esc(s.level)}</b>твой уровень</div></div>${PREV?'<div class="mu sm">Предпросмотр: так это видит она</div>':''}</div></div>`;
@@ -504,7 +524,11 @@ const H={
   savebear:()=>{const k=q('#b_skin').value;act('setBear',{skin:k},'Мишка переодет 🧸',()=>{S.birthday.bear.skin=k})},
   gbox:(d,e)=>{const host=e&&e.target.closest('.gbox'),inPv=!!q('#pvroom'),tm=inPv?{m:12,d:PVD.day>15?20:PVD.day,h:PVD.h}:undefined,info=bdInfo(tm);if(!info)return;const b=inPv?PREV:S.birthday;
     if(info.phase==='day'||info.phase==='after'){if(inPv)return toast('Торт смотрите кнопкой ниже');return b&&b.blown?openBday():openCake()}
-  },
+    const L=(b&&b.boxMsgs&&b.boxMsgs.length)?b.boxMsgs:[(b&&b.boxMsg)||'…'],st=info.stage,now=Date.now();
+    TAPS=TAPS.filter(t=>now-t<4000);TAPS.push(now);let m,lv=st>=3?3:st;
+    if(st>=2&&TAPS.length>=6){m='ХВАТИТ ТЫКАТЬ, &#$*@!';TAPS=[];lv=3}
+    else{let k=0;if(L.length>1){do{k=Math.floor(Math.random()*L.length)}while(L[k]===LASTMSG)}m=L[k];LASTMSG=m}
+    boxFx(host,lv);showBubble(m,host,st);if(!inPv&&S&&String(S.me.tg_id)===String(S.bdayId))countTap()},
   blowmic:()=>startBlow(),wish:d=>useWishUI(d),pvroom:()=>previewRoom(),
   pvblow:async()=>{try{PREV=await api('bdayPreview',{day:15})}catch(e){return toast('⚠️ '+e.message)}openCake()},
   save:d=>{const nk=d.sh==='Rewards'?'cost':'xp',ak=d.sh==='Rewards'?'available':'active';
