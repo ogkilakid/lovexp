@@ -75,6 +75,7 @@ img.cat{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .gbox.s2{animation:rustle 3.2s ease-in-out infinite}@keyframes rustle{0%,70%,100%{transform:none}74%{transform:rotate(-5deg)}78%{transform:rotate(5deg)}82%{transform:rotate(-4deg)}86%{transform:rotate(3deg)}}
 .gbox.s3{animation:bob 3.6s ease-in-out infinite}
 .gbox.tap{animation:tapb .5s}@keyframes tapb{30%{transform:scale(1.18) rotate(-6deg)}60%{transform:scale(.94) rotate(4deg)}}
+.gbear{position:absolute;right:3%;bottom:44px;width:66px;z-index:3;cursor:default}.gbear[data-st="5"]{cursor:pointer}.gbear svg{display:block;overflow:visible}.gbear.tw{animation:btw .9s}@keyframes btw{20%{transform:rotate(-4deg)}40%{transform:rotate(4deg)}60%{transform:rotate(-2deg)}100%{transform:none}}.zp{animation:zpg 1.4s ease-in-out infinite}@keyframes zpg{50%{opacity:.3}}
 .gbox .bl{position:absolute;bottom:62px;pointer-events:none}.gbox .sp{position:absolute;font-size:16px;animation:tw 2s infinite;pointer-events:none}
 @keyframes gf{0%,100%{transform:rotate(-2deg) translateY(0)}50%{transform:rotate(2deg) translateY(-4px)}}
 .bd{text-align:center;cursor:pointer;background:linear-gradient(145deg,#3d1d6e,#7a2b8f)}.gift{position:relative;width:104px;height:104px;margin:4px auto;animation:gf 2.6s ease-in-out infinite;filter:drop-shadow(0 0 18px #ff6fb599)}
@@ -107,13 +108,13 @@ img.cat{object-fit:contain;-webkit-user-drag:none;user-select:none}
 @keyframes flk{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.9,1.2) rotate(4deg)}}.cake.out .ckc u{display:none}
 .smk{position:absolute;bottom:20px;width:8px;height:8px;margin-left:-4px;border-radius:50%;background:#ffffff88;animation:smk 1.6s ease-out forwards}@keyframes smk{to{transform:translateY(-34px) scale(2.4);opacity:0}}
 .cks{text-align:center}.ckbig{display:flex;justify-content:center;padding:30px 0 10px}.ckbig .cake{transform:scale(1.9);transform-origin:50% 100%;margin:20px 0 10px}.ckt{font-size:17px;margin:8px 0 14px}#holdbtn.hold{background:linear-gradient(90deg,#ffd36b,#ff7fb5);color:#2a1a55}
-.bub{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);background:#fff;color:#2a1a55;padding:6px 11px;border-radius:12px;font-size:13px;white-space:nowrap;box-shadow:0 4px 10px #0006;z-index:8;animation:fiin .3s ease both}.bub::after{content:'';position:absolute;left:50%;bottom:-5px;margin-left:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
+.bub{position:absolute;right:-6px;bottom:84px;width:max-content;max-width:min(220px,66vw);text-align:center;line-height:1.3;background:#fff;color:#2a1a55;padding:6px 11px;border-radius:12px;font-size:13px;box-shadow:0 4px 10px #0006;z-index:8;animation:fiin .3s ease both}.bub::after{content:'';position:absolute;right:34px;bottom:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
 .dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#7a63b8;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes dt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
 </style></head><body>
 <div id="app"><div class="card">Загрузка… 💗</div></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
 <script>
 const CAT_FS=`precision highp float;
-uniform vec2 uRes;uniform float uTime,uMood,uBlink,uBounce,uBlack,uTilt,uEar,uWag,uYawn;uniform vec2 uLook;uniform float uGlasses,uHat;uniform vec3 uAlb;
+uniform vec2 uRes;uniform float uTime,uMood,uBlink,uBounce,uBlack,uTilt,uEar,uWag,uYawn;uniform vec2 uLook;uniform float uGlasses,uHat,uCrown,uTeddy,uGold;uniform vec3 uAlb;
 const float HS=1.3;
 bool is(float k){return abs(uMood-k)<.5;}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
@@ -163,13 +164,25 @@ vec2 map(vec3 p){
  vec2 r=vec2(d,1.);r=U(r,vec2(eyes*HS,2.));r=U(r,vec2(nose*HS,3.));r=U(r,vec2(brow*HS,4.));r=U(r,vec2(mouth*HS,5.));r=U(r,vec2(tear*HS,6.));
  if(uGlasses>.5){float gr=1e5;for(int i=0;i<2;i++){float sg=float(i)*2.-1.;vec3 c=h-vec3(sg*.27,-.01,.545);vec2 qq=vec2(length(c.xy)-.235,c.z);gr=min(gr,length(qq)-.024);gr=min(gr,sdCap(h,vec3(sg*.47,.03,.53),vec3(sg*.63,.07,.2),.018));}gr=min(gr,sdCap(h,vec3(-.045,.05,.56),vec3(.045,.05,.56),.02));r=U(r,vec2(gr*HS,7.));}
  if(uHat>.5){float hd=sdRC(h,vec3(.0,.5,.0),vec3(.06,1.06,.0),.2,.03);hd=min(hd,sdE(h-vec3(.06,1.08,.0),vec3(.07,.07,.07)));r=U(r,vec2(hd*HS,8.));}
+ if(uCrown>.5){float rg=abs(length(vec2(h.x/.42,h.z/.36))-1.)*.34-.03;r=U(r,vec2(max(rg,abs(h.y-.56)-.1)*HS,9.));
+  for(int i=0;i<5;i++){float cx=-.34+.17*float(i);float cz=.36*sqrt(max(0.,1.-(cx/.42)*(cx/.42)));float tp=i==2?.86:(i==1||i==3?.8:.74);
+   r=U(r,vec2(sdRC(h,vec3(cx,.6,cz),vec3(cx,tp,cz),.09,.018)*HS,9.));}
+  r=U(r,vec2(sdE(h-vec3(0.,.56,.37),vec3(.05,.05,.035))*HS,10.));}
+ if(uTeddy>.5){vec3 tq=(q-vec3(0.,-.62,.62))/1.45;float tb=sdE(tq,vec3(.13,.15,.1));
+  tb=smin(tb,sdE(tq-vec3(0.,.19,.015),vec3(.105,.095,.095)),.05);
+  tb=min(tb,sdE(tq-vec3(.075,.28,0.),vec3(.04,.04,.03)));tb=min(tb,sdE(tq-vec3(-.075,.28,0.),vec3(.04,.04,.03)));
+  tb=smin(tb,sdCap(tq,vec3(.1,.07,.03),vec3(.2,-.04,.09),.04),.03);tb=smin(tb,sdCap(tq,vec3(-.1,.07,.03),vec3(-.2,-.04,.09),.04),.03);
+  tb=min(tb,sdE(tq-vec3(.085,-.12,.04),vec3(.055,.05,.06)));tb=min(tb,sdE(tq-vec3(-.085,-.12,.04),vec3(.055,.05,.06)));
+  r=U(r,vec2(tb*1.45,11.));
+  float tf=min(sdE(tq-vec3(.04,.2,.093),vec3(.016,.016,.012)),sdE(tq-vec3(-.04,.2,.093),vec3(.016,.016,.012)));tf=min(tf,sdE(tq-vec3(0.,.175,.1),vec3(.024,.017,.016)));
+  r=U(r,vec2(tf*1.45,12.));}
  return r;}
 vec3 nrm(vec3 p){vec2 e=vec2(.0012,0.);return normalize(vec3(map(p+e.xyy).x-map(p-e.xyy).x,map(p+e.yxy).x-map(p-e.yxy).x,map(p+e.yyx).x-map(p-e.yyx).x));}
 float ao(vec3 p,vec3 n){float o=0.,s=1.;for(int i=1;i<=5;i++){float h=.03+.1*float(i);o+=(h-map(p+n*h).x)*s;s*=.72;}return clamp(1.-1.15*o,0.,1.);}
 float shadow(vec3 p,vec3 l){float res=1.,t=.04;for(int i=0;i<22;i++){float h=map(p+l*t).x;res=min(res,9.*h/t);t+=clamp(h,.03,.25);if(res<.02||t>3.)break;}return clamp(res,0.,1.);}
 vec3 shade(vec3 p,vec3 n,vec3 rd,float m){
  vec3 h=headL(p)/HS;float sx=h.x<0.?-1.:1.;
- vec3 col=uAlb;float gloss=.08,spw=24.;
+ vec3 col=uAlb;float gloss=.08,spw=24.;if(uGold>.5){gloss=.55;spw=40.;}
  if(m<1.5){float bl=0.;float cb=(is(3.)||is(2.)?.85:.18)*(uBlack>.5?.25:1.);bl=cb*exp(-d2((vec3(abs(h.x),h.y,h.z)-vec3(.42,-.1,.36))*vec3(1.1,1.5,1.))*14.);col=mix(col,vec3(1.,.52,.68),bl);if(is(4.)){float rd=(smoothstep(-.15,.55,h.y)*.3+.1)*smoothstep(-.8,-.2,h.y);col=mix(col,uBlack>.5?vec3(.5,.06,.07):vec3(1.,.4,.36),rd*(uBlack>.5?.5:1.));}
    vec3 ear=vec3(abs(h.x),h.y,h.z)-vec3(.5,.5,.1);float ei=exp(-d2(ear*vec3(3.,1.5,2.5))*5.);col=mix(col,mix(vec3(1.,.72,.8),uAlb,uBlack*.5),ei*.7);}
  else if(m<2.5){vec3 e=h-vec3(sx*.27,-.02,is(1.)||is(6.)?.43:(is(2.)?.47:.41))-vec3(uLook*vec2(.045,.03),0.);gloss=1.;spw=120.;
@@ -180,6 +193,10 @@ vec3 shade(vec3 p,vec3 n,vec3 rd,float m){
  else if(m<3.5){col=vec3(1.,.6,.68);gloss=.4;}
  else if(m<4.5){col=uBlack>.5?vec3(.55,.52,.7):vec3(.5,.45,.5);}
  else if(m<5.5){col=uBlack>.5?vec3(1.,.62,.72):vec3(.33,.08,.13);}
+ else if(m>11.5){col=vec3(.1,.06,.05);gloss=.8;spw=60.;}
+ else if(m>10.5){col=vec3(.64,.4,.22);gloss=.12;}
+ else if(m>9.5){col=vec3(1.,.25,.5);gloss=1.;spw=90.;}
+ else if(m>8.5){col=vec3(1.,.8,.28);gloss=.85;spw=55.;}
  else if(m>7.5){float st=step(.5,fract(h.y*7.-h.x*2.));col=h.y>1.04?vec3(1.):mix(vec3(1.,.38,.62),vec3(1.,.86,.3),st);gloss=.35;spw=40.;}
  else if(m>6.5){col=uBlack>.5?vec3(.85,.82,.95):vec3(.06,.05,.08);gloss=.7;spw=60.;}
  else{col=vec3(.55,.82,1.);gloss=1.;spw=80.;}
@@ -211,11 +228,11 @@ const CAT3D={gl:null,cv:null,pr:null,u:{},init(S){const cv=this.cv=document.crea
   const v=sh(gl.VERTEX_SHADER,CAT_VS),f=sh(gl.FRAGMENT_SHADER,CAT_FS);if(!v||!f)return false;
   const pr=this.pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  for(const n of ['uRes','uTime','uMood','uBlink','uBounce','uBlack','uTilt','uAlb','uEar','uWag','uYawn','uLook','uGlasses','uHat'])this.u[n]=gl.getUniformLocation(pr,n);return true},
- ALB:{white:[.93,.92,.96],black:[.05,.045,.07],cream:[.95,.84,.66],pink:[.98,.7,.82],gray:[.62,.64,.72],ginger:[.93,.56,.28]},
+  for(const n of ['uRes','uTime','uMood','uBlink','uBounce','uBlack','uTilt','uAlb','uEar','uWag','uYawn','uLook','uGlasses','uHat','uCrown','uTeddy','uGold'])this.u[n]=gl.getUniformLocation(pr,n);return true},
+ ALB:{gold:[.96,.78,.3],white:[.93,.92,.96],black:[.05,.045,.07],cream:[.95,.84,.66],pink:[.98,.7,.82],gray:[.62,.64,.72],ginger:[.93,.56,.28]},
  MOODS:{calm:0,joy:1,love:2,shy:3,anger:4,sad:5,sleep:6},
  draw(target,o){const gl=this.gl,u=this.u,S=this.cv.width;gl.viewport(0,0,S,S);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform2f(u.uRes,S,S);gl.uniform1f(u.uTime,o.time||0);gl.uniform1f(u.uMood,this.MOODS[o.mood]||0);gl.uniform1f(u.uBlink,o.blink||0);gl.uniform1f(u.uBounce,o.bounce||0);gl.uniform1f(u.uTilt,o.tilt||0);gl.uniform1f(u.uGlasses,o.extra==='glasses'?1:0);gl.uniform1f(u.uHat,o.party?1:0);gl.uniform1f(u.uEar,o.ear||0);gl.uniform1f(u.uWag,o.wag||0);gl.uniform1f(u.uYawn,o.yawn||0);gl.uniform2f(u.uLook,(o.look||[0,0])[0],(o.look||[0,0])[1]);
+  gl.uniform2f(u.uRes,S,S);gl.uniform1f(u.uTime,o.time||0);gl.uniform1f(u.uMood,this.MOODS[o.mood]||0);gl.uniform1f(u.uBlink,o.blink||0);gl.uniform1f(u.uBounce,o.bounce||0);gl.uniform1f(u.uTilt,o.tilt||0);gl.uniform1f(u.uGlasses,o.extra==='glasses'?1:0);gl.uniform1f(u.uHat,(o.party||o.extra==='hat')?1:0);gl.uniform1f(u.uCrown,o.extra==='crown'?1:0);gl.uniform1f(u.uTeddy,o.extra==='teddy'?1:0);gl.uniform1f(u.uGold,o.color==='gold'?1:0);gl.uniform1f(u.uEar,o.ear||0);gl.uniform1f(u.uWag,o.wag||0);gl.uniform1f(u.uYawn,o.yawn||0);gl.uniform2f(u.uLook,(o.look||[0,0])[0],(o.look||[0,0])[1]);
   gl.uniform1f(u.uBlack,o.color==='black'?1:0);gl.uniform3fv(u.uAlb,this.ALB[o.color]||this.ALB.white);gl.drawArrays(gl.TRIANGLES,0,3);
   const c=target.getContext('2d');c.clearRect(0,0,target.width,target.height);c.drawImage(this.cv,0,0,target.width,target.height)}};
 
@@ -334,7 +351,6 @@ const BX={
  garland(){const f=[[20,'#ff7fb5',14],[55,'#ffd36b',21],[90,'#8fd3ff',24],[125,'#b79cff',20],[160,'#ff7fb5',15],[195,'#ffd36b',16],[230,'#8fd3ff',17],[265,'#b79cff',14]];
   return `<svg class="bd-garl" viewBox="0 0 300 44" preserveAspectRatio="none"><path d="M0 4Q75 34 150 12T300 6" fill="none" stroke="#e9d5ff" stroke-width="1.6"/>${f.map(([x,c,y])=>`<path d="M${x-10} ${y}L${x+10} ${y}L${x} ${y+17}Z" fill="${c}"/>`).join('')}</svg>`}
 };
-function boxInner(p){const lift=Math.max(0,(p-.72)/.28)*13;return `<div class="bxwrap ${p>.6?'wig':''}" style="--p:${p.toFixed(3)};--lift:${lift.toFixed(1)}"><div class="bxg"></div><div class="bxl"></div><div class="bxb"><i class="bxp"></i><i class="bxt"></i><i class="bxr"></i></div><div class="bxw">🎀</div></div>`}
 function cakeHtml(out){return `<div class="cake ${out?'out':''}"><div class="ckc">${[0,1,2,3,4].map(i=>`<i style="left:${14+i*18}%"><u style="animation-delay:${i*.17}s"></u></i>`).join('')}</div><div class="ck2"></div><div class="ck1"></div><div class="ckp"></div></div>`}
 function bdLayer(tm){const b=bdInfo(tm);if(!b)return'';const f=b.f,ph=b.phase,late=ph==='day'||ph==='after',eve=ph==='eve';let o='';const fi=x=>`<div class="fi">${x}</div>`;
   if(late||(eve&&f>=.25))o+=fi(`<div class="bd-lights">${Array.from({length:14},(_,i)=>`<i style="left:${4+i*7}%;color:${['#ffd36b','#ff7fb5','#8fd3ff','#b79cff'][i%4]};background:currentColor;animation-delay:${(i%5)*.36}s"></i>`).join('')}</div>`);
@@ -342,14 +358,13 @@ function bdLayer(tm){const b=bdInfo(tm);if(!b)return'';const f=b.f,ph=b.phase,la
   if(late||(eve&&f>=.58))o+=fi(`<div class="bd-bal">${BX.balls()}</div>`);
   if(late||(eve&&f>=.75))o+=fi(`<div class="bd-gifts">${BX.gifts()}</div>`);
   if(late||(eve&&f>=.92))o+=fi(`<div class="bd-conf">${Array.from({length:16},(_,i)=>`<b style="left:${(i*37)%96}%;background:${['#ff7fb5','#ffd36b','#8fd3ff','#b79cff'][i%4]};animation-delay:${(i%7)*.8}s;animation-duration:${5+(i%4)}s"></b>`).join('')}</div>`);
-  if(late){const out=!tm&&S&&S.birthday&&S.birthday.blown;o+=`<div class="gbox" data-a="gbox">${cakeHtml(out)}</div>`}
-  else{const pr=ph==='eve'?.45+.5*f:(b.stage===1?0:b.stage===2?.2:.3);o+=`<div class="gbox" data-a="gbox">${boxInner(pr)}</div>`}
+  if(late){const out=!tm&&S&&S.birthday&&S.birthday.blown;o+=`<div class="gbox" data-a="gbox">${cakeHtml(out)}</div>`+bearHtml((tm&&PREV)?PREV:(S&&S.birthday))}
   return o}
 
 const banner=()=>'<div class="ban">AEGIS ГОЛУБОЙ<small>♥ LOVE XP ♥</small></div>';
 function moodNow(u){const t=Date.parse(u.mood_ts);return(!t||Date.now()-t>288e5)?'calm':(u.mood||'calm')}
 const COL=[['white','Белый (глина)'],['black','Чёрный'],['cream','Кремовый'],['pink','Розовый'],['gray','Серый'],['ginger','Рыжий']];
-function catSVG(u,id,party){const mo=moodNow(u),col=COL.some(x=>x[0]===u.cat_color)?u.cat_color:'white';
+function catSVG(u,id,party){const mo=moodNow(u),col=(COL.some(x=>x[0]===u.cat_color)||u.cat_color==='gold')?u.cat_color:'white';
   return `<div class="cw"><canvas class="cat c3" width="320" height="320" data-id="${id}" data-color="${col}" data-mood="${mo}" data-extra="${u.cat_extra||'none'}" data-party="${(party===undefined?isBd(u):party)?1:0}"></canvas></div>`}
 const isBd=u=>S&&String(u.tg_id)===String(S.bdayId)&&['day','after'].includes(S.bdayPhase);
 let V3=[],RAF=0,lvl=0,bad=0,lastT=0,fr=0,ok3=null;
@@ -372,17 +387,61 @@ function catCard(u,w){const m=moodNow(u);return `<div class="card catbox m-${m}"
 function partnerCat(){const P=S.partner,m=moodNow(P),left=36e5-(Date.now()-(Date.parse(S.me.last_slap)||0));
   return `<div class="card"><div class="pair"><div id="cat-mini" class="catbox">${catSVG(S.me,'mini')}</div><div id="cat-partner" class="catbox big m-${m}" data-a="petp">${catSVG(P,'pp')}</div></div><div class="catbox"><div class="nm">${esc(P.cat_name||'Котик')} · ${MOODS.find(x=>x[0]===m)[2]}</div><button style="margin-top:8px" data-a="slap" ${left>0?'disabled':''}>🥊 ${left>0?'Бонк через '+Math.ceil(left/6e4)+' мин':'Дать бонк мягкой битой'}</button></div></div>`}
 const GL=()=>S.achievements.some(a=>a.id==='A19'&&a.earned);
+const BDU=()=>!!(S&&S.achievements&&S.achievements.some(a=>a.id==='A20'&&a.earned));
+const EXL=()=>[['none','Без аксессуара']].concat(GL()?[['glasses','Очки 🤓']]:[]).concat(BDU()?[['crown','Корона именинницы 👑'],['hat','Праздничный колпак 🎉'],['teddy','Плюшевый мишка в лапах 🧸']]:[]);
 function more(){const u=S.me,L=u.level.level;
   const sel=(id,lab,o,c)=>`<label class="mu sm">${lab}</label><select id="${id}">${o.map(x=>`<option value="${x[0]}" ${x[0]===c?'selected':''}>${x[1]}</option>`).join('')}</select>`;
-  return banner()+'<h2>Мой котик</h2><div class="card" id="cons"><div id="prev" class="catbox">'+catSVG(u,'pv')+'</div><input id="c_name" placeholder="Имя котика" value="'+esc(u.cat_name)+'">'+sel('c_col','Окрас',COL,u.cat_color||'white')+sel('c_ext','Аксессуар',[['none','Без аксессуара']].concat(GL()?[['glasses','Очки 🤓']]:[]),(GL()&&u.cat_extra==='glasses')?'glasses':'none')+(GL()?'':'<div class="mu sm" style="margin-top:6px">🤓 Очки откроются за достижение «Разобралась»: добавь своё задание, штраф и награду</div>')+sel('c_nud','Напоминания про котика',[['on','Включены'],['off','Выключены']],u.nudges||'on')+'<div style="margin-top:10px"><button data-a="savecat">Сохранить</button></div></div>'
+  return banner()+'<h2>Мой котик</h2><div class="card" id="cons"><div id="prev" class="catbox">'+catSVG(u,'pv')+'</div><input id="c_name" placeholder="Имя котика" value="'+esc(u.cat_name)+'">'+sel('c_col','Окрас',COL.concat(BDU()?[['gold','Золотой ✨']]:[]),u.cat_color||'white')+sel('c_ext','Аксессуар',EXL(),EXL().some(x=>x[0]===u.cat_extra)?u.cat_extra:'none')+(GL()?'':'<div class="mu sm" style="margin-top:6px">🤓 Очки откроются за достижение «Разобралась»: добавь своё задание, штраф и награду</div>')+sel('c_nud','Напоминания про котика',[['on','Включены'],['off','Выключены']],u.nudges||'on')+'<div style="margin-top:10px"><button data-a="savecat">Сохранить</button></div></div>'
+  +(S.birthday&&S.birthday.bear&&S.birthday.blown?'<h2>🧸 Мой мишка</h2><div class="card"><div class="catbox">'+bearSVG(S.birthday.bear.skin,S.birthday.bear.stage,110)+'</div>'+sel('b_skin','Внешний вид',BEARS,S.birthday.bear.skin)+'<div style="margin-top:10px"><button data-a="savebear">Сохранить</button></div></div>':'')
   +(String(S.me.tg_id)!==String(S.bdayId)?'<h2>🎁 Сюрприз для неё</h2><div class="card"><div class="mu sm">Тексты коробки, письма и золотых желаний правятся в таблице, лист Birthday. Здесь можно посмотреть её комнату на любой день и час.</div><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="g" data-a="pvroom">Предпросмотр её комнаты</button></div></div>':'')
   +'<h2>Достижения</h2><div class="grid">'+S.achievements.map(a=>`<div class="card ${a.earned?'':'off'}"><div class="ico" style="width:auto;font-size:40px">${esc(a.icon)}</div><b>${esc(a.title)}</b><div class="mu sm">${esc(a.description)}</div></div>`).join('')+'</div><h2>Уровни</h2>'
   +S.levels.map(l=>`<div class="card row ${Number(l.level)>L?'off':''}"><b>${l.level}. ${esc(l.name)}</b><span class="mu">от ${l.min_xp} XP${Number(l.level)===L?' 👈':''}</span></div>`).join('')+his()}
 function prevCat(){q('#prev').innerHTML=catSVG({cat_color:q('#c_col').value,cat_extra:q('#c_ext').value},'pv');bind3d()}
 let PREV=null,PVD={day:12,h:12},PVT=0,MIC=null,BLOWN=false;const BD=()=>PREV||S.birthday;
-function showBubble(txt,host){host=host||q('.gbox');if(!host)return;const old=host.querySelector('.bub');if(old)old.remove();const el=document.createElement('div');el.className='bub';el.innerHTML='<span class="dots"><i></i><i></i><i></i></span>';host.appendChild(el);const m=String(txt||'…').trim();
-  if(m==='…'||m==='...'){setTimeout(()=>el.remove(),2400);return}
-  setTimeout(()=>{el.textContent=m},1000);setTimeout(()=>el.remove(),5200)}
+
+const BEARS=[['classic','Классический'],['snow','Снежный'],['rose','Розовый'],['night','Ночной'],['patch','Заплаточный'],['royal','Королевский'],['santa','Новогодний'],['angel','Ангел']];
+const BSK={
+ classic:{b:['#c98f55','#8a5a2b'],bel:'#e8c79a',pad:'#6b4423',dk:'#2a1810',th:'#f2e6c9',ex:[]},
+ snow:{b:['#f4efe8','#cfc6bb'],bel:'#fffaf3',pad:'#c9a9a9',dk:'#2c2530',th:'#7fb2ee',ex:['scarf:#5fa0e8']},
+ rose:{b:['#ffb3cf','#e0709f'],bel:'#ffe3ee',pad:'#c85c88',dk:'#4a2036',th:'#ffffff',ex:['bow','heart']},
+ night:{b:['#6a58a8','#2c2257'],bel:'#8b79c4',pad:'#1b1540',dk:'#1b1540',ey:'#ffffff',th:'#ffd36b',ex:['star']},
+ patch:{b:['#9ccf6b','#5c8f3e'],bel:'#d6e8a8',pad:'#436b2c',dk:'#1f2a14',th:'#2a2a2a',ex:['stitch','zeye']},
+ royal:{b:['#ffd36b','#c9952e'],bel:'#fff0b8',pad:'#9a6f1e',dk:'#3a2a08',th:'#fff6d6',ex:['crown']},
+ santa:{b:['#c98f55','#8a5a2b'],bel:'#e8c79a',pad:'#6b4423',dk:'#2a1810',th:'#f2e6c9',ex:['santa','scarf:#d62f3a']},
+ angel:{b:['#ffffff','#e3ddf5'],bel:'#fff7fb',pad:'#d9b8c8',dk:'#3a2f4a',th:'#c9b8ff',ex:['halo','wings']}};
+let BUID=0;
+function bearSVG(k,st,w){const s=BSK[k]||BSK.classic,id='bg'+(++BUID),ex=s.ex,ey=s.ey||s.dk,ns=s.dk,hl=ey==='#ffffff'?'#2c2257':'#fff';
+ const has=n=>ex.some(x=>x.split(':')[0]===n),arg=n=>{const f=ex.find(x=>x.split(':')[0]===n);return f?f.split(':')[1]:''};
+ const tilt=st<2?0:st===2?-5:-9,arm=st>=4?-58:-18,g=`url(#${id})`,kk=st>=4?1.25:1;
+ let o=`<svg viewBox="0 0 100 112" width="${w||66}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${s.b[0]}"/><stop offset="1" stop-color="${s.b[1]}"/></linearGradient></defs><ellipse cx="50" cy="106" rx="30" ry="4.5" fill="rgba(0,0,0,.35)"/>`;
+ if(has('wings'))o+='<path d="M30 66q-30-14-24-38q16 4 26 26z" fill="#fff" opacity=".92"/><path d="M70 66q30-14 24-38q-16 4-26 26z" fill="#fff" opacity=".92"/>';
+ o+=`<ellipse cx="29" cy="94" rx="14" ry="10" fill="${g}"/><ellipse cx="71" cy="94" rx="14" ry="10" fill="${g}"/><ellipse cx="29" cy="96" rx="6.5" ry="5" fill="${s.pad}"/><ellipse cx="71" cy="96" rx="6.5" ry="5" fill="${s.pad}"/>`;
+ o+=`<ellipse cx="50" cy="74" rx="27" ry="29" fill="${g}"/><ellipse cx="50" cy="78" rx="16" ry="18" fill="${s.bel}"/>`;
+ o+=`<ellipse cx="23" cy="68" rx="9" ry="15" fill="${g}" transform="rotate(22 23 60)"/><ellipse cx="77" cy="68" rx="9" ry="15" fill="${g}" transform="rotate(${arm} 77 58)"/>`;
+ if(has('heart'))o+='<text x="42" y="88" text-anchor="middle" font-size="16" fill="#ff4f8a">❤</text>';
+ if(has('star'))o+='<text x="42" y="88" text-anchor="middle" font-size="17" fill="#ffd36b">★</text>';
+ if(st>=2)o+=`<path d="M74 84q9 4 4 11q-4 5 2 9" fill="none" stroke="${s.th}" stroke-width="1.5" stroke-linecap="round"/>`;
+ if(st>=3)o+=`<path d="M60 62q5 12 1 26" fill="none" stroke="${s.th}" stroke-width="1.8" stroke-dasharray="3 2.2" stroke-linecap="round"/><path d="M58 70l${9*kk} ${-3*kk}l${2*kk} ${8*kk}l${-9*kk} ${3*kk}z" fill="#fff8e8" stroke="#d9c9a0" stroke-width=".8"/>`;
+ if(st===5)o+='<g class="zp"><circle cx="60" cy="62" r="3.4" fill="#ffd54a" stroke="#b8860b" stroke-width=".8"/></g>';
+ o+=`<g transform="rotate(${tilt} 50 56)"><circle cx="27" cy="25" r="11" fill="${g}"/><circle cx="73" cy="25" r="11" fill="${g}"/><circle cx="27" cy="26" r="6" fill="${s.bel}"/><circle cx="73" cy="26" r="6" fill="${s.bel}"/><circle cx="50" cy="42" r="25" fill="${g}"/><ellipse cx="50" cy="51" rx="12" ry="9" fill="${s.bel}"/><ellipse cx="50" cy="47" rx="4.6" ry="3.2" fill="${ns}"/><path d="M50 50v3M50 53q-4 4-8 1M50 53q4 4 8 1" fill="none" stroke="${ns}" stroke-width="1.3" stroke-linecap="round"/>`;
+ if(has('zeye'))o+='<circle cx="60" cy="38" r="5.2" fill="#fff"/>';
+ o+=`<circle cx="40" cy="38" r="3.4" fill="${ey}"/><circle cx="60" cy="38" r="${has('zeye')?2.4:3.4}" fill="${ey}"/>`;
+ if(st>=4)o+=`<circle cx="41.2" cy="36.8" r="1.1" fill="${hl}"/><circle cx="61.2" cy="36.8" r="1.1" fill="${hl}"/>`;
+ if(has('crown'))o+='<path d="M37 22l3-13 6 8 4-12 4 12 6-8 3 13z" fill="#ffd54a" stroke="#b8860b" stroke-width="1"/><circle cx="50" cy="12" r="1.8" fill="#ff5c8a"/>';
+ if(has('santa'))o+='<path d="M28 28Q32 4 60 3Q56 16 72 28Z" fill="#d62f3a"/><rect x="25" y="25" width="50" height="8" rx="4" fill="#fff"/><circle cx="60" cy="4" r="5.5" fill="#fff"/>';
+ if(has('halo'))o+='<ellipse cx="50" cy="13" rx="15" ry="4.2" fill="none" stroke="#ffd54a" stroke-width="3"/>';
+ if(has('bow'))o+='<path d="M31 14l-9-6v13zM31 14l9-6v13z" fill="#ff4f8a"/><circle cx="31" cy="14" r="3" fill="#e0306f"/>';
+ if(has('stitch'))o+='<path d="M34 28l14 5M38 25l2 9M43 27l2 8M48 29l2 7" stroke="#2a2a2a" stroke-width="1.5" stroke-linecap="round" fill="none"/><rect x="57" y="24" width="14" height="7" rx="3.2" fill="#f2d3a3" transform="rotate(28 64 28)"/>';
+ o+='</g>';
+ if(has('scarf')){const c=arg('scarf');o+=`<path d="M30 62q20 12 40 0l2 8q-22 12-44 0z" fill="${c}"/><rect x="60" y="66" width="9" height="20" rx="3.5" fill="${c}"/>`}
+ return o+'</svg>'}
+function bearHtml(B){return B&&B.bear&&(B.blown||B.preview)?`<div class="gbear" data-a="gbear" data-st="${B.bear.stage}">${bearSVG(B.bear.skin,B.bear.stage,66)}</div>`:''}
+function showNote(n){q('#modal').innerHTML=`<div class="ov"><div class="card cks bds"><div class="row"><h3>📜 ${esc(n.title||'Записка')}</h3><button class="g" data-a="close">✕</button></div><div class="ltr">${esc(n.text||'').replace(/\n/g,'<br>')}</div></div></div>`}
+function openZip(){const b=S.birthday;if(!b||!b.bear)return;if(b.bear.opened&&b.bear.note)return showNote(b.bear.note);
+ q('#modal').innerHTML=`<div class="ov"><div class="card cks"><div class="row"><h3>🧸</h3><button class="g" data-a="close">✕</button></div><div class="ckbig" style="padding:6px 0 14px">${bearSVG(b.bear.skin,5,150)}</div><p class="ckt">Потяни молнию</p><input id="zipr" type="range" min="0" max="100" value="0" style="width:100%"></div></div>`;
+ const z=q('#zipr');z.onchange=async()=>{if(Number(z.value)<95){z.value=0;return}z.disabled=true;try{const r=await api('openBear',{},uuid());b.bear.opened=true;b.bear.note=r.note;showNote(r.note);try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}}catch(e){toast('⚠️ '+e.message);z.value=0;z.disabled=false}}}
+function idleBear(){const bb=q('.gbear');if(bb&&!document.hidden&&Number(bb.dataset.st)>=4&&Math.random()<.5){bb.classList.remove('tw');void bb.offsetWidth;bb.classList.add('tw');setTimeout(()=>bb.classList.remove('tw'),1000)}setTimeout(idleBear,5000+Math.random()*9000)}
+setTimeout(idleBear,6000);
 let WSEC=false;
 function openCake(){const b=BD();if(!b)return;
   q('#modal').innerHTML=`<div class="ov"><div class="card cks"><div class="row"><h3>🎂 ${esc((b.cake||{}).title||'С днём рождения!')}</h3><button class="g" data-a="close">✕</button></div><div class="ckbig">${cakeHtml(false)}</div><p class="ckt">${esc((b.cake||{}).text||'Загадай желание и задуй свечи.')}</p><textarea id="wishtxt" maxlength="500" rows="3" placeholder="Твоё желание… (можно не писать)" style="width:100%;margin:0 0 8px;padding:11px;border-radius:12px;border:1px solid #ffffff30;background:#0003;color:var(--tx);font:inherit;resize:none"></textarea><button class="g" id="wishsec" style="width:100%;margin-bottom:14px">🤫 Оставлю в тайне</button><button data-a="blowmic" style="width:100%">🎤 Подуть в микрофон</button><button class="g" id="holdbtn" style="margin-top:10px;width:100%">…или нажми и держи 2 секунды</button></div></div>`;
@@ -398,11 +457,11 @@ function blowOut(){if(BLOWN)return;const c=q('.ckbig .cake');if(!c)return;BLOWN=
   setTimeout(()=>{confetti();try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}},1000);
   if(!(PREV&&PREV.preview))act('blowCandles',{wish:(q('#wishtxt')||{}).value||'',secret:WSEC},null,()=>{if(S.birthday)S.birthday.blown=true});
   setTimeout(()=>{BLOWN=false;openBday(true)},2600)}
-function pvRender(){PVD.day=Number(q('#pvd').value);PVD.h=Number(q('#pvh').value);const tm={m:12,d:PVD.day>15?20:PVD.day,h:PVD.h},her=Object.assign({},S.partner,{mood:'calm',mood_ts:''});
+function pvRender(nf){PVD.day=Number(q('#pvd').value);PVD.h=Number(q('#pvh').value);const tm={m:12,d:PVD.day>15?20:PVD.day,h:PVD.h},her=Object.assign({},S.partner,{mood:'calm',mood_ts:''});
   q('#pvroom').innerHTML=`<div class="card catbox pvr" style="margin:0;min-height:300px">${bdLayer(tm)}${catSVG(her,'pr',PVD.day>=15)}</div>`;
-  q('#pvlbl').textContent='Декабрь, '+(PVD.day>15?'после дня рождения':PVD.day+(PVD.day===14?', '+PVD.h+':00 МСК':''));bind3d();
-  clearTimeout(PVT);PVT=setTimeout(async()=>{try{PREV=await api('bdayPreview',{day:PVD.day})}catch(e){}},250)}
-function previewRoom(){q('#modal').innerHTML=`<div class="ov"><div class="card"><div class="row"><h3>🎛 Её комната</h3><button class="g" data-a="close">✕</button></div><div id="pvroom"></div><div class="mu sm" id="pvlbl" style="text-align:center;margin-top:6px"></div><input id="pvd" type="range" min="1" max="16" value="${PVD.day}" style="margin-top:8px"><input id="pvh" type="range" min="0" max="23" value="${PVD.h}"><div class="mu sm">Верхний ползунок: день декабря (16 = после), нижний: час по Москве (важен для 14-го). Нажмите на коробку, чтобы увидеть её реакцию.</div><div class="row" style="margin-top:8px"><button class="g" data-a="close">Закрыть</button><button data-a="pvblow">Показать торт</button></div></div></div>`;
+  q('#pvlbl').textContent='Декабрь, '+(PVD.day>15?PVD.day+', после дня рождения':PVD.day+(PVD.day===14?', '+PVD.h+':00 МСК':''));bind3d();
+  if(nf===true)return;clearTimeout(PVT);PVT=setTimeout(async()=>{try{PREV=await api('bdayPreview',{day:PVD.day});if(PREV&&PREV.bear&&q('#pvroom'))pvRender(true)}catch(e){}},250)}
+function previewRoom(){q('#modal').innerHTML=`<div class="ov"><div class="card"><div class="row"><h3>🎛 Её комната</h3><button class="g" data-a="close">✕</button></div><div id="pvroom"></div><div class="mu sm" id="pvlbl" style="text-align:center;margin-top:6px"></div><input id="pvd" type="range" min="1" max="31" value="${PVD.day}" style="margin-top:8px"><input id="pvh" type="range" min="0" max="23" value="${PVD.h}"><div class="mu sm">Верхний ползунок: день декабря (с 16-го: после дня рождения, видно мишку по дням), нижний: час по Москве (важен для 14-го: украшения появляются постепенно).</div><div class="row" style="margin-top:8px"><button class="g" data-a="close">Закрыть</button><button data-a="pvblow">Показать торт</button></div></div></div>`;
   q('#pvd').oninput=q('#pvh').oninput=pvRender;pvRender()}
 function openBday(noFx){const b=BD();if(!b||!b.wishes)return;const s=b.stats||{};
   q('#modal').innerHTML=`<div class="ov bdv"><div class="card bds"><div class="row"><h3>🎂 С днём рождения!</h3><button class="g" data-a="close">✕</button></div><div class="ltr"><b>${esc(b.letter.title)}</b><p>${esc(b.letter.text).replace(/\n/g,'<br>')}</p></div><h3>🌟 Золотые желания</h3>${b.wishes.map(w=>`<div class="card row wish ${w.used?'off':''}"><div class="grow"><b>${esc(w.icon)} ${esc(w.title)}</b><div class="mu sm">${esc(w.text)}</div></div><button data-a="wish" data-n="${w.n}" ${w.used?'disabled':''}>${w.used?'Использовано':'Хочу!'}</button></div>`).join('')}<h3>📊 Твой год в цифрах</h3><div class="stats"><div><b>${s.earned}</b>XP заработано</div><div><b>${s.tasks}</b>заданий</div><div><b>${s.rewards}</b>наград</div><div><b>${s.days}</b>дней вместе в приложении</div><div><b>${s.pets}</b>поглаживаний кота</div><div><b>${esc(s.level)}</b>твой уровень</div></div>${PREV?'<div class="mu sm">Предпросмотр: так это видит она</div>':''}</div></div>`;
@@ -439,9 +498,13 @@ const H={
   del:d=>ask('Удалить «'+d.n+'»?',()=>act('deleteItem',{sheet:d.sh,id:d.id},'Удалено',()=>{S[KEY[d.sh]]=S[KEY[d.sh]].filter(x=>String(x.id)!==d.id)})),
   edit:d=>openForm(d.sh,S[KEY[d.sh]].find(x=>String(x.id)===d.id)),
   prop:openProp,close:()=>{q('#modal').innerHTML='';PREV=null;stopMic()},
+  gbear:(d,e)=>{const inPv=!!q('#pvroom'),b=inPv?PREV:S.birthday;if(!b||!b.bear)return;const st=b.bear.stage;if(st<4)return;
+    if(st===4){const el=e&&e.target.closest('.gbear');if(el){el.classList.remove('tw');void el.offsetWidth;el.classList.add('tw');setTimeout(()=>el.classList.remove('tw'),1000)}return}
+    if(inPv)return toast('Здесь расстёгивается молния (в предпросмотре не работает)');openZip()},
+  savebear:()=>{const k=q('#b_skin').value;act('setBear',{skin:k},'Мишка переодет 🧸',()=>{S.birthday.bear.skin=k})},
   gbox:(d,e)=>{const host=e&&e.target.closest('.gbox'),inPv=!!q('#pvroom'),tm=inPv?{m:12,d:PVD.day>15?20:PVD.day,h:PVD.h}:undefined,info=bdInfo(tm);if(!info)return;const b=inPv?PREV:S.birthday;
     if(info.phase==='day'||info.phase==='after'){if(inPv)return toast('Торт смотрите кнопкой ниже');return b&&b.blown?openBday():openCake()}
-    showBubble(b&&b.boxMsg,host)},
+  },
   blowmic:()=>startBlow(),wish:d=>useWishUI(d),pvroom:()=>previewRoom(),
   pvblow:async()=>{try{PREV=await api('bdayPreview',{day:15})}catch(e){return toast('⚠️ '+e.message)}openCake()},
   save:d=>{const nk=d.sh==='Rewards'?'cost':'xp',ak=d.sh==='Rewards'?'available':'active';
