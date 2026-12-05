@@ -133,11 +133,15 @@ img.cat{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .spxp{font-size:38px;font-weight:800;color:#ffd36b;text-shadow:0 0 18px #ffd36b66;margin:8px 0 2px}.spxp small{font-size:13px;font-weight:600;opacity:.85}
 .sptm{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:700;background:#0005;padding:6px 16px;border-radius:14px;margin:8px 0 6px}
 .spbar{height:6px;border-radius:6px;background:#ffffff22;margin:6px 8px 12px;overflow:hidden}.spbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa0,#ffd36b);border-radius:6px;transition:width 1s linear}
+.glove{position:fixed;font-size:56px;z-index:30;pointer-events:none;margin:-28px 0 0 -28px;filter:drop-shadow(0 4px 6px #0009)}
+.kfx{position:fixed;font-size:34px;z-index:31;pointer-events:none;margin:-17px 0 0 -17px}
+.bk2{position:fixed;font-size:40px;font-weight:900;color:#ffd54a;text-shadow:0 0 12px #f5a,0 3px 0 #a3204f;z-index:31;pointer-events:none;white-space:nowrap}
+.hg2{position:fixed;font-size:22px;font-weight:800;color:#ffd0ea;text-shadow:0 0 12px #ff4fa0,0 2px 0 #6a1b5f;z-index:31;pointer-events:none;white-space:nowrap}
 </style></head><body>
 <div id="app"><div class="card">Загрузка… 💗</div></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
 <script>
 const CAT_FS=`precision highp float;
-uniform vec2 uRes;uniform float uTime,uMood,uBlink,uBounce,uBlack,uTilt,uEar,uWag,uYawn;uniform vec2 uLook;uniform float uGlasses,uHat,uCrown,uTeddy,uGold;uniform vec3 uAlb;
+uniform vec2 uRes;uniform float uTime,uMood,uBlink,uBounce,uBlack,uTilt,uEar,uWag,uYawn;uniform vec2 uLook;uniform float uGlasses,uHat,uCrown,uTeddy,uGold,uBr;uniform vec3 uAlb;
 const float HS=1.3;
 bool is(float k){return abs(uMood-k)<.5;}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
@@ -206,7 +210,10 @@ float shadow(vec3 p,vec3 l){float res=1.,t=.04;for(int i=0;i<22;i++){float h=map
 vec3 shade(vec3 p,vec3 n,vec3 rd,float m){
  vec3 h=headL(p)/HS;float sx=h.x<0.?-1.:1.;
  vec3 col=uAlb;float gloss=.08,spw=24.;if(uGold>.5){gloss=.55;spw=40.;}
- if(m<1.5){float bl=0.;float cb=(is(3.)||is(2.)?.85:.18)*(uBlack>.5?.25:1.);bl=cb*exp(-d2((vec3(abs(h.x),h.y,h.z)-vec3(.42,-.1,.36))*vec3(1.1,1.5,1.))*14.);col=mix(col,vec3(1.,.52,.68),bl);if(is(4.)){float rd=(smoothstep(-.15,.55,h.y)*.3+.1)*smoothstep(-.8,-.2,h.y);col=mix(col,uBlack>.5?vec3(.5,.06,.07):vec3(1.,.4,.36),rd*(uBlack>.5?.5:1.));}
+ if(m<1.5){if(uBr>.02){float fz=smoothstep(-.1,.16,h.z);
+   for(int i=0;i<5;i++){float si=clamp(uBr-float(i),0.,1.);if(si>0.){vec2 c=i==0?vec2(-.29,-.03):(i==1?vec2(.4,-.15):(i==2?vec2(.05,.3):(i==3?vec2(.29,-.03):vec2(-.4,-.15))));float r=i==2?.17:(i==1||i==4?.16:.3);float w=smoothstep(r,r*(i==0||i==3?.5:.25),length(h.xy-c))*fz;
+    vec3 bc=mix(vec3(.66,.6,.2),mix(vec3(.5,.2,.55),vec3(.3,.1,.4),smoothstep(.4,.9,w)),smoothstep(.08,.55,w));col=mix(col,bc,clamp(w*si*1.5,0.,.92));}}}
+  float bl=0.;float cb=(is(3.)||is(2.)?.85:.18)*(uBlack>.5?.25:1.);bl=cb*exp(-d2((vec3(abs(h.x),h.y,h.z)-vec3(.42,-.1,.36))*vec3(1.1,1.5,1.))*14.);col=mix(col,vec3(1.,.52,.68),bl);if(is(4.)){float rd=(smoothstep(-.15,.55,h.y)*.3+.1)*smoothstep(-.8,-.2,h.y);col=mix(col,uBlack>.5?vec3(.5,.06,.07):vec3(1.,.4,.36),rd*(uBlack>.5?.5:1.));}
    vec3 ear=vec3(abs(h.x),h.y,h.z)-vec3(.5,.5,.1);float ei=exp(-d2(ear*vec3(3.,1.5,2.5))*5.);col=mix(col,mix(vec3(1.,.72,.8),uAlb,uBlack*.5),ei*.7);}
  else if(m<2.5){vec3 e=h-vec3(sx*.27,-.02,is(1.)||is(6.)?.43:(is(2.)?.47:.41))-vec3(uLook*vec2(.045,.03),0.);gloss=1.;spw=120.;
    vec3 base=(uBlack>.5||is(2.))?vec3(.97,.96,1.):vec3(.015,.012,.02);col=base;
@@ -251,11 +258,11 @@ const CAT3D={gl:null,cv:null,pr:null,u:{},init(S){const cv=this.cv=document.crea
   const v=sh(gl.VERTEX_SHADER,CAT_VS),f=sh(gl.FRAGMENT_SHADER,CAT_FS);if(!v||!f)return false;
   const pr=this.pr=gl.createProgram();gl.attachShader(pr,v);gl.attachShader(pr,f);gl.linkProgram(pr);gl.useProgram(pr);
   const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  for(const n of ['uRes','uTime','uMood','uBlink','uBounce','uBlack','uTilt','uAlb','uEar','uWag','uYawn','uLook','uGlasses','uHat','uCrown','uTeddy','uGold'])this.u[n]=gl.getUniformLocation(pr,n);return true},
+  for(const n of ['uRes','uTime','uMood','uBlink','uBounce','uBlack','uTilt','uAlb','uEar','uWag','uYawn','uLook','uGlasses','uHat','uCrown','uTeddy','uGold','uBr'])this.u[n]=gl.getUniformLocation(pr,n);return true},
  ALB:{gold:[.96,.78,.3],white:[.93,.92,.96],black:[.05,.045,.07],cream:[.95,.84,.66],pink:[.98,.7,.82],gray:[.62,.64,.72],ginger:[.93,.56,.28]},
  MOODS:{calm:0,joy:1,love:2,shy:3,anger:4,sad:5,sleep:6},
  draw(target,o){const gl=this.gl,u=this.u,S=this.cv.width;gl.viewport(0,0,S,S);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
-  gl.uniform2f(u.uRes,S,S);gl.uniform1f(u.uTime,o.time||0);gl.uniform1f(u.uMood,this.MOODS[o.mood]||0);gl.uniform1f(u.uBlink,o.blink||0);gl.uniform1f(u.uBounce,o.bounce||0);gl.uniform1f(u.uTilt,o.tilt||0);gl.uniform1f(u.uGlasses,o.extra==='glasses'?1:0);gl.uniform1f(u.uHat,(o.party||o.extra==='hat')?1:0);gl.uniform1f(u.uCrown,o.extra==='crown'?1:0);gl.uniform1f(u.uTeddy,o.extra==='teddy'?1:0);gl.uniform1f(u.uGold,o.color==='gold'?1:0);gl.uniform1f(u.uEar,o.ear||0);gl.uniform1f(u.uWag,o.wag||0);gl.uniform1f(u.uYawn,o.yawn||0);gl.uniform2f(u.uLook,(o.look||[0,0])[0],(o.look||[0,0])[1]);
+  gl.uniform2f(u.uRes,S,S);gl.uniform1f(u.uTime,o.time||0);gl.uniform1f(u.uMood,this.MOODS[o.mood]||0);gl.uniform1f(u.uBlink,o.blink||0);gl.uniform1f(u.uBounce,o.bounce||0);gl.uniform1f(u.uTilt,o.tilt||0);gl.uniform1f(u.uGlasses,o.extra==='glasses'?1:0);gl.uniform1f(u.uHat,(o.party||o.extra==='hat')?1:0);gl.uniform1f(u.uCrown,o.extra==='crown'?1:0);gl.uniform1f(u.uTeddy,o.extra==='teddy'?1:0);gl.uniform1f(u.uGold,o.color==='gold'?1:0);gl.uniform1f(u.uBr,o.br||0);gl.uniform1f(u.uEar,o.ear||0);gl.uniform1f(u.uWag,o.wag||0);gl.uniform1f(u.uYawn,o.yawn||0);gl.uniform2f(u.uLook,(o.look||[0,0])[0],(o.look||[0,0])[1]);
   gl.uniform1f(u.uBlack,o.color==='black'?1:0);gl.uniform3fv(u.uAlb,this.ALB[o.color]||this.ALB.white);gl.drawArrays(gl.TRIANGLES,0,3);
   const c=target.getContext('2d');c.clearRect(0,0,target.width,target.height);c.drawImage(this.cv,0,0,target.width,target.height)}};
 
@@ -283,6 +290,7 @@ function act(action,params,msg,opt){
   if(msg!==null)toast(msg||'Готово ✨');inflight++;
   return api(action,params,uuid()).then(()=>{inflight--;bg();return true}).catch(e=>{inflight--;toast('⚠️ '+e.message);load();return false})}
 async function load(first){
+  if(FXBUSY){setTimeout(()=>load(first),700);return}
   try{const n=await api('getState');
     if(S){const d=Number(n.me.balance)-Number(S.me.balance);if(d>0)burst('+'+d+' XP')}
     S=n;{const so=Date.parse(n.now);if(so)OFF=so-Date.now()}try{localStorage.setItem('st',JSON.stringify(n))}catch(e){}render()}
@@ -318,6 +326,84 @@ function spTick(){const els=document.querySelectorAll('[data-spx]');if(!els.leng
   const b=q('[data-spb]');if(b){const e=q('.spcard [data-spx]');if(e)b.style.width=Math.max(0,Math.min(100,(Date.parse(e.dataset.spx)-nowS())/864e3))+'%'}
   if(gone&&!spRe&&!q('.spcard')){spRe=1;setTimeout(()=>{spRe=0;if(!q('.spcard'))render()},600)}}
 setInterval(spTick,1000);
+
+/* ===== Бонк с перчаткой, синяки и поцелуи ===== */
+const bruiseLvl=u=>{const n=Number(u.bruises)||0,at=Date.parse(u.hit_at)||0;if(!n||!at)return 0;const a=nowS()-at;return a>=864e5?0:n*(1-Math.max(0,a)/864e5)};
+function liveBruise(w){const u=w==='me'?S.me:S.partner,b=bruiseLvl(u),ids=w==='me'?['me','mini']:['pp'];V3.forEach(v=>{if(ids.includes(v.id))v.br=b});if(lvl>=3)draw3d(performance.now())}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+function fxEl(txt,x,y,cls,keys,dur){const e=document.createElement('span');e.className=cls;e.textContent=txt;e.style.left=x+'px';e.style.top=y+'px';document.body.appendChild(e);if(keys)e.animate(keys,{duration:dur,easing:'ease-out',fill:'forwards'});setTimeout(()=>e.remove(),(dur||1000)+80);return e}
+const V3ID={mini:'mini',partner:'pp',me:'me'};
+function v3bounce(el){const id=V3ID[(el.id||'').replace('cat-','')];V3.forEach(v=>{if(v.id===id)v.bT=performance.now()});if(lvl>=3)draw3d(performance.now())}
+function shakeScreen(){try{document.body.animate([{transform:'translate(0,0)'},{transform:'translate(-5px,3px)'},{transform:'translate(5px,-3px)'},{transform:'translate(-3px,2px)'},{transform:'none'}],{duration:260})}catch(e){}}
+function hitFx(vic,dir){const r=vic.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.42;
+  vic.animate([{transform:'translate(0,0) scale(1)',filter:'brightness(2.6)'},{transform:`translate(${dir*26}px,0) scale(.9,1.08) rotate(${dir*10}deg)`,filter:'brightness(1.5)',offset:.25},{transform:`translate(${-dir*10}px,0) rotate(${-dir*5}deg)`,offset:.6},{transform:'none',filter:'none'}],{duration:760,easing:'ease-out'});
+  fxEl('💥',x,y,'kfx',[{transform:'scale(.3)',opacity:1},{transform:'scale(2.4)',opacity:1,offset:.4},{transform:'scale(2.8)',opacity:0}],620).style.fontSize='48px';
+  fxEl('БОНК!',x,y-r.height*.45,'bk2',[{transform:'translateX(-50%) scale(.6) rotate(-10deg)',opacity:0},{transform:'translateX(-50%) scale(1.3) rotate(-6deg)',opacity:1,offset:.25},{transform:'translateX(-50%) translateY(-46px)',opacity:0}],1300);
+  ['💫','⭐','💫'].forEach((t,i)=>fxEl(t,x+(i-1)*34,y-r.height*.22,'kfx',[{transform:'translateY(0) scale(.6)',opacity:1},{transform:`translateY(-${50+i*14}px) rotate(${i*80}deg) scale(1.1)`,opacity:0}],1100));
+  shakeScreen();v3bounce(vic);try{tg.HapticFeedback.impactOccurred('heavy')}catch(e){}}
+function kissFx(vic){const r=vic.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.4;
+  fxEl('💋',x,y,'kfx',[{transform:'scale(.4)',opacity:0},{transform:'scale(1.3)',opacity:1,offset:.3},{transform:'translateY(-40px) scale(1.1)',opacity:0}],1200).style.fontSize='40px';
+  ['💗','💕','💖','💞'].forEach((t,i)=>fxEl(t,x+(i-1.5)*26,y+10,'kfx',[{transform:'translateY(0) scale(.5)',opacity:0},{opacity:1,offset:.2},{transform:`translateY(-${70+i*12}px) scale(1.2)`,opacity:0}],1500));
+  vic.animate([{transform:'scale(1)'},{transform:'scale(1.08,.94) translateY(4px)',offset:.3},{transform:'scale(.97,1.05)',offset:.6},{transform:'none'}],{duration:700});
+  v3bounce(vic);try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}}
+let FXBUSY=false;
+/* att бежит к vic, бьёт перчаткой (kind='punch') или целует (kind='kiss') и возвращается. onHit срабатывает в момент удара. */
+async function runAt(att,vic,kind,onHit){
+  if(!att||!vic||FXBUSY){if(onHit)onHit();return}
+  FXBUSY=true;try{
+    const ar=att.getBoundingClientRect(),vr=vic.getBoundingClientRect(),acx=ar.left+ar.width/2,vcx=vr.left+vr.width/2,side=acx<vcx?-1:1;
+    const gap=(vr.width+ar.width)*(kind==='kiss'?.3:.32),dx=vcx+side*gap-acx,dy=vr.bottom-ar.bottom;
+    att.style.position='relative';att.style.zIndex=20;
+    const T=2300,a=att.animate([
+      {transform:'translate(0,0) scale(1) rotate(0)',easing:'ease-out'},
+      {transform:`translate(${side*16}px,0) scale(1.08,.92) rotate(${side*7}deg)`,offset:.17,easing:'ease-in'},
+      {transform:`translate(${dx}px,${dy}px) scale(1.1) rotate(${-side*9}deg)`,offset:.42},
+      {transform:`translate(${dx}px,${dy}px) scale(1.12) rotate(${-side*12}deg)`,offset:.6,easing:'ease-in-out'},
+      {transform:'translate(0,0) scale(1) rotate(0)'}],{duration:T});
+    v3bounce(att);await wait(T*.42);
+    const hx=vcx+side*vr.width*.14,hy=vr.top+vr.height*.45,sx=vcx+side*(gap*.55);
+    if(kind==='punch'){
+      fxEl('🥊',hx,hy,'glove',[{transform:`translate(${(sx-hx)}px,6px) scale(.5) rotate(${-side*20}deg)`,opacity:1},{transform:`translate(0,0) scale(1.5) rotate(${-side*20}deg)`,opacity:1,offset:.55},{transform:`translate(0,0) scale(1.6) rotate(${-side*20}deg)`,opacity:1,offset:.8},{transform:`translate(${(sx-hx)*.6}px,6px) scale(.8)`,opacity:0}],520);
+      await wait(190);if(onHit)onHit();hitFx(vic,-side)}
+    else{await wait(80);if(onHit)onHit();kissFx(vic)}
+    await a.finished.catch(()=>{});
+  }finally{att.style.zIndex='';att.style.position='';FXBUSY=false}}
+function incomingHit(){const v=q('#cat-me');if(!v||FXBUSY)return;FXBUSY=true;
+  const full=bruiseLvl(S.me);V3.forEach(x=>{if(x.id==='me'||x.id==='mini')x.br=Math.max(0,full-1)});if(lvl>=3)draw3d(performance.now());
+  const r=v.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height*.42,sx=innerWidth+50;
+  fxEl('🥊',x,y,'glove',[{transform:`translate(${sx-x}px,-20px) scale(.6) rotate(-20deg)`,opacity:1},{transform:'translate(0,0) scale(1.6) rotate(-20deg)',opacity:1,offset:.8},{transform:'translate(40px,0) scale(1.2)',opacity:0}],620);
+  setTimeout(()=>{hitFx(v,1);liveBruise('me');setTimeout(()=>{FXBUSY=false},900)},520)}
+
+/* ===== Обнимашки: много поглаживаний подряд ===== */
+let HT=[],LASTHUG=0;
+function hugCheck(){const t=Date.now();HT.push(t);HT=HT.filter(x=>t-x<5000);
+  if(tab==='partner'&&HT.length>=12&&!FXBUSY&&t-LASTHUG>9e4&&q('#cat-mini')&&q('#cat-partner')){HT=[];LASTHUG=t;hugRun(q('#cat-mini'),q('#cat-partner'))}}
+async function hugRun(att,vic){FXBUSY=true;let iv=0;try{
+  const ar=att.getBoundingClientRect(),vr=vic.getBoundingClientRect(),acx=ar.left+ar.width/2,vcx=vr.left+vr.width/2,dy0=vr.bottom-ar.bottom;
+  const rx=(vr.width+ar.width)*.31,ry=vr.height*.1,adj=vcx-(vr.width+ar.width)*.27-acx;
+  vic.style.position='relative';vic.style.zIndex=10;att.style.position='relative';
+  const D=7600,N=14,ks=[],at=(a)=>({x:vcx+rx*Math.cos(a)-acx,y:dy0+ry*Math.sin(a),sc:1+.13*Math.sin(a),z:Math.sin(a)>0?20:5});
+  const kf=(o,x,y,sc,rot,z,ez)=>({offset:o,transform:`translate(${x}px,${y}px) scale(${sc}) rotate(${rot}deg)`,zIndex:z,easing:ez||'linear'});
+  ks.push(kf(0,0,0,1,0,20,'ease-in-out'));
+  const a0=at(Math.PI);ks.push(kf(.11,a0.x,a0.y,a0.sc,0,a0.z,'linear'));
+  for(let i=1;i<=N;i++){const a=Math.PI+2*Math.PI*i/N,P=at(a);ks.push(kf(.11+.4*i/N,P.x,P.y,P.sc,Math.cos(a)*-6,P.z,'linear'))}
+  ks.push(kf(.56,adj,dy0,1.06,9,20,'ease-in-out'));
+  [.62,.68,.74,.80].forEach((o,i)=>ks.push(kf(o,adj,dy0,i%2?1.06:1.1,9+(i%2?0:2),20,'ease-in-out')));
+  ks.push(kf(.86,adj,dy0,1.06,9,20,'ease-in-out'));ks.push(kf(1,0,0,1,0,20,'ease-in-out'));
+  const A=att.animate(ks,{duration:D});
+  const lean=(o,r,sx)=>({offset:o,transform:`rotate(${r}deg) scale(${sx||1})`,easing:'ease-in-out'});
+  const Vk=[lean(0,0),lean(.11,0),lean(.2,-2),lean(.3,2),lean(.4,-2),lean(.5,1),lean(.56,-7,1.03),lean(.62,-7,1.07),lean(.68,-6,1.03),lean(.74,-7,1.07),lean(.80,-6,1.03),lean(.86,-7,1.03),lean(1,0)];
+  vic.animate(Vk,{duration:D});
+  v3bounce(att);const sparkle=()=>{const r=att.getBoundingClientRect();fxEl(['💗','💕','✨','💖'][Math.floor(Math.random()*4)],r.left+r.width/2,r.top+r.height*.2,'kfx',[{transform:'translateY(0) scale(.5)',opacity:0},{opacity:1,offset:.2},{transform:'translateY(-60px) scale(1.2)',opacity:0}],1300)};
+  await wait(D*.11);iv=setInterval(sparkle,380);
+  await wait(D*.45);clearInterval(iv);iv=0;
+  const mx=vcx+(adj+acx-vcx)*.45,my=vr.top+vr.height*.12;
+  fxEl('🤗',mx,my,'kfx',[{transform:'scale(.3)',opacity:0},{transform:'scale(1.8)',opacity:1,offset:.25},{transform:'translateY(-26px) scale(1.6)',opacity:1,offset:.8},{transform:'translateY(-50px) scale(1.4)',opacity:0}],2800).style.fontSize='40px';
+  fxEl('Обнимашки!',mx,my+34,'hg2',[{transform:'translateX(-50%) scale(.6)',opacity:0},{transform:'translateX(-50%) scale(1)',opacity:1,offset:.2},{transform:'translateX(-50%) translateY(-14px)',opacity:1,offset:.8},{transform:'translateX(-50%) translateY(-30px)',opacity:0}],2600);
+  [0,1,2,3,4,5].forEach(i=>setTimeout(()=>{fxEl(['💞','💗','💖','💕','💗','💞'][i],mx+(i-2.5)*22,my+60,'kfx',[{transform:'translateY(0) scale(.5)',opacity:0},{opacity:1,offset:.25},{transform:`translateY(-${60+i*8}px) scale(1.3)`,opacity:0}],1500)},i*260));
+  v3bounce(vic);try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+  await A.finished.catch(()=>{});
+ }finally{if(iv)clearInterval(iv);att.style.zIndex='';att.style.position='';vic.style.zIndex='';vic.style.position='';FXBUSY=false}}
 const addReq=(o)=>S.requests.unshift(Object.assign({id:tmp(),status:'pending',user_id:S.me.tg_id,created_at:nowIso()},o));
 const num=v=>Number(v)||0;
 
@@ -338,7 +424,7 @@ function render(){
   const tabs=[['home','🏠','Моё',0],['shop','🎁','Награды',0],['together','💡','Вместе',nP],['partner','💞','Партнёр',nA],['more','✨','Ещё',0]];
   q('#nav').innerHTML=tabs.map(t=>`<div class="${tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}"><b>${t[1]}</b>${t[2]}${t[3]?' ('+t[3]+')':''}</div>`).join('');
   q('#app').innerHTML=({home,shop,together:()=>banner()+spOutCard()+props(),partner,more}[tab])();
-  checkHit();bind3d();spAuto()}
+  checkHit();bind3d();spAuto();checkPetted()}
 
 function home(){
   let h=banner()+hero(S.me,'Привет, '+esc(S.me.name)+' 💗')+spPill()+catCard(S.me,'me')+'<h2>Мои задания</h2>';
@@ -417,14 +503,37 @@ function bdLayer(tm){const b=bdInfo(tm);if(!b)return'';const f=b.f,ph=b.phase,la
   return o}
 
 const banner=()=>'<div class="ban">AEGIS ГОЛУБОЙ<small>♥ LOVE XP ♥</small></div>';
-function moodNow(u){const t=Date.parse(u.mood_ts);return(!t||Date.now()-t>288e5)?'calm':(u.mood||'calm')}
+/* Настроение котика. Побеждает последнее событие: поглаживание или выбор настроения хозяином.
+   Погладил партнёр: 15 мин «любит», до 45 мин «радуется». Погладил себя: 20 мин «радуется».
+   Любое поглаживание снимает злость, грусть и прочее выбранное вручную. Не гладили 8 часов (днём) — грустит. */
+const PET_LOVE=15*6e4,PET_JOY=45*6e4,PET_SELF=20*6e4,NEGL=8*36e5;
+function moodNow(u){const T=nowS(),pa=Date.parse(u.pet_at)||0,ma=Date.parse(u.mood_ts)||0;
+  if(pa&&pa>=ma){const d=T-pa;if(String(u.pet_by)===String(u.tg_id)){if(d<PET_SELF)return'joy'}else{if(d<PET_LOVE)return'love';if(d<PET_JOY)return'joy'}}
+  else if(ma&&T-ma<288e5)return u.mood||'calm';
+  if(pa&&T-pa>NEGL&&new Date(T).getHours()>=8)return'sad';
+  return'calm'}
+function liveMood(w){const u=w==='me'?S.me:S.partner,m=moodNow(u),ids=w==='me'?['me','mini']:['pp'];
+  V3.forEach(v=>{if(ids.includes(v.id))v.mood=m});
+  [w==='me'?'#cat-me':'#cat-partner'].forEach(sel=>{const b=q(sel);if(b)b.className=b.className.replace(/\bm-\w+/g,'m-'+m)});
+  if(w==='me')document.querySelectorAll('#cat-me .moods button').forEach(b=>b.classList.toggle('on',b.dataset.id===m));
+  else{const e=q('#pmood');if(e)e.textContent=MOODS.find(x=>x[0]===m)[2]}
+  if(lvl>=3)draw3d(performance.now())}
+let PETSHOWN=0;
+const PURR=['Мур 💞','Мррр… приятно 💗','Меня погладили! ✨','Ещё, пожалуйста 💞'];
+function checkPetted(){try{const u=S.me,pa=Date.parse(u.pet_at)||0;if(!pa||tab!=='home'||String(u.pet_by)!==String(S.partner.tg_id))return;
+  if(localStorage.getItem('seenPet')===u.pet_at)return;localStorage.setItem('seenPet',u.pet_at);
+  if(nowS()-pa>6e5||nowS()-PETSHOWN<12e4||q('#modal').innerHTML.trim())return;PETSHOWN=nowS();
+  const b=q('#cat-me');if(!b)return;const r=b.getBoundingClientRect();
+  setTimeout(()=>{V3.forEach(v=>{if(v.id==='me')v.bT=performance.now()});if(lvl>=3)draw3d(performance.now());
+    for(let i=0;i<5;i++){const e=document.createElement('span');e.className='hp';e.textContent=['💗','💕','✨','💞','💗'][i];e.style.left=(r.left+r.width*(.25+i*.12))+'px';e.style.top=(r.top+r.height*.45)+'px';e.style.animationDelay=(i*.12)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),1800)}
+    showBubble(PURR[Math.floor(Math.random()*PURR.length)],b);{const bb=b.querySelector('.bub');if(bb)bb.style.bottom='270px'}try{tg.HapticFeedback.notificationOccurred('success')}catch(x){}},700)}catch(e){}}
 const COL=[['white','Белый (глина)'],['black','Чёрный'],['cream','Кремовый'],['pink','Розовый'],['gray','Серый'],['ginger','Рыжий']];
 function catSVG(u,id,party){const mo=moodNow(u),col=(COL.some(x=>x[0]===u.cat_color)||u.cat_color==='gold')?u.cat_color:'white';
-  return `<div class="cw"><canvas class="cat c3" width="320" height="320" data-id="${id}" data-color="${col}" data-mood="${mo}" data-extra="${u.cat_extra||'none'}" data-party="${(party===undefined?isBd(u):party)?1:0}"></canvas></div>`}
+  return `<div class="cw"><canvas class="cat c3" width="320" height="320" data-id="${id}" data-color="${col}" data-mood="${mo}" data-br="${bruiseLvl(u).toFixed(2)}" data-extra="${u.cat_extra||'none'}" data-party="${(party===undefined?isBd(u):party)?1:0}"></canvas></div>`}
 const isBd=u=>S&&String(u.tg_id)===String(S.bdayId)&&['day','after'].includes(S.bdayPhase);
 let V3=[],RAF=0,lvl=0,bad=0,lastT=0,fr=0,ok3=null;
 function bind3d(){const list=[...document.querySelectorAll('canvas.c3')];
-  V3=list.map(c=>({c,id:c.dataset.id,color:c.dataset.color,mood:c.dataset.mood,extra:c.dataset.extra,party:c.dataset.party==='1',bT:-1e9}));
+  V3=list.map(c=>({c,id:c.dataset.id,color:c.dataset.color,mood:c.dataset.mood,extra:c.dataset.extra,br:parseFloat(c.dataset.br)||0,party:c.dataset.party==='1',bT:-1e9}));
   if(ok3===null)ok3=CAT3D.init(320);
   if(!ok3){list.forEach(c=>{c.outerHTML='<div class="cat" style="font-size:110px;line-height:1.1;text-align:center">🐱</div>'});return}
   if(!RAF)RAF=requestAnimationFrame(tick);draw3d(performance.now())}
@@ -434,13 +543,13 @@ function idle(t,sd){const P=6.5,k=Math.floor(t/P),tt=t-k*P,T=2.4;if(tt>T)return{
 function draw3d(now){const t=now/1000;
   V3.forEach(v=>{const dt=(now-v.bT)/1000,b=dt<1.3?.075*Math.exp(-3*dt)*Math.abs(Math.sin(dt*13)):0,ph=(t+(v.id==='pp'?1.9:0))%4.4,bl=ph<.17?Math.sin(ph/.17*Math.PI):0;
     const I=(v.mood==='sleep'||v.mood==='anger')?{}:idle(t,v.id.charCodeAt(0)+v.id.length);
-    CAT3D.draw(v.c,{time:t+(v.id==='pp'?1.7:0),mood:v.mood,color:v.color,extra:v.extra,party:v.party,blink:Math.max(bl,(I.yawn||0)*.85),bounce:b,tilt:I.tilt,ear:I.ear,wag:I.wag,yawn:I.yawn,look:I.look})})}
+    CAT3D.draw(v.c,{time:t+(v.id==='pp'?1.7:0),mood:v.mood,color:v.color,extra:v.extra,br:v.br,party:v.party,blink:Math.max(bl,(I.yawn||0)*.85),bounce:b,tilt:I.tilt,ear:I.ear,wag:I.wag,yawn:I.yawn,look:I.look})})}
 function tick(now){RAF=requestAnimationFrame(tick);if(document.hidden||!V3.length||lvl>=3)return;
   if(lastT){const d=now-lastT;if(d>45)bad++;else bad=Math.max(0,bad-.2);if(bad>20){lvl++;bad=0}}lastT=now;
   if(++fr%[2,4,8][lvl])return;draw3d(now)}
 function catCard(u,w){const m=moodNow(u);return `<div class="card catbox m-${m}" id="cat-${w}" data-a="petme">${w==='me'?bdLayer():''}${catSVG(u,w)}<div class="nm">${esc(u.cat_name||'Котик')} <span class="mu sm">· тапни, чтобы погладить</span></div><div class="moods">${MOODS.map(x=>`<button class="${m===x[0]?'on':''}" data-a="mood" data-id="${x[0]}">${x[1]}</button>`).join('')}</div></div>`}
-function partnerCat(){const P=S.partner,m=moodNow(P),left=36e5-(Date.now()-(Date.parse(S.me.last_slap)||0));
-  return `<div class="card"><div class="pair"><div id="cat-mini" class="catbox">${catSVG(S.me,'mini')}</div><div id="cat-partner" class="catbox big m-${m}" data-a="petp">${catSVG(P,'pp')}</div></div><div class="catbox"><div class="nm">${esc(P.cat_name||'Котик')} · ${MOODS.find(x=>x[0]===m)[2]}</div><button style="margin-top:8px" data-a="slap" ${left>0?'disabled':''}>🥊 ${left>0?'Бонк через '+Math.ceil(left/6e4)+' мин':'Дать бонк мягкой битой'}</button></div></div>`}
+function partnerCat(){const P=S.partner,m=moodNow(P),kissable=bruiseLvl(P)>.25&&String(P.hit_by)===String(S.me.tg_id),left=36e5-(Date.now()-(Date.parse(S.me.last_slap)||0));
+  return `<div class="card"><div class="pair"><div id="cat-mini" class="catbox">${catSVG(S.me,'mini')}</div><div id="cat-partner" class="catbox big m-${m}" data-a="petp">${catSVG(P,'pp')}</div></div><div class="catbox"><div class="nm">${esc(P.cat_name||'Котик')} · <span id="pmood">${MOODS.find(x=>x[0]===m)[2]}</span></div>${kissable?'<div class="mu sm" style="margin-top:6px">У котика синяки 🟣 Они пройдут за день, или вылечи поцелуем</div><button class="g" style="margin-top:6px" data-a="kiss">💋 Вылечить поцелуем</button>':''}<button style="margin-top:8px" data-a="slap" ${left>0?'disabled':''}>🥊 ${left>0?'Бонк через '+Math.ceil(left/6e4)+' мин':'Дать бонк мягкой битой'}</button></div></div>`}
 const GL=()=>S.achievements.some(a=>a.id==='A19'&&a.earned);
 const BDU=()=>!!(S&&S.achievements&&S.achievements.some(a=>a.id==='A20'&&a.earned));
 const EXL=()=>[['none','Без аксессуара']].concat(GL()?[['glasses','Очки 🤓']]:[]).concat(BDU()?[['crown','Корона именинницы 👑'],['hat','Праздничный колпак 🎉'],['teddy','Плюшевый мишка в лапах 🧸']]:[]);
@@ -524,7 +633,7 @@ function blowOut(){if(BLOWN)return;const c=q('.ckbig .cake');if(!c)return;BLOWN=
   setTimeout(()=>{confetti();try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}},1000);
   if(!(PREV&&PREV.preview))act('blowCandles',{wish:(q('#wishtxt')||{}).value||'',secret:WSEC},null,()=>{if(S.birthday)S.birthday.blown=true});
   setTimeout(()=>{BLOWN=false;openBday(true)},2600)}
-function pvRender(nf){PVD.day=Number(q('#pvd').value);PVD.h=Number(q('#pvh').value);const tm={m:12,d:PVD.day>15?20:PVD.day,h:PVD.h},her=Object.assign({},S.partner,{mood:'calm',mood_ts:''});
+function pvRender(nf){PVD.day=Number(q('#pvd').value);PVD.h=Number(q('#pvh').value);const tm={m:12,d:PVD.day>15?20:PVD.day,h:PVD.h},her=Object.assign({},S.partner,{mood:'calm',mood_ts:'',pet_at:'',pet_by:''});
   q('#pvroom').innerHTML=`<div class="card catbox pvr" style="margin:0;min-height:300px">${bdLayer(tm)}${catSVG(her,'pr',PVD.day>=15)}</div>`;
   q('#pvlbl').textContent='Декабрь, '+(PVD.day>15?PVD.day+', после дня рождения':PVD.day+(PVD.day===14?', '+PVD.h+':00 МСК':''));bind3d();
   if(nf===true)return;clearTimeout(PVT);PVT=setTimeout(async()=>{try{PREV=await api('bdayPreview',{day:PVD.day});if(PREV&&PREV.bear&&q('#pvroom'))pvRender(true)}catch(e){}},250)}
@@ -538,9 +647,10 @@ function confetti(){const c=document.createElement('canvas');c.style.cssText='po
   const P=Array.from({length:110},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,vx:(Math.random()-.5)*2,vy:2+Math.random()*3,r:3+Math.random()*4,c:cl[(Math.random()*5)|0],a:Math.random()*6}));let t=0;
   (function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx+Math.sin(p.a+=.08);p.y+=p.vy;x.fillStyle=p.c;x.fillRect(p.x,p.y,p.r,p.r*1.6)});if(++t<240)requestAnimationFrame(f);else c.remove()})()}
 let pend={me:0,partner:0},pt;
-function pet(w,e){pend[w]++;V3.forEach(v=>{if((w==='me'&&v.id==='me')||(w==='partner'&&v.id==='pp'))v.bT=performance.now()});if(lvl>=3)draw3d(performance.now());const x=(e&&e.clientX)||innerWidth/2,y=(e&&e.clientY)||300;
+function pet(w,e){pend[w]++;{const u=w==='me'?S.me:S.partner;u.pet_at=new Date(nowS()).toISOString();u.pet_by=S.me.tg_id;liveMood(w)}V3.forEach(v=>{if((w==='me'&&v.id==='me')||(w==='partner'&&v.id==='pp'))v.bT=performance.now()});if(lvl>=3)draw3d(performance.now());const x=(e&&e.clientX)||innerWidth/2,y=(e&&e.clientY)||300;
   for(let i=0;i<3;i++){const s=document.createElement('span');s.className='hp';s.textContent=['💗','💕','✨'][i];s.style.left=(x+i*18-18)+'px';s.style.top=y+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),1300)}
   try{tg.HapticFeedback.impactOccurred('light')}catch(x){}
+  if(w==='partner')hugCheck();
   clearTimeout(pt);pt=setTimeout(flush,1500)}
 async function flush(){for(const w of['me','partner']){const n=pend[w];if(n){pend[w]=0;try{await api('pet',{whose:w,count:n},uuid())}catch(e){}}}}
 function bonk(){const a=q('#cat-mini'),b=q('#cat-partner')||q('#cat-me');
@@ -548,12 +658,13 @@ function bonk(){const a=q('#cat-mini'),b=q('#cat-partner')||q('#cat-me');
   if(b){b.classList.add('hit');b.insertAdjacentHTML('beforeend','<div class="bat">🏏</div><div class="bonk">БОНК!</div>');setTimeout(()=>{b.classList.remove('hit');b.querySelectorAll('.bat,.bonk').forEach(x=>x.remove())},2100)}
   try{tg.HapticFeedback.impactOccurred('heavy')}catch(x){}}
 function checkHit(){try{const h=S.me.hit_at;if(!h||tab!=='home')return;if(localStorage.getItem('seenHit')===h)return;localStorage.setItem('seenHit',h);
-  if(Date.now()-Date.parse(h)<864e5){toast('🥊 Кот '+(S.partner.cat_name||S.partner.name)+' дал бонк твоему коту!');setTimeout(bonk,500)}}catch(e){}}
+  if(Date.now()-Date.parse(h)<864e5){toast('🥊 Кот '+(S.partner.cat_name||S.partner.name)+' дал бонк твоему коту!');setTimeout(incomingHit,600)}}catch(e){}}
 
 const H={
   petme:(d,e)=>pet('me',e),petp:(d,e)=>pet('partner',e),
-  mood:d=>act('setMood',{mood:d.id},'Настроение обновлено',()=>{S.me.mood=d.id;S.me.mood_ts=nowIso()}),
-  slap:()=>{act('slap',{},'Бонк! 🥊',()=>{S.me.last_slap=nowIso()});bonk()},
+  mood:d=>act('setMood',{mood:d.id},'Настроение обновлено',()=>{S.me.mood=d.id;S.me.mood_ts=new Date(nowS()+1).toISOString()}),
+  slap:()=>{const P=S.partner;act('slap',{},null);runAt(q('#cat-mini'),q('#cat-partner'),'punch',()=>{S.me.last_slap=nowIso();P.bruises=Math.min(5,Math.round(bruiseLvl(P))+1);P.hit_at=nowIso();P.hit_by=S.me.tg_id;liveBruise('partner')})},
+  kiss:()=>{const P=S.partner;act('kiss',{},null);runAt(q('#cat-mini'),q('#cat-partner'),'kiss',()=>{P.bruises=Math.max(0,Math.ceil(bruiseLvl(P))-1);P.pet_at=new Date(nowS()).toISOString();P.pet_by=S.me.tg_id;liveBruise('partner');liveMood('partner')})},
   savecat:()=>{const n=q('#c_name').value,c=q('#c_col').value,e=q('#c_ext').value,nu=q('#c_nud').value;act('setCat',{name:n,color:c,extra:e,nudges:nu},'Котик сохранён 🐾',()=>{S.me.cat_name=n;S.me.cat_color=c;S.me.cat_extra=e;S.me.nudges=nu})},
   tab:d=>{tab=d.id;render();scrollTo(0,0)},
   task:d=>act('submitTask',{taskId:d.id},'Отправлено на проверку 💌',()=>{const t=S.tasks.find(x=>String(x.id)===d.id)||{};addReq({type:'task',item_id:d.id,title:t.title,amount:t.xp})}),
