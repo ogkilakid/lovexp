@@ -116,6 +116,23 @@ img.cat{object-fit:contain;-webkit-user-drag:none;user-select:none}
 .cks{text-align:center}.ckbig{display:flex;justify-content:center;padding:30px 0 10px}.ckbig .cake{transform:scale(1.9);transform-origin:50% 100%;margin:20px 0 10px}.ckt{font-size:17px;margin:8px 0 14px}#holdbtn.hold{background:linear-gradient(90deg,#ffd36b,#ff7fb5);color:#2a1a55}
 .bub{position:absolute;right:-6px;bottom:84px;width:max-content;max-width:min(220px,66vw);text-align:center;line-height:1.3;background:#fff;color:#2a1a55;padding:6px 11px;border-radius:12px;font-size:13px;box-shadow:0 4px 10px #0006;z-index:8;animation:fiin .3s ease both}.bub::after{content:'';position:absolute;right:34px;bottom:-5px;border:5px solid transparent;border-bottom:0;border-top-color:#fff}
 .dots i{display:inline-block;width:6px;height:6px;margin:0 2px;border-radius:50%;background:#7a63b8;animation:dt 1s infinite}.dots i:nth-child(2){animation-delay:.2s}.dots i:nth-child(3){animation-delay:.4s}@keyframes dt{0%,100%{opacity:.25;transform:translateY(0)}50%{opacity:1;transform:translateY(-3px)}}
+.spill{display:flex;align-items:center;gap:10px;margin:10px 0;padding:10px 14px;border-radius:18px;background:linear-gradient(120deg,#ff4fa0,#8a5cff);box-shadow:0 6px 18px #ff4fa04d;cursor:pointer;position:relative;overflow:hidden;font-size:14px}
+.spill::after{content:'';position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#ffffff55,transparent);animation:sph 3.8s ease-in-out infinite}@keyframes sph{0%,55%{left:-60%}100%{left:120%}}
+.spill .spi{font-size:22px;animation:spf 2.4s ease-in-out infinite}.spill .spn{flex:1;line-height:1.2}.spill .spn small{display:block;opacity:.85;font-size:12px}
+.spm{font-family:ui-monospace,Menlo,monospace;font-weight:700;background:#0004;padding:4px 9px;border-radius:10px;font-size:13px;white-space:nowrap}
+@keyframes spf{50%{transform:translateY(-3px) rotate(-6deg)}}
+.spov{justify-content:center}
+.spcard{position:relative;width:calc(100% - 28px);max-width:360px;margin:0 auto;padding:30px 20px 20px;border-radius:28px;text-align:center;background:radial-gradient(120% 80% at 50% 0,#5a2a9a,#1d1040 70%);border:1px solid #ffd36b99;box-shadow:0 0 0 1px #ff4fa055,0 0 44px #ff4fa066,0 24px 54px #000b;animation:spp .5s cubic-bezier(.2,1.3,.4,1) both;overflow:hidden}
+@keyframes spp{from{opacity:0;transform:translateY(24px) scale(.92)}}
+.spcard::before{content:'';position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent,#ffd36b22,transparent 30%,#ff4fa022,transparent 60%);animation:spr 9s linear infinite;pointer-events:none}@keyframes spr{to{transform:rotate(360deg)}}
+.spcard>*{position:relative}
+.spcard .spx{position:absolute;top:10px;right:10px;padding:6px 11px;border-radius:12px}
+.sprib{display:inline-block;font-size:11px;letter-spacing:.18em;font-weight:800;color:#2a1a55;background:linear-gradient(90deg,#ffd36b,#ffb3d6);padding:5px 14px;border-radius:99px}
+.spico{font-size:58px;margin:12px 0 2px;animation:spf 2.6s ease-in-out infinite;filter:drop-shadow(0 6px 12px #ff4fa088)}
+.spcard h3{margin:4px 0 6px;font-size:20px}
+.spxp{font-size:38px;font-weight:800;color:#ffd36b;text-shadow:0 0 18px #ffd36b66;margin:8px 0 2px}.spxp small{font-size:13px;font-weight:600;opacity:.85}
+.sptm{display:inline-block;font-family:ui-monospace,Menlo,monospace;font-size:22px;font-weight:700;background:#0005;padding:6px 16px;border-radius:14px;margin:8px 0 6px}
+.spbar{height:6px;border-radius:6px;background:#ffffff22;margin:6px 8px 12px;overflow:hidden}.spbar i{display:block;height:100%;background:linear-gradient(90deg,#ff4fa0,#ffd36b);border-radius:6px;transition:width 1s linear}
 </style></head><body>
 <div id="app"><div class="card">Загрузка… 💗</div></div><nav id="nav"></nav><div id="toast"></div><div id="modal"></div>
 <script>
@@ -268,9 +285,39 @@ function act(action,params,msg,opt){
 async function load(first){
   try{const n=await api('getState');
     if(S){const d=Number(n.me.balance)-Number(S.me.balance);if(d>0)burst('+'+d+' XP')}
-    S=n;try{localStorage.setItem('st',JSON.stringify(n))}catch(e){}render()}
+    S=n;{const so=Date.parse(n.now);if(so)OFF=so-Date.now()}try{localStorage.setItem('st',JSON.stringify(n))}catch(e){}render()}
   catch(e){if(first&&!S)q('#app').innerHTML='<div class="card">⚠️ '+esc(e.message)+'</div>';else toast('⚠️ '+e.message)}}
 const nowIso=()=>new Date().toISOString(),tmp=()=>'tmp'+Date.now()+Math.random().toString(36).slice(2,6);
+
+/* ===== Спецакция: задание на 24 часа за XP ===== */
+let OFF=0,SPSEEN='';
+const nowS=()=>Date.now()+OFF,SPS=()=>(S&&S.specials)||[];
+const fmtLeft=ms=>{ms=Math.max(0,Math.floor(ms/1000));const p=n=>String(n).padStart(2,'0');return p(Math.floor(ms/3600))+':'+p(Math.floor(ms%3600/60))+':'+p(ms%60)};
+function spState(s){const r=S.requests.find(x=>String(x.item_id)==='SP-'+s.id);
+  if(s.status==='done'||(r&&r.status==='approved'))return'done';
+  if(r&&r.status==='pending')return'wait';
+  return Date.parse(s.expires_at)>nowS()?'active':'expired'}
+const specIn=()=>SPS().find(s=>String(s.to_id)===String(S.me.tg_id)&&['active','wait'].includes(spState(s)));
+const specOut=()=>SPS().find(s=>String(s.from_id)===String(S.me.tg_id)&&['active','wait'].includes(spState(s)));
+function spPill(){const s=specIn();if(!s)return'';const w=spState(s)==='wait';
+  return `<div class="spill" data-a="spec" data-id="${esc(s.id)}"><span class="spi">${esc(s.icon)||'🎯'}</span><span class="spn"><b>Спецзадание</b><small>+${esc(s.xp)} XP · ${esc(s.title)}</small></span><span class="spm" ${w?'':`data-spx="${esc(s.expires_at)}"`}>${w?'на проверке':fmtLeft(Date.parse(s.expires_at)-nowS())}</span></div>`}
+function openSpec(id){const s=SPS().find(x=>String(x.id)===String(id));if(!s)return;const st=spState(s),mine=String(s.to_id)===String(S.me.tg_id);if(!mine)return;
+  const from=nameOf(s.from_id),left=Date.parse(s.expires_at)-nowS();
+  q('#modal').innerHTML=`<div class="ov spov" onclick="if(event.target===this)H.close()"><div class="spcard"><button class="g spx" data-a="close">✕</button><div class="sprib">✨ СПЕЦЗАДАНИЕ ✨</div><div class="spico">${esc(s.icon)||'🎯'}</div><h3>${esc(s.title)}</h3>${s.description?`<p class="mu">${esc(s.description)}</p>`:''}<div class="spxp">+${esc(s.xp)} <small>LOVE XP</small></div>${st==='wait'?'<div class="sptm">⏳ на проверке</div>':`<div class="sptm" data-spx="${esc(s.expires_at)}">${fmtLeft(left)}</div><div class="spbar"><i data-spb style="width:${Math.max(0,Math.min(100,left/864e3))}%"></i></div>`}<p class="mu sm" style="margin:0 0 14px">От ${esc(from)} · действует 24 часа · отменить нельзя</p>${st==='active'?`<button style="width:100%" data-a="spdo" data-id="${esc(s.id)}">Готово, отправить на проверку</button>`:st==='wait'?'<div class="mu sm">Ждём подтверждения 💌</div>':''}</div></div>`}
+function openSpecForm(){q('#modal').innerHTML=`<div class="ov"><div class="card"><div class="row"><h3>🎯 Спецзадание партнёру</h3><button class="g" data-a="close">✕</button></div><input id="sp_t" maxlength="80" placeholder="Что нужно сделать"><input id="sp_d" maxlength="200" placeholder="Подробности (по желанию)"><input id="sp_x" type="number" inputmode="numeric" placeholder="Награда в XP (1–2000)"><input id="sp_i" maxlength="4" placeholder="Иконка (эмодзи, по желанию)"><div class="mu sm" style="margin:6px 0 10px">Действует 24 часа. Отменить или изменить нельзя. Когда выполнит, вы подтвердите, и XP начислятся.</div><button data-a="spsend" style="width:100%">Отправить</button></div></div>`}
+function spOutCard(){const s=specOut();
+  if(!s)return `<h2>🎯 Спецакция</h2><div class="card"><div class="mu sm" style="margin-bottom:10px">Дайте партнёру особое задание на 24 часа: что делать и сколько XP, решаете вы.</div><button data-a="spnew">🎯 Дать спецзадание</button></div>`;
+  const w=spState(s)==='wait';
+  return `<h2>🎯 Спецакция</h2><div class="card"><div class="row"><div class="ico">${esc(s.icon)||'🎯'}</div><div class="grow"><b>${esc(s.title)}</b><div class="mu sm">+${esc(s.xp)} XP · ${w?'выполнено, ждёт вашего подтверждения':'ещё не выполнено'}</div></div>${w?'':`<span class="spm" data-spx="${esc(s.expires_at)}">${fmtLeft(Date.parse(s.expires_at)-nowS())}</span>`}</div><div class="mu sm" style="margin-top:8px">Отменить нельзя до конца срока.</div></div>`}
+function spAuto(){const s=specIn();if(!s||tab!=='home'||spState(s)!=='active'||PREV)return;let seen=SPSEEN;try{seen=seen||localStorage.getItem('spseen')||''}catch(e){}
+  if(seen===String(s.id)||q('#modal').innerHTML.trim())return;SPSEEN=String(s.id);try{localStorage.setItem('spseen',s.id)}catch(e){}
+  setTimeout(()=>{if(!q('#modal').innerHTML.trim()&&tab==='home')openSpec(s.id)},900)}
+let spRe=0;
+function spTick(){const els=document.querySelectorAll('[data-spx]');if(!els.length)return;let gone=false;
+  els.forEach(e=>{const ms=Date.parse(e.dataset.spx)-nowS();e.textContent=ms>0?fmtLeft(ms):'время вышло';if(ms<=0)gone=true});
+  const b=q('[data-spb]');if(b){const e=q('.spcard [data-spx]');if(e)b.style.width=Math.max(0,Math.min(100,(Date.parse(e.dataset.spx)-nowS())/864e3))+'%'}
+  if(gone&&!spRe&&!q('.spcard')){spRe=1;setTimeout(()=>{spRe=0;if(!q('.spcard'))render()},600)}}
+setInterval(spTick,1000);
 const addReq=(o)=>S.requests.unshift(Object.assign({id:tmp(),status:'pending',user_id:S.me.tg_id,created_at:nowIso()},o));
 const num=v=>Number(v)||0;
 
@@ -290,11 +337,11 @@ function render(){
   const nP=S.proposals.filter(x=>String(x.to_id)===me&&x.status==='pending').length;
   const tabs=[['home','🏠','Моё',0],['shop','🎁','Награды',0],['together','💡','Вместе',nP],['partner','💞','Партнёр',nA],['more','✨','Ещё',0]];
   q('#nav').innerHTML=tabs.map(t=>`<div class="${tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}"><b>${t[1]}</b>${t[2]}${t[3]?' ('+t[3]+')':''}</div>`).join('');
-  q('#app').innerHTML=({home,shop,together:()=>banner()+props(),partner,more}[tab])();
-  checkHit();bind3d()}
+  q('#app').innerHTML=({home,shop,together:()=>banner()+spOutCard()+props(),partner,more}[tab])();
+  checkHit();bind3d();spAuto()}
 
 function home(){
-  let h=banner()+hero(S.me,'Привет, '+esc(S.me.name)+' 💗')+catCard(S.me,'me')+'<h2>Мои задания</h2>';
+  let h=banner()+hero(S.me,'Привет, '+esc(S.me.name)+' 💗')+spPill()+catCard(S.me,'me')+'<h2>Мои задания</h2>';
   S.tasks.forEach(t=>{const n=S.requests.filter(r=>r.type==='task'&&r.status==='pending'&&String(r.item_id)===String(t.id)).length;
     h+=`<div class="card"><div class="row"><div class="ico">${esc(t.icon)||'⭐'}</div><div class="grow"><b>${esc(t.title)}</b>${hid(t.active)}<div class="mu sm">${esc(t.description)}</div><div class="xp">+${t.xp} XP</div>${n?'<div class="mu sm">⏳ на проверке: '+n+'</div>':''}</div>${on(t.active)?`<button data-a="task" data-id="${esc(t.id)}">Готово</button>`:''}</div><div class="rt">${edt('Tasks',t)}</div></div>`});
   h+=add('Tasks','Добавить задание')+'<h2>Мои штрафы (согласованные)</h2>';
@@ -517,7 +564,14 @@ const H={
   pen:d=>ask('Применить штраф «'+d.n+'»? Он согласован заранее.',()=>act('applyPenalty',{penaltyId:d.id},'Штраф применён',()=>{const p=S.partnerPenalties.find(x=>String(x.id)===d.id);if(p)S.partner.balance=num(S.partner.balance)-num(p.xp)})),
   del:d=>ask('Удалить «'+d.n+'»?',()=>act('deleteItem',{sheet:d.sh,id:d.id},'Удалено',()=>{S[KEY[d.sh]]=S[KEY[d.sh]].filter(x=>String(x.id)!==d.id)})),
   edit:d=>openForm(d.sh,S[KEY[d.sh]].find(x=>String(x.id)===d.id)),
-  prop:openProp,close:()=>{q('#modal').innerHTML='';PREV=null;stopMic()},
+  prop:openProp,
+  spec:d=>openSpec(d.id),spnew:openSpecForm,
+  spdo:d=>{const s=SPS().find(x=>String(x.id)===d.id)||{};q('#modal').innerHTML='';act('doSpecial',{id:d.id},'Отправлено на проверку 💌',()=>addReq({type:'task',item_id:'SP-'+d.id,title:'🎯 '+(s.title||''),amount:s.xp||0}))},
+  spsend:()=>{const o={title:q('#sp_t').value.trim(),description:q('#sp_d').value.trim(),xp:q('#sp_x').value,icon:q('#sp_i').value.trim()};
+    if(!o.title)return toast('Напишите, что нужно сделать');const x=Math.floor(Number(o.xp));if(!(x>=1&&x<=2000))return toast('Награда от 1 до 2000 XP');
+    ask('Спецзадание нельзя будет отменить в течение 24 часов. Отправить?',()=>{q('#modal').innerHTML='';
+      act('createSpecial',o,'Спецзадание отправлено 🎯',()=>{S.specials=S.specials||[];S.specials.unshift({id:tmp(),from_id:S.me.tg_id,to_id:S.partner.tg_id,title:o.title,description:o.description,xp:x,icon:o.icon||'🎯',created_at:nowIso(),expires_at:new Date(nowS()+864e5).toISOString(),status:'active',request_id:''})})})},
+  close:()=>{q('#modal').innerHTML='';PREV=null;stopMic()},
   gbear:(d,e)=>{const inPv=!!q('#pvroom'),b=inPv?PREV:S.birthday;if(!b||!b.bear)return;const st=b.bear.stage;if(st<4)return;
     if(st===4){const el=e&&e.target.closest('.gbear');if(el){el.classList.remove('tw');void el.offsetWidth;el.classList.add('tw');setTimeout(()=>el.classList.remove('tw'),1000)}return}
     if(inPv)return toast('Здесь расстёгивается молния (в предпросмотре не работает)');openZip()},
