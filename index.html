@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Underdog&family=Russo+One&family=Marck+Script&display=swap" rel="stylesheet"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Underdog&family=Russo+One&display=swap" rel="stylesheet"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LOVE XP</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -97,7 +97,7 @@ select{width:100%;margin:5px 0;padding:11px;border-radius:12px;border:1px solid 
 .sgn{position:absolute;right:10px;top:50px;width:98px;z-index:3;cursor:default;filter:drop-shadow(0 5px 6px #0007)}
 .sgn.ed{cursor:pointer}
 .sgn .sgb{transform:rotate(4deg);transform-origin:50% 100%;position:relative;min-height:54px;padding:9px 8px 8px;display:flex;align-items:center;justify-content:center;text-align:center;border:3px solid #5a3818;border-radius:6px;
- font:400 16px/1.05 'Marck Script','Segoe Script','Comic Sans MS',cursive;color:#2e1707;text-shadow:0 1px 0 #f0d49a99,0 -1px 0 #0003;word-break:break-word;
+ font:400 15px/1.12 'Russo One','Arial Black','Segoe UI',sans-serif;letter-spacing:.02em;color:#2a1405;text-shadow:0 1px 0 #f3d9a0cc;word-break:break-word;
  background:radial-gradient(circle at 20% 18%,#0000 0 5px,#5a381826 6px 7px,#0000 8px),radial-gradient(circle at 72% 70%,#0000 0 4px,#5a381826 5px 6px,#0000 7px),
   repeating-linear-gradient(94deg,#0000 0 13px,#5a381822 13px 14px,#0000 14px 22px),repeating-linear-gradient(0deg,#ffffff12 0 2px,#0000 2px 6px),linear-gradient(#d3a566,#b58645 55%,#a3733a);
  box-shadow:inset 0 2px 0 #f3d9a099,inset 0 -3px 0 #5a38184d,inset 0 0 0 2px #e7c78a55}
@@ -119,7 +119,7 @@ select{width:100%;margin:5px 0;padding:11px;border-radius:12px;border:1px solid 
 .sgr{display:none;position:absolute;top:-14px;right:-14px;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #5a3818;color:#5a3818;font:700 15px/22px sans-serif;text-align:center;z-index:5;box-shadow:0 2px 4px #0006;cursor:grab;touch-action:none}
 .sgn.rot .sgr{display:block;animation:sgpop .25s}@keyframes sgpop{from{transform:scale(.3)}to{transform:scale(1)}}
 .card.catbox>.sgn{right:12px;left:auto;top:50px;bottom:auto}
-.pair #cat-mini .sgn{right:-16px;top:auto;bottom:22px;width:80px}.pair #cat-mini .sgn .sgb{font-size:13px;min-height:40px;padding:7px 5px 6px}.pair #cat-partner .sgn{right:-2px;top:auto;bottom:34px}
+.pair #cat-mini .sgn{right:-16px;top:auto;bottom:22px;width:80px}.pair #cat-mini .sgn .sgb{min-height:40px;padding:7px 5px 6px}.pair #cat-partner .sgn{right:-2px;top:auto;bottom:34px}
 .pair{display:flex;align-items:flex-end;justify-content:center}.pair .cat{width:120px;height:120px}.pair .big .cat{width:170px;height:170px}
 .stand .cat{animation:std 1.5s both}@keyframes std{0%{transform:none}25%{transform:scale(1.1,1.35) translateY(-14px) rotate(-8deg)}55%{transform:translate(60px,-14px) scale(1.1,1.35) rotate(16deg)}80%{transform:translate(60px,-14px) rotate(8deg)}100%{transform:none}}
 .hit .cat{animation:ht 1.3s .5s both}@keyframes ht{0%{transform:none}20%{transform:translateX(24px) scaleX(.8) rotate(14deg)}45%{transform:translateX(-12px) rotate(-8deg)}75%{transform:translateX(5px)}100%{transform:none}}
@@ -644,10 +644,11 @@ function tick(now){RAF=requestAnimationFrame(tick);if(document.hidden||!V3.lengt
 const sgText=w=>String((w==='me'?S.me:S.partner).sign_text||'').trim();
 const SGP=(()=>{try{return JSON.parse(localStorage.getItem('sgp')||'{}')}catch(e){return{}}})();
 const sgSave=()=>{try{localStorage.setItem('sgp',JSON.stringify(SGP))}catch(e){}};
+const sgFs=(t,mini)=>{const n=String(t).length,b=n<=6?19:n<=12?16:n<=22?13:11;return Math.round(b*(mini?.82:1))};
 const sgAng=(o,hold)=>o.a!=null?o.a:(hold?-3:4);
 const sgPos=o=>o.x!=null?`left:${o.x}%;top:${o.y}%;right:auto;bottom:auto;margin:0`:'';
 function signHTML(w,hid){const t=sgText(w),ed=w==='me';if(!t&&!ed)return'';const o=SGP[hid]||{},st=sgPos(o);
-  return `<div class="sgn ${ed?'ed':''}${o.h?' hold':''}" data-w="${w}" data-hid="${hid}" ${ed?'data-a="signedit"':''} ${st?`style="${st}"`:''}><div class="sgb ${t?'':'emp'}" style="transform:rotate(${sgAng(o,o.h)}deg)">${t?esc(t):'✎'}<b class="pw l"></b><b class="pw r"></b><span class="sgr" title="Повернуть">↻</span></div><i></i></div>`}
+  return `<div class="sgn ${ed?'ed':''}${o.h?' hold':''}" data-w="${w}" data-hid="${hid}" ${ed?'data-a="signedit"':''} ${st?`style="${st}"`:''}><div class="sgb ${t?'':'emp'}" style="transform:rotate(${sgAng(o,o.h)}deg);font-size:${t?sgFs(t,hid==='cat-mini'):22}px">${t?esc(t):'✎'}<b class="pw l"></b><b class="pw r"></b><span class="sgr" title="Повернуть">↻</span></div><i></i></div>`}
 function sgHold(hids){hids.forEach(h=>{const o=SGP[h]||{};SGP[h]={h:!o.h}});sgSave();render()}
 let SGD=null,SGT=0,SGR=null,SGLP=0,SGRT=0;
 function sgRotOff(){document.querySelectorAll('.sgn.rot').forEach(x=>x.classList.remove('rot'))}
@@ -682,7 +683,7 @@ window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest(
 function signApply(w,flash){const e=q('.sgn[data-w="'+w+'"]'),t=sgText(w);
   if(!e){const host=w==='me'?(q('#cat-me')||q('#cat-mini')):q('#cat-partner');if(host&&(t||w==='me')){host.insertAdjacentHTML('beforeend',signHTML(w,host.id))}return}
   if(!t&&w!=='me'){e.remove();return}
-  const b=e.querySelector('.sgb');b.textContent=t||'✎';b.classList.toggle('emp',!t);
+  const b=e.querySelector('.sgb');{const tx=t||'✎',tn=[...b.childNodes].find(n=>n.nodeType===3);if(tn)tn.nodeValue=tx;else b.insertBefore(document.createTextNode(tx),b.firstChild)}b.classList.toggle('emp',!t);b.style.fontSize=(t?sgFs(t,e.dataset.hid==='cat-mini'):22)+'px';
   if(flash){e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}}
 let SGLAST='';
 function signPoll(){if(document.hidden||!S||PREV||inflight>0||QLEN>0||!['home','partner'].includes(tab)||q('#modal').innerHTML.trim())return;
