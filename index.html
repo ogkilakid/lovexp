@@ -35,6 +35,37 @@ nav div b{display:block;font-size:22px;font-weight:400}nav .on{color:#fff;backgr
 #toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:#000d;padding:11px 18px;border-radius:16px;transition:.3s;z-index:20;max-width:90%}
 #toast.show{transform:translate(-50%,0)}
 .ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;z-index:10}.ov .card{width:100%}
+.swpill{display:flex;align-items:center;gap:12px;margin:11px 14px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#3b2a88,#7a2e9a);box-shadow:0 6px 18px #0005;cursor:pointer;animation:in .4s both}
+.swpill .spi{font-size:28px}.swpill .spn{flex:1;min-width:0}.swpill .spn b{display:block}.swpill .spn small{color:#e6d9ff}.swpill .spm{font-size:20px;opacity:.8}
+.swscr{position:fixed;inset:0;z-index:12;overflow-y:auto;background:radial-gradient(circle at 20% 0,#3a1a6b,var(--bg) 60%);padding:env(safe-area-inset-top,0) 0 calc(24px + env(safe-area-inset-bottom,0))}
+.swhd{display:flex;align-items:center;gap:10px;padding:12px 14px}.swhd b{flex:1;font-size:17px}
+.swch{display:flex;gap:6px;flex-wrap:wrap;padding:0 14px 4px}.swch button{background:#ffffff1a;padding:6px 12px;border-radius:999px;font-size:13px;font-weight:600}.swch button.on{background:linear-gradient(90deg,var(--pk),var(--vi))}
+.swcatw{position:relative;height:150px;text-align:center;margin-top:2px}.swcatw .cat{width:150px;height:150px}.swcatw .cw{display:inline-block}
+.swcatw.hy .cw{animation:swj .7s}.swcatw.hn .cw{animation:swd .9s}
+@keyframes swj{0%{transform:none}30%{transform:translateY(-22px) scale(1.06)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}100%{transform:none}}
+@keyframes swd{0%{transform:none}35%{transform:translateY(8px) scale(.96,.92) rotate(-4deg)}100%{transform:none}}
+.swfx{position:absolute;top:20px;left:54%;font-size:30px;animation:swf 1.2s forwards;pointer-events:none}@keyframes swf{0%{opacity:0;transform:translateY(10px)}20%{opacity:1}100%{opacity:0;transform:translateY(-60px)}}
+.swcard{position:relative;margin:4px 14px;min-height:230px;padding:18px;border-radius:22px;background:linear-gradient(145deg,var(--c1),var(--c2));box-shadow:0 8px 24px #0006;display:flex;flex-direction:column;gap:8px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.swcard.fly{transition:transform .28s ease-in,opacity .28s}.swcard.back{transition:transform .2s}
+.swtg{display:flex;gap:6px;flex-wrap:wrap;font-size:12px}.swtg span{background:#ffffff1f;border-radius:999px;padding:3px 10px}.swtg .swfrom{background:linear-gradient(90deg,var(--pk),var(--vi))}
+.swic{font-size:38px;line-height:1}.swt{margin:0;font-size:21px;line-height:1.2}
+.swxp{margin-top:auto}.swxv{font-size:26px;font-weight:900}.swxv small{font-size:13px;opacity:.7}
+.swstep{display:flex;gap:6px}.swstep button{width:40px;height:40px;padding:0;font-size:18px}
+.swst{position:absolute;top:14px;font-weight:900;font-size:20px;border:3px solid;border-radius:10px;padding:2px 10px;opacity:0;pointer-events:none}
+.swst.y{right:14px;color:#7dffb0;transform:rotate(8deg)}.swst.n{left:14px;color:#ff8aa0;transform:rotate(-8deg)}
+.swacts{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin:10px 14px 4px}
+.swacts button{height:62px;font-size:28px;border-radius:18px}.swno{background:#d23f58}.swyes{background:#16915f}.swlt{width:62px;padding:0;font-size:22px}
+.swlinks{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 14px}.swlinks button{font-size:13px;padding:8px 12px}
+.swdone{margin:20px 14px;text-align:center;color:var(--mu)}.swdone b{display:block;font-size:19px;color:var(--tx);margin-bottom:6px}
+.swrow{display:flex;align-items:center;gap:10px;margin:8px 14px;padding:10px 12px;border-radius:16px;background:#ffffff12}.swrow .n{flex:1;min-width:0;overflow-wrap:anywhere}.swrow button{padding:7px 12px}
+.swsec{margin:14px 14px 2px;font-weight:800}
+.mtacts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:10px 14px 4px}.mtacts button{height:64px;font-size:26px;border-radius:18px}.mtacts small{display:block;font-size:11px;font-weight:600;opacity:.9}
+.mtn{background:#d23f58}.mtm{background:#b9801a}.mty{background:#16915f}
+.mtq{font-size:23px;line-height:1.25;margin:0;font-weight:800;text-wrap:balance}
+.mttabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:0 14px 8px}.mttabs button{background:#ffffff1a;font-size:13px;padding:9px 4px}.mttabs button.on{background:linear-gradient(90deg,var(--pk),var(--vi))}
+.mtmini{display:flex;gap:6px}.mtmini button{padding:6px 10px;background:#ffffff1f}.mtmini button.on{background:linear-gradient(90deg,var(--pk),var(--vi))}
+
+
 label{display:block;margin:8px 0}label input{width:auto;margin-right:6px}
 select{width:100%;margin:5px 0;padding:11px;border-radius:12px;border:1px solid #ffffff30;background:#2a1b55;color:#fff;font:inherit}
 .rt{display:flex;justify-content:flex-end;gap:8px;margin-top:8px}
@@ -425,11 +456,11 @@ function render(){
   const nP=S.proposals.filter(x=>String(x.to_id)===me&&x.status==='pending').length;
   const tabs=[['home','🏠','Моё',0],['shop','🎁','Награды',0],['together','💡','Вместе',nP],['partner','💞','Партнёр',nA],['more','✨','Ещё',0]];
   q('#nav').innerHTML=tabs.map(t=>`<div class="${tab===t[0]?'on':''}" data-a="tab" data-id="${t[0]}"><b>${t[1]}</b>${t[2]}${t[3]?' ('+t[3]+')':''}</div>`).join('');
-  q('#app').innerHTML=({home,shop,together:()=>banner()+spOutCard()+props(),partner,more}[tab])();
+  q('#app').innerHTML=({home,shop,together:()=>banner()+spOutCard()+swCard()+props(),partner,more}[tab])();
   checkHit();bind3d();spAuto();checkPetted()}
 
 function home(){
-  let h=banner()+hero(S.me,'Привет, '+esc(S.me.name)+' 💗')+spPill()+catCard(S.me,'me')+'<h2>Мои задания</h2>';
+  let h=banner()+hero(S.me,'Привет, '+esc(S.me.name)+' 💗')+spPill()+swPill()+catCard(S.me,'me')+'<h2>Мои задания</h2>';
   S.tasks.forEach(t=>{const n=S.requests.filter(r=>r.type==='task'&&r.status==='pending'&&String(r.item_id)===String(t.id)).length;
     h+=`<div class="card"><div class="row"><div class="ico">${esc(t.icon)||'⭐'}</div><div class="grow"><b>${esc(t.title)}</b>${hid(t.active)}<div class="mu sm">${esc(t.description)}</div><div class="xp">+${t.xp} XP</div>${n?'<div class="mu sm">⏳ на проверке: '+n+'</div>':''}</div>${on(t.active)?`<button data-a="task" data-id="${esc(t.id)}">Готово</button>`:''}</div><div class="rt">${edt('Tasks',t)}</div></div>`});
   h+=add('Tasks','Добавить задание')+'<h2>Мои штрафы (согласованные)</h2>';
@@ -557,7 +588,7 @@ const BDU=()=>!!(S&&S.achievements&&S.achievements.some(a=>a.id==='A20'&&a.earne
 const EXL=()=>[['none','Без аксессуара']].concat(GL()?[['glasses','Очки 🤓']]:[]).concat(BDU()?[['crown','Корона именинницы 👑'],['hat','Праздничный колпак 🎉'],['teddy','Плюшевый мишка в лапах 🧸']]:[]);
 function more(){const u=S.me,L=u.level.level;
   const sel=(id,lab,o,c)=>`<label class="mu sm">${lab}</label><select id="${id}">${o.map(x=>`<option value="${x[0]}" ${x[0]===c?'selected':''}>${x[1]}</option>`).join('')}</select>`;
-  return banner()+'<h2>Мой котик</h2><div class="card" id="cons"><div id="prev" class="catbox">'+catSVG(u,'pv')+'</div><input id="c_name" placeholder="Имя котика" value="'+esc(u.cat_name)+'">'+sel('c_col','Окрас',COL.concat(BDU()?[['gold','Золотой ✨']]:[]),u.cat_color||'white')+(BDU()&&u.cat_extra!=='crown'?'<div class="mu sm" style="margin:8px 0;color:#ffd54a">👑 У тебя есть корона именинницы! Выбери её в «Аксессуар» (колпак при этом уберётся)</div>':'')+sel('c_ext','Аксессуар',EXL(),EXL().some(x=>x[0]===u.cat_extra)?u.cat_extra:'none')+(GL()?'':'<div class="mu sm" style="margin-top:6px">🤓 Очки откроются за достижение «Разобралась»: добавь своё задание, штраф и награду</div>')+sel('c_nud','Напоминания про котика',[['on','Включены'],['off','Выключены']],u.nudges||'on')+'<div style="margin-top:10px"><button data-a="savecat">Сохранить</button></div></div>'
+  return banner()+gamesCard()+'<h2>Мой котик</h2><div class="card" id="cons"><div id="prev" class="catbox">'+catSVG(u,'pv')+'</div><input id="c_name" placeholder="Имя котика" value="'+esc(u.cat_name)+'">'+sel('c_col','Окрас',COL.concat(BDU()?[['gold','Золотой ✨']]:[]),u.cat_color||'white')+(BDU()&&u.cat_extra!=='crown'?'<div class="mu sm" style="margin:8px 0;color:#ffd54a">👑 У тебя есть корона именинницы! Выбери её в «Аксессуар» (колпак при этом уберётся)</div>':'')+sel('c_ext','Аксессуар',EXL(),EXL().some(x=>x[0]===u.cat_extra)?u.cat_extra:'none')+(GL()?'':'<div class="mu sm" style="margin-top:6px">🤓 Очки откроются за достижение «Разобралась»: добавь своё задание, штраф и награду</div>')+sel('c_nud','Напоминания про котика',[['on','Включены'],['off','Выключены']],u.nudges||'on')+'<div style="margin-top:10px"><button data-a="savecat">Сохранить</button></div></div>'
   +(S.birthday&&S.birthday.bear&&S.birthday.blown?'<h2>🧸 Мой мишка</h2><div class="card"><div class="catbox">'+bearSVG(S.birthday.bear.skin,S.birthday.bear.stage,110)+'</div>'+sel('b_skin','Внешний вид',BEARS,S.birthday.bear.skin)+'<div style="margin-top:10px"><button data-a="savebear">Сохранить</button></div></div>':'')
   +(String(S.me.tg_id)!==String(S.bdayId)?'<h2>🎁 Сюрприз для неё</h2><div class="card"><div class="mu sm">Тексты коробки, письма и золотых желаний правятся в таблице, лист Birthday. Здесь можно посмотреть её комнату на любой день и час.</div><div class="row" style="justify-content:flex-start;margin-top:10px"><button class="g" data-a="pvroom">Предпросмотр её комнаты</button></div></div>':'')
   +'<h2>Достижения</h2><div class="grid">'+S.achievements.map(a=>`<div class="card ${a.earned?'':'off'}"><div class="ico" style="width:auto;font-size:40px">${esc(a.icon)}</div><b>${esc(a.title)}</b><div class="mu sm">${esc(a.description)}</div></div>`).join('')+'</div><h2>Уровни</h2>'
@@ -662,6 +693,153 @@ function bonk(){const a=q('#cat-mini'),b=q('#cat-partner')||q('#cat-me');
 function checkHit(){try{const h=S.me.hit_at;if(!h||tab!=='home')return;if(localStorage.getItem('seenHit')===h)return;localStorage.setItem('seenHit',h);
   if(Date.now()-Date.parse(h)<864e5){toast('🥊 Кот '+(S.partner.cat_name||S.partner.name)+' дал бонк твоему коту!');setTimeout(incomingHit,600)}}catch(e){}}
 
+
+/* ===== СВАЙП-ВЫБОР ИДЕЙ ===== */
+let SW=null;
+const SWKB={Tasks:'task',Rewards:'reward',Penalties:'pen'},SWKD={task:'Tasks',reward:'Rewards',pen:'Penalties'};
+const SWT={task:['Задание','попадёт в ваш список заданий'],reward:['Награда','её можно получить за XP, выполняет партнёр'],pen:['Штраф','согласованный: партнёр сможет его назначить']};
+const swAd=g=>g==='adult'||g==='rewa';
+const swh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
+const swInc=()=>S.proposals.filter(x=>String(x.to_id)===String(S.me.tg_id)&&x.status==='pending');
+function swAd0(){try{return localStorage.getItem('swadult')==='1'}catch(e){return false}}
+function swPill(){const n=swInc().length,l=S.swipe?S.swipe.left:0;if(PREV||(!n&&!l))return'';
+  if(String(S.me.tg_id)===String(S.bdayId)&&S.bdayPhase&&S.bdayPhase!=='off')return'';/* пока идёт сюрприз, на главном экране ничего лишнего */
+  return `<div class="swpill" data-a="swopen"><span class="spi">${n?'💌':'🎴'}</span><span class="spn"><b>${n?'Новое от '+esc(S.partner.name):'Выбери, что тебе по душе'}</b><small>${n?'предложений: '+n:'осталось идей: '+l}</small></span><span class="spm">›</span></div>`}
+function swCard(){const n=swInc().length,l=S.swipe?S.swipe.left:0;
+  return `<h2>🎴 Выбор идей</h2><div class="card"><div class="mu sm" style="margin:0 0 10px">Смахивайте идеи: вправо берём, влево не надо. Принятое попадает в ваш список. ${esc(S.partner.name)} видит, что вы выбрали.</div><div class="row"><button data-a="swopen" style="flex:1">🎴 ${l||n?'Продолжить':'Открыть'}${l?' ('+l+')':''}</button><button class="g" data-a="swopen" data-v="send" style="flex:1">💌 Предложить</button></div>${n?`<div class="mu sm" style="margin-top:8px">💌 Новых предложений: ${n}</div>`:''}</div>`}
+async function openSwipe(view){
+  try{const d=await api('swipeDeck');SW=Object.assign(d,{view:view||'deck',f:'all',pf:'task',lf:'y',adult:swAd0(),skip:[],hist:[],xp:{},sent:{},busy:false})}catch(e){return toast('⚠️ '+e.message)}
+  q('#modal').innerHTML='<div class="swscr" id="swscr"></div>';swRender()}
+function swDeckAll(){
+  const mine=SW.mine,out=[],inc=swInc().map(x=>({kind:'prop',id:'p:'+x.id,pid:x.id,tab:SWKB[x.kind]||'task',title:x.title,desc:x.description,xp:Number(x.amount)||10,icon:x.icon||'',from:nameOf(x.from_id)}));
+  inc.filter(c=>!SW.skip.includes(c.id)).forEach(c=>out.push(c));
+  SW.items.filter(it=>(SW.adult||!swAd(it.g))&&!mine[it.key]).sort((a,b)=>swh(a.key+S.me.tg_id)-swh(b.key+S.me.tg_id)).forEach(it=>out.push({kind:'cat',id:it.key,tab:it.tab,title:it.title,desc:'',xp:it.xp,icon:it.icon}));
+  SW.items.filter(it=>(SW.adult||!swAd(it.g))&&mine[it.key]&&mine[it.key].d==='l').forEach(it=>out.push({kind:'cat',id:it.key,tab:it.tab,title:it.title,desc:'',xp:it.xp,icon:it.icon,later:1}));
+  inc.filter(c=>SW.skip.includes(c.id)).forEach(c=>out.push(Object.assign(c,{later:1})));
+  return out}
+const swDeck=()=>swDeckAll().filter(c=>SW.f==='all'||c.tab===SW.f);
+function swHead(){const t={deck:'🎴 Выбор идей',mine:'📋 Мой выбор',theirs:'👀 Выбор: '+esc(S.partner.name),send:'💌 Предложить'}[SW.view];
+  return `<div class="swhd"><button class="g" data-a="swclose">✕</button><b>${t}</b>${SW.view!=='deck'?'<button class="g" data-a="swview" data-v="deck">🎴</button>':''}</div>`}
+function swChips(key,cur,withAll){
+  const L=(withAll?[['all','Все']]:[]).concat([['task','Задания'],['reward','Награды'],['pen','Штрафы']]);
+  return `<div class="swch">${L.map(x=>`<button class="${cur===x[0]?'on':''}" data-a="swf" data-k="${key}" data-v="${x[0]}">${x[1]}</button>`).join('')}<button class="${SW.adult?'on':''}" data-a="swadult">🔥 18+</button></div>`}
+function swRender(){const el=q('#swscr');if(!el)return;const v=SW.view;
+  let h=swHead();
+  if(v==='deck'){h+=swChips('f',SW.f,true)+'<div class="swcatw" id="swcat"></div><div id="swbody"></div>'
+    +`<div class="swlinks"><button class="g" data-a="swundo">↩ Отменить</button><button class="g" data-a="swview" data-v="mine">📋 Мой выбор</button><button class="g" data-a="swview" data-v="theirs">👀 ${esc(S.partner.name)}</button><button class="g" data-a="swview" data-v="send">💌 Предложить</button></div><div class="mu sm" style="text-align:center;margin:0 14px">${esc(S.partner.name)} видит, что вы приняли и отклонили. Отклонять можно что угодно.</div>`}
+  else if(v==='mine')h+=swMine();else if(v==='theirs')h+=swTheirs();else h+=swSendView();
+  el.innerHTML=h;
+  if(v==='deck'){q('#swcat').innerHTML=catSVG(S.partner,'sw');bind3d();swBody()}}
+function swBody(){const b=q('#swbody');if(!b)return;const D=swDeck();
+  if(!D.length){b.innerHTML='<div class="swdone"><b>Здесь всё разобрано ✨</b>Загляните в «Мой выбор», чтобы передумать, или предложите что-то партнёру.</div>';return}
+  const c=D[0],xp=SW.xp[c.id]!=null?SW.xp[c.id]:c.xp,T=SWT[c.tab];
+  b.innerHTML=`<div class="swcard" id="swc"><div class="swst n">НЕТ</div><div class="swst y">ДА</div><div class="swtg"><span>${T[0]}</span>${c.kind==='prop'?`<span class="swfrom">💌 от ${esc(c.from)}</span>`:''}${c.later?'<span>отложено</span>':''}</div><div class="swic">${esc(c.icon)}</div><h3 class="swt">${esc(c.title)}</h3>${c.desc?`<div class="mu sm">${esc(c.desc)}</div>`:''}<div class="mu sm">${T[1]}</div><div class="row swxp"><div class="swxv ${c.tab==='pen'?'minus':'plus'}">${c.tab==='pen'?'−':c.tab==='reward'?'':'+'}<span id="swxv">${xp}</span> <small>XP</small></div><div class="swstep"><button class="g" data-a="swstep" data-s="-5" aria-label="Меньше">−</button><button class="g" data-a="swstep" data-s="5" aria-label="Больше">+</button></div></div></div><div class="swacts"><button class="swno" data-a="swv" data-v="n" aria-label="Не надо">✗</button><button class="swlt g" data-a="swv" data-v="l" aria-label="Потом">⏭</button><button class="swyes" data-a="swv" data-v="y" aria-label="Берём">✓</button></div>`;
+  const el=q('#swc'),sy=el.querySelector('.swst.y'),sn=el.querySelector('.swst.n');let x0=null,dx=0;
+  el.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.classList.remove('back')};
+  el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform='translateX('+dx+'px) rotate('+(dx/22)+'deg)';sy.style.opacity=Math.max(0,Math.min(1,dx/90));sn.style.opacity=Math.max(0,Math.min(1,-dx/90))};
+  const end=()=>{if(x0===null)return;const d=dx;x0=null;if(Math.abs(d)>90)swDecide(d>0?'y':'n');else{el.classList.add('back');el.style.transform='';sy.style.opacity=sn.style.opacity=0}};
+  el.onpointerup=end;el.onpointercancel=end}
+function swPost(action,params){inflight++;api(action,params,uuid()).then(()=>{inflight--;bg()}).catch(e=>{inflight--;toast('⚠️ '+e.message);load()})}
+function swReact(v){const w=q('#swcat'),c=q('#swcat canvas'),V=V3.find(x=>x.id==='sw');if(!w)return;
+  const m=v==='y'?'joy':v==='n'?'sad':'shy',base=moodNow(S.partner);
+  if(V&&c){V.mood=m;c.dataset.mood=m;V.bT=performance.now();draw3d(performance.now())}
+  w.classList.remove('hy','hn');void w.offsetWidth;w.classList.add(v==='y'?'hy':'hn');
+  const f=document.createElement('span');f.className='swfx';f.textContent=v==='y'?'💗':v==='n'?'💧':'❔';w.appendChild(f);setTimeout(()=>f.remove(),1300);
+  clearTimeout(swReact.t);swReact.t=setTimeout(()=>{const V2=V3.find(x=>x.id==='sw'),c2=q('#swcat canvas');if(V2&&c2){V2.mood=base;c2.dataset.mood=base;draw3d(performance.now())}},1800)}
+function swDecide(v){const D=swDeck();if(!D.length||SW.busy)return;SW.busy=true;const c=D[0],xp=SW.xp[c.id]!=null?SW.xp[c.id]:c.xp;
+  try{tg.HapticFeedback.impactOccurred(v==='y'?'medium':'light')}catch(e){}
+  swReact(v);
+  if(c.kind==='prop'){
+    if(v==='l')SW.skip.push(c.id);
+    else{const pr=S.proposals.find(x=>String(x.id)===String(c.pid));if(pr)pr.status=v==='y'?'accepted':'declined';swPost('respond',{proposalId:c.pid,accept:v==='y',amount:xp})}
+  }else{SW.hist.push({id:c.id,prev:SW.mine[c.id]||null});SW.mine[c.id]={d:v,xp};swPost('swipeSet',{key:c.id,d:v,xp})}
+  const el=q('#swc'),fin=()=>{SW.busy=false;delete SW.xp[c.id];swBody()};
+  if(el&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.classList.add('fly');const dx=v==='y'?500:v==='n'?-500:0,dy=v==='l'?-260:0;el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+(dx/25)+'deg)';el.style.opacity='0';setTimeout(fin,270)}else fin()}
+function swUndo(){const h=SW.hist.pop();if(!h)return toast('Нечего отменять');
+  if(h.prev)SW.mine[h.id]=h.prev;else delete SW.mine[h.id];
+  const it=SW.items.find(x=>x.key===h.id);swPost('swipeSet',{key:h.id,d:h.prev?h.prev.d:'u',xp:h.prev?h.prev.xp:it.xp});swBody()}
+const swRow=(it,x,btn)=>`<div class="swrow"><span style="font-size:24px">${esc(it.icon||'')}</span><span class="n">${esc(it.title)}<div class="mu sm" style="margin:0">${SWT[it.tab][0]}</div></span><b class="${it.tab==='pen'?'minus':'plus'}">${it.tab==='pen'?'−':''}${x} XP</b>${btn||''}</div>`;
+function swMine(){const L=[['y','Принято'],['n','Отклонено'],['l','Позже']],cnt=d=>SW.items.filter(it=>SW.mine[it.key]&&SW.mine[it.key].d===d).length;
+  let h=`<div class="swch">${L.map(x=>`<button class="${SW.lf===x[0]?'on':''}" data-a="swf" data-k="lf" data-v="${x[0]}">${x[1]} ${cnt(x[0])}</button>`).join('')}</div>`;
+  const rows=SW.items.filter(it=>SW.mine[it.key]&&SW.mine[it.key].d===SW.lf);
+  h+=rows.map(it=>swRow(it,SW.mine[it.key].xp||it.xp,SW.lf==='y'?`<button class="g" data-a="swflip" data-key="${esc(it.key)}" data-v="n" aria-label="Убрать">✗</button>`:`<button data-a="swflip" data-key="${esc(it.key)}" data-v="y" aria-label="Взять">✓</button>`)).join('')||'<div class="swdone">Здесь пока пусто</div>';
+  return h}
+function swTheirs(){const T=SW.theirs,pn=esc(S.partner.name),mp=S.proposals.filter(x=>String(x.from_id)===String(S.me.tg_id)).slice().reverse().slice(0,20);
+  const sec=(t,d)=>{const L=T.filter(x=>x.d===d);return `<div class="swsec">${t} · ${L.length}</div>`+(L.map(x=>swRow(x,x.xp)).join('')||'<div class="swrow mu">Пока ничего</div>')};
+  return sec('✅ Принято: '+pn,'y')+sec('🙅 Отклонено: '+pn,'n')
+   +`<div class="swsec">💌 Мои предложения · ${mp.length}</div>`+(mp.map(x=>`<div class="swrow"><span class="n">${esc(x.title)}</span><span class="tag">${ST[x.status]||esc(x.status)}</span></div>`).join('')||'<div class="swrow mu">Пока ничего</div>')}
+function swSendView(){
+  const pd={};SW.theirs.forEach(x=>pd[x.key]=x.d);
+  const L=SW.partnerItems.filter(it=>it.tab===SW.pf&&(SW.adult||!swAd(it.g))&&pd[it.key]!=='y'),n=Object.keys(SW.sent).length;
+  return `<div style="padding:0 14px 6px"><button class="g" data-a="prop" style="width:100%">✍️ Своё предложение</button></div>`+swChips('pf',SW.pf,false)
+   +`<div class="mu sm" style="margin:6px 14px">Идеи из каталога для ${esc(S.partner.name)}. Партнёр получит одно сообщение, а карточки появятся у него в ленте.${n?' Отправлено: '+n+'.':''}</div>`
+   +(L.map(it=>swRow(it,it.xp,SW.sent[it.key]?'<span class="tag">отправлено</span>':`<button data-a="swgive" data-key="${esc(it.key)}">💌</button>`)).join('')||'<div class="swdone">Здесь пока пусто</div>')}
+
+
+/* ===== ИГРЫ И «ТАЙНАЯ КОМНАТА» ===== */
+const GAMES_TITLE='🎲 Игры';
+function gamesCard(){return `<h2>${GAMES_TITLE}</h2><div class="card"><div class="mu sm" style="margin:0 0 10px">Игры для двоих: узнавайте друг друга и копите общие желания.</div><button data-a="games" style="width:100%">Открыть</button></div>`}
+function openGames(){q('#modal').innerHTML='<div class="swscr" id="swscr"></div>';
+  q('#swscr').innerHTML=`<div class="swhd"><button class="g" data-a="close">✕</button><b>${GAMES_TITLE}</b></div>
+  <div class="swrow" data-a="match" style="cursor:pointer"><span style="font-size:30px">🔐</span><span class="n"><b>Тайная комната</b><div class="mu sm" style="margin:0">Отвечайте тайно: хочу, может быть, нет. Видны только совпадения. Играть можно бесконечно.</div></span><span>›</span></div>
+  <div class="swrow" style="opacity:.55"><span style="font-size:30px">🃏</span><span class="n"><b>Карточки и две колоды</b><div class="mu sm" style="margin:0">Скоро</div></span></div>
+  <div class="swrow" style="opacity:.55"><span style="font-size:30px">🎡</span><span class="n"><b>Колесо дня</b><div class="mu sm" style="margin:0">Скоро</div></span></div>`}
+let MT=null;
+const MTA={y:['💚','Хочу'],m:['🤔','Может быть'],n:['✗','Нет']};
+const mth=s=>{let h=11;for(const c of String(s))h=(h*33+c.charCodeAt(0))|0;return h};
+const mtRng=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296}};
+const MTG={
+ a:[{acts:['Устроить пикник','Прогуляться','Приготовить ужин','Посмотреть фильм','Сыграть в настолку','Потанцевать','Встретить рассвет','Читать друг другу вслух','Рисовать друг друга','Испечь что-нибудь','Сделать красивые фотографии','Устроить чаепитие','Послушать новую музыку','Позаниматься йогой'],mods:['на крыше','в лесу','на берегу','в пижамах','при свечах','под дождём','без телефонов','в другом городе','на закате','ночью','под любимую музыку','на кухне','на балконе','в парке','на природе']},
+  {acts:['Поехать','Отправиться'],mods:['на море на неделю','в горы на выходные','в другую страну','на поезде в неизвестность','за город без плана','в город мечты','на машине без маршрута','в тёплую страну зимой','на остров','в путешествие вокруг света']},
+  {acts:['Вместе научиться'],mods:['танцевать','готовить итальянскую кухню','играть на гитаре','кататься на сноуборде','рисовать акварелью','печь хлеб','фотографировать','новому языку','плавать','лепить из глины']}],
+ x:[{acts:['Секс','Долгие ласки','Массаж с маслом','Поцелуи','Оральные ласки: дарить','Оральные ласки: получать','Взаимные ласки','Медленное раздевание друг друга','Ролевая игра','Игра с завязанными глазами','Утренняя близость'],mods:['при свечах','под музыку','в душе','на кухне','в тёмной комнате','перед зеркалом','в отеле','на диване','очень медленно','без слов','со звуками и шёпотом','по сценарию партнёра','со льдом и тёплыми касаниями','в красивом белье','после ужина','с игрой «горячо-холодно»','с рассказом фантазии вслух','ночью','с лёгкой игрой в подчинение']},
+  {acts:['Дразнящие сообщения','Откровенное голосовое','Рассказ фантазии вслух'],mods:['весь день','перед сном','во время ужина','шёпотом','по очереди','на ухо','с подробностями']},
+  {acts:['Вечер без одежды дома','Эротический танец','Образ'],mods:['по заказу партнёра','как сюрприз','под любимую песню','при свечах','только для нас']}]};
+function mtGen(L,n){const r=mtRng(n*7919+(L==='x'?13:5)),w=L==='x'?[0,0,0,0,0,0,1,1,2,2]:[0,0,0,0,1,2],f=MTG[L][w[Math.floor(r()*w.length)]%MTG[L].length],pk=a=>a[Math.floor(r()*a.length)];
+  return {text:pk(f.acts)+' '+pk(f.mods),icon:L==='x'?'🔥':'🌿'}}
+const mtLayerOf=k=>k.charAt(0)==='g'?k.charAt(1):k.charAt(0);
+const mt18=()=>{try{return localStorage.getItem('mx18')==='1'}catch(e){return false}};
+function mtInfo(k){const c=MT.items.find(x=>x.key===k);if(c)return c;const m=/^g([ax])-(\d+)$/.exec(k);if(m){const g=MT.gt&&MT.gt[k]?MT.gt[k]:mtGen(m[1],+m[2]);return {key:k,layer:m[1],text:g.text,icon:g.icon}}return {key:k,layer:mtLayerOf(k),text:k,icon:''}}
+async function openMatch(){
+  try{const d=await api('matchDeck');MT=Object.assign(d,{view:'play',layer:'a',mode:'cat',hist:[],gt:{},busy:false})}catch(e){return toast('⚠️ '+e.message)}
+  q('#modal').innerHTML='<div class="swscr" id="swscr"></div>';mtRender()}
+function mtNext(){const L=MT.layer,mine=MT.mine;
+  if(MT.mode==='cat'){const list=MT.items.filter(it=>it.layer===L&&!mine[it.key]).sort((a,b)=>mth(a.key)-mth(b.key));return list[0]?Object.assign({left:list.length},list[0]):null}
+  let n=1;while(mine['g'+L+'-'+n])n++;if(n>9999)return null;const g=mtGen(L,n);return {key:'g'+L+'-'+n,text:g.text,icon:g.icon,gen:1}}
+function mtHead(){return `<div class="swhd"><button class="g" data-a="close">✕</button><b>🔐 Тайная комната</b></div><div class="mttabs">${[['play','Играть'],['hits','Совпадения '+MT.hits.filter(h=>h.layer==='a'||mt18()).length],['mine','Мои ответы']].map(x=>`<button class="${MT.view===x[0]?'on':''}" data-a="mtview" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`}
+function mtRender(){const el=q('#swscr');if(!el)return;let h=mtHead();
+  if(MT.view==='play')h+=mtPlay();else if(MT.view==='hits')h+=mtHits();else h+=mtMine();
+  el.innerHTML=h;if(MT.view==='play')mtBind()}
+function mtPlay(){const L=MT.layer,chips=`<div class="swch"><button class="${L==='a'?'on':''}" data-a="mtlayer" data-v="a">🌿 Обычные</button><button class="${L==='x'?'on':''}" data-a="mtlayer" data-v="x">🔥 18+</button><span style="flex:1"></span><div class="mtmini"><button class="${MT.mode==='cat'?'on':''}" data-a="mtmode" data-v="cat">Подборка</button><button class="${MT.mode==='inf'?'on':''}" data-a="mtmode" data-v="inf">♾ Бесконечно</button></div></div>`;
+  if(L==='x'&&!mt18())return chips+`<div class="swcard" style="margin-top:10px"><div class="swic">🔞</div><h3 class="swt">Раздел 18+</h3><div class="mu sm">Только для двоих. Отвечать можно как угодно, а любой пункт можно пропустить. Ответы тайные: партнёр увидит только то, где вы совпали.</div><div style="margin-top:auto;display:flex;gap:8px"><button data-a="mtok18" style="flex:1">Мне есть 18, продолжить</button><button class="g" data-a="mtlayer" data-v="a">Назад</button></div></div>`;
+  const it=mtNext(),mc=Object.keys(MT.mine).filter(k=>mtLayerOf(k)===L).length;
+  const st=`<div class="mu sm" style="text-align:center;margin:6px 14px">Вы ответили: ${mc} · ${esc(S.partner.name)}: ${MT.pdone[L]}</div>`;
+  if(!it)return chips+st+'<div class="swdone"><b>В подборке всё пройдено ✨</b>Включите «♾ Бесконечно»: новые карточки появляются всегда.</div>';
+  return chips+st+`<div class="swcard" id="mtc"><div class="swst n">НЕТ</div><div class="swst y">ХОЧУ</div><div class="swtg"><span>${L==='x'?'🔥 18+':'🌿 Обычное'}</span>${it.left?`<span>осталось ${it.left}</span>`:'<span>♾ бесконечно</span>'}</div><div class="swic">${esc(it.icon)}</div><h3 class="mtq">${esc(it.text)}</h3><div class="mu sm" style="margin-top:auto">Ответ тайный. Партнёр увидит только совпадение.</div></div><div class="mtacts"><button class="mtn" data-a="mtv" data-v="n"><div>✗</div><small>Нет</small></button><button class="mtm" data-a="mtv" data-v="m"><div>🤔</div><small>Может быть</small></button><button class="mty" data-a="mtv" data-v="y"><div>💚</div><small>Хочу</small></button></div><div class="swlinks"><button class="g" data-a="mtundo">↩ Отменить</button></div>`}
+function mtBind(){const el=q('#mtc');if(!el)return;const sy=el.querySelector('.swst.y'),sn=el.querySelector('.swst.n');let x0=null,dx=0;
+  el.onpointerdown=e=>{if(e.target.closest('button'))return;x0=e.clientX;dx=0;el.setPointerCapture(e.pointerId);el.classList.remove('back')};
+  el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform='translateX('+dx+'px) rotate('+(dx/22)+'deg)';sy.style.opacity=Math.max(0,Math.min(1,dx/90));sn.style.opacity=Math.max(0,Math.min(1,-dx/90))};
+  const end=()=>{if(x0===null)return;const d=dx;x0=null;if(Math.abs(d)>90)mtAnswer(d>0?'y':'n');else{el.classList.add('back');el.style.transform='';sy.style.opacity=sn.style.opacity=0}};
+  el.onpointerup=end;el.onpointercancel=end}
+function mtAnswer(a){if(MT.busy)return;const it=mtNext();if(!it)return;MT.busy=true;
+  try{tg.HapticFeedback.impactOccurred('light')}catch(e){}
+  MT.mine[it.key]=a;MT.hist.push(it.key);if(it.gen)MT.gt[it.key]={text:it.text,icon:it.icon};
+  api('matchSet',{key:it.key,a,text:it.gen?it.text:''},uuid()).then(r=>{
+    if(r&&r.hit){toast(r.hit==='y'?'💚 Совпадение! Смотрите вкладку «Совпадения»':'🌱 Можно обсудить: загляните в «Совпадения»');try{confetti();tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+      api('matchDeck').then(d=>{MT.hits=d.hits;MT.pdone=d.pdone;if(MT)mtRender()}).catch(()=>{})}
+  }).catch(e=>{delete MT.mine[it.key];toast('⚠️ '+e.message);mtRender()});
+  const el=q('#mtc');
+  const fin=()=>{MT.busy=false;mtRender()};
+  if(el&&!matchMedia('(prefers-reduced-motion:reduce)').matches){el.classList.add('fly');const dx=a==='y'?500:a==='n'?-500:0,dy=a==='m'?-260:0;el.style.transform='translate('+dx+'px,'+dy+'px) rotate('+(dx/25)+'deg)';el.style.opacity='0';setTimeout(fin,270)}else fin()}
+function mtHits(){const L=mt18()?['a','x']:['a'];let h='';
+  const sec=(t,lv)=>{const R=MT.hits.filter(x=>x.level===lv&&L.includes(x.layer));return `<div class="swsec">${t} · ${R.length}</div>`+(R.map(x=>`<div class="swrow"><span style="font-size:22px">${esc(x.icon)}</span><span class="n">${esc(x.text)}</span></div>`).join('')||'<div class="swrow mu">Пока ничего. Играйте, и совпадения появятся здесь.</div>')};
+  return sec('💚 Совпало: хочется обоим','y')+sec('🌱 Можно обсудить','m')+'<div class="mu sm" style="margin:12px 14px">Здесь только то, где ваши ответы совпали. «Нет» никогда не показывается.</div>'}
+function mtMine(){const L=mt18()?['a','x']:['a'],cur=MT.mf||'y',keys=Object.keys(MT.mine).filter(k=>L.includes(mtLayerOf(k)));
+  const cnt=a=>keys.filter(k=>MT.mine[k]===a).length;
+  let h=`<div class="swch">${['y','m','n'].map(a=>`<button class="${cur===a?'on':''}" data-a="mtmf" data-v="${a}">${MTA[a][0]} ${MTA[a][1]} ${cnt(a)}</button>`).join('')}</div>`;
+  const R=keys.filter(k=>MT.mine[k]===cur).slice(-80).reverse();
+  return h+(R.map(k=>{const it=mtInfo(k);return `<div class="swrow"><span style="font-size:22px">${esc(it.icon)}</span><span class="n">${esc(it.text)}</span><span class="mtmini">${['y','m','n'].map(a=>`<button class="${MT.mine[k]===a?'on':''}" data-a="mtset" data-key="${esc(k)}" data-v="${a}">${MTA[a][0]}</button>`).join('')}</span></div>`}).join('')||'<div class="swdone">Здесь пока пусто</div>')+'<div class="mu sm" style="margin:12px 14px">Ваши ответы видны только вам. Показаны последние 80.</div>'}
+
 const H={
   petme:(d,e)=>pet('me',e),petp:(d,e)=>pet('partner',e),
   mood:d=>act('setMood',{mood:d.id},'Настроение обновлено',()=>{S.me.mood=d.id;S.me.mood_ts=new Date(nowS()+1).toISOString()}),
@@ -678,6 +856,24 @@ const H={
   del:d=>ask('Удалить «'+d.n+'»?',()=>act('deleteItem',{sheet:d.sh,id:d.id},'Удалено',()=>{S[KEY[d.sh]]=S[KEY[d.sh]].filter(x=>String(x.id)!==d.id)})),
   edit:d=>openForm(d.sh,S[KEY[d.sh]].find(x=>String(x.id)===d.id)),
   prop:openProp,
+  games:openGames,match:openMatch,
+  mtview:d=>{MT.view=d.v;if(d.v==='hits')api('matchDeck').then(x=>{MT.hits=x.hits;MT.pdone=x.pdone;if(MT&&MT.view==='hits')mtRender()}).catch(()=>{});mtRender();const s=q('#swscr');if(s)s.scrollTop=0},
+  mtlayer:d=>{MT.layer=d.v;mtRender()},mtmode:d=>{MT.mode=d.v;mtRender()},mtmf:d=>{MT.mf=d.v;mtRender()},
+  mtok18:()=>{try{localStorage.setItem('mx18','1')}catch(e){}mtRender()},
+  mtv:d=>mtAnswer(d.v),
+  mtundo:()=>{const k=MT.hist.pop();if(!k)return toast('Нечего отменять');delete MT.mine[k];api('matchSet',{key:k,a:'u'},uuid()).then(()=>api('matchDeck')).then(x=>{MT.hits=x.hits;MT.pdone=x.pdone;if(MT)mtRender()}).catch(e=>toast('⚠️ '+e.message));mtRender()},
+  mtset:d=>{const it=mtInfo(d.key);MT.mine[d.key]=d.v;api('matchSet',{key:d.key,a:d.v,text:/^g/.test(d.key)?it.text:''},uuid()).then(()=>api('matchDeck')).then(x=>{MT.hits=x.hits;MT.pdone=x.pdone;if(MT)mtRender()}).catch(e=>toast('⚠️ '+e.message));mtRender()},
+
+  swopen:d=>openSwipe(d.v),swclose:()=>{const n=SW?Object.keys(SW.sent).length:0;if(n)api('proposeDigest',{},uuid()).catch(()=>{});SW=null;H.close();bg()},
+  swview:d=>{SW.view=d.v;swRender();const s=q('#swscr');if(s)s.scrollTop=0},
+  swf:d=>{SW[d.k]=d.v;swRender()},
+  swadult:()=>{SW.adult=!SW.adult;try{localStorage.setItem('swadult',SW.adult?'1':'0')}catch(e){}swRender()},
+  swv:d=>swDecide(d.v),swundo:()=>swUndo(),
+  swstep:d=>{const D=swDeck();if(!D[0])return;const c=D[0],cur=SW.xp[c.id]!=null?SW.xp[c.id]:c.xp,lo=Math.max(5,Math.round(c.xp*.5)),hi=Math.round(c.xp*2),n=Math.min(hi,Math.max(lo,cur+Number(d.s)));SW.xp[c.id]=n;const e=q('#swxv');if(e)e.textContent=n},
+  swflip:d=>{const it=SW.items.find(x=>x.key===d.key);if(!it)return;const xp=(SW.mine[it.key]&&SW.mine[it.key].xp)||it.xp;SW.mine[it.key]={d:d.v,xp};swPost('swipeSet',{key:it.key,d:d.v,xp});swRender()},
+  swgive:d=>{const it=SW.partnerItems.find(x=>x.key===d.key);if(!it||SW.sent[it.key])return;SW.sent[it.key]=1;
+    api('propose',{kind:SWKD[it.tab],title:it.tab==='task'?it.title:(it.icon?it.icon+' ':'')+it.title,description:'',amount:it.xp,icon:it.icon,quiet:true},uuid()).then(()=>{toast('Отправлено 💌');bg()}).catch(e=>{delete SW.sent[it.key];toast('⚠️ '+e.message);swRender()});swRender()},
+
   spec:d=>openSpec(d.id),spnew:openSpecForm,
   spdo:d=>{const s=SPS().find(x=>String(x.id)===d.id)||{};q('#modal').innerHTML='';act('doSpecial',{id:d.id},'Отправлено на проверку 💌',()=>addReq({type:'task',item_id:'SP-'+d.id,title:'🎯 '+(s.title||''),amount:s.xp||0}))},
   spsend:()=>{const o={title:q('#sp_t').value.trim(),description:q('#sp_d').value.trim(),xp:q('#sp_x').value,icon:q('#sp_i').value.trim()};
