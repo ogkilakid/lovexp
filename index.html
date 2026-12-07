@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="ru"><head>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Underdog&family=Russo+One&display=swap" rel="stylesheet"><meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Underdog&family=Russo+One&family=Marck+Script&display=swap" rel="stylesheet"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LOVE XP</title>
 <script src="https://telegram.org/js/telegram-web-app.js"></script>
@@ -35,6 +35,18 @@ nav div b{display:block;font-size:22px;font-weight:400}nav .on{color:#fff;backgr
 #toast{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);background:#000d;padding:11px 18px;border-radius:16px;transition:.3s;z-index:20;max-width:90%}
 #toast.show{transform:translate(-50%,0)}
 .ov{position:fixed;inset:0;background:#000a;display:flex;align-items:center;z-index:10}.ov .card{width:100%}
+.pgc{margin:11px 14px}.pgc .pgt{font-weight:700;margin-bottom:2px}.pgs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
+.pgs button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 4px;font-size:12px;line-height:1.15;border-radius:14px}.pgs button b{font-size:22px}.pgs button small{font-size:10px;opacity:.85}
+.whpill{display:flex;align-items:center;gap:12px;margin:11px 14px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#b8741a,#ff4fa0);box-shadow:0 6px 18px #0005;cursor:pointer}
+.whpill .spi{font-size:28px}.whpill .spn{flex:1;min-width:0}.whpill .spn b{display:block}.whpill .spn small{color:#fff0e0}.whpill.dn{background:linear-gradient(120deg,#3a3358,#4b3a6e);opacity:.9}
+.whc{text-align:center}.whw{position:relative;width:300px;height:300px;margin:4px auto 0}
+.whd,.whfx{position:absolute;left:0;top:0;width:300px;height:300px}
+.whd{filter:drop-shadow(0 10px 18px #000a)}
+.whfx{pointer-events:none}
+.whb{animation:whb 1.4s ease-in-out infinite}.whb:nth-child(2n){animation-delay:.7s}@keyframes whb{0%,100%{opacity:1}50%{opacity:.45}}
+.whgo{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;z-index:3;font-size:11px;padding:0;font-weight:800;letter-spacing:.04em;box-shadow:0 4px 14px #000a}
+.whgo:active{transform:translate(-50%,-50%) scale(.95)}.whgo:disabled{opacity:.75}
+.whr{margin-top:10px;padding:12px;border-radius:14px;background:#ffffff14;animation:sgpop .3s}.whr b{display:block;font-size:20px;margin-bottom:4px}
 .swpill{display:flex;align-items:center;gap:12px;margin:11px 14px;padding:12px 14px;border-radius:18px;background:linear-gradient(120deg,#3b2a88,#7a2e9a);box-shadow:0 6px 18px #0005;cursor:pointer;animation:in .4s both}
 .swpill .spi{font-size:28px}.swpill .spn{flex:1;min-width:0}.swpill .spn b{display:block}.swpill .spn small{color:#e6d9ff}.swpill .spm{font-size:20px;opacity:.8}
 .swscr{position:fixed;inset:0;z-index:12;overflow-y:auto;background:radial-gradient(circle at 20% 0,#3a1a6b,var(--bg) 60%);padding:env(safe-area-inset-top,0) 0 calc(24px + env(safe-area-inset-bottom,0))}
@@ -82,6 +94,32 @@ select{width:100%;margin:5px 0;padding:11px;border-radius:12px;border:1px solid 
 .m-anger .cat{animation:shk .35s infinite}@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
 .moods{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}.moods button{padding:6px 10px;font-size:22px;background:#ffffff1f}.moods button.on{background:linear-gradient(90deg,var(--pk),var(--vi))}
 .hp{position:fixed;font-size:24px;pointer-events:none;animation:hp 1.2s forwards;z-index:9}@keyframes hp{to{transform:translateY(-90px) scale(1.4);opacity:0}}
+.sgn{position:absolute;right:10px;top:50px;width:98px;z-index:3;cursor:default;filter:drop-shadow(0 5px 6px #0007)}
+.sgn.ed{cursor:pointer}
+.sgn .sgb{transform:rotate(4deg);transform-origin:50% 100%;position:relative;min-height:54px;padding:9px 8px 8px;display:flex;align-items:center;justify-content:center;text-align:center;border:3px solid #5a3818;border-radius:6px;
+ font:400 16px/1.05 'Marck Script','Segoe Script','Comic Sans MS',cursive;color:#2e1707;text-shadow:0 1px 0 #f0d49a99,0 -1px 0 #0003;word-break:break-word;
+ background:radial-gradient(circle at 20% 18%,#0000 0 5px,#5a381826 6px 7px,#0000 8px),radial-gradient(circle at 72% 70%,#0000 0 4px,#5a381826 5px 6px,#0000 7px),
+  repeating-linear-gradient(94deg,#0000 0 13px,#5a381822 13px 14px,#0000 14px 22px),repeating-linear-gradient(0deg,#ffffff12 0 2px,#0000 2px 6px),linear-gradient(#d3a566,#b58645 55%,#a3733a);
+ box-shadow:inset 0 2px 0 #f3d9a099,inset 0 -3px 0 #5a38184d,inset 0 0 0 2px #e7c78a55}
+.sgn .sgb::before,.sgn .sgb::after{content:'';position:absolute;top:5px;width:5px;height:5px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d8d8d8,#6e6e6e);box-shadow:0 1px 0 #0006}
+.sgn .sgb::before{left:5px}.sgn .sgb::after{right:5px}
+.sgn .sgb.emp{color:#5a381899;font-size:22px}
+.sgn i{display:block;width:12px;height:26px;margin:-1px auto 0;border:2px solid #5a3818;border-top:0;border-radius:0 0 3px 3px;background:repeating-linear-gradient(0deg,#0000 0 5px,#5a381833 5px 6px),linear-gradient(90deg,#9a6a33,#7b5226 60%,#6a4420)}
+.sgn.fl .sgb{animation:sgfl 1.2s}@keyframes sgfl{0%,60%{box-shadow:0 0 0 4px #ffd54a,0 0 18px #ffd54a}100%{box-shadow:inset 0 2px 0 #f3d9a099,inset 0 -3px 0 #5a38184d,inset 0 0 0 2px #e7c78a55}}
+.sgn{touch-action:none;user-select:none;-webkit-user-select:none}
+.sgn.hold{width:92px}.sgn.hold .sgb{transform:rotate(-3deg);transform-origin:50% 50%}
+.sgn.hold i{display:none}
+.sgn:not(.hold) .pw{display:none}
+.sgn .pw{position:absolute;bottom:-12px;width:24px;height:20px;border-radius:50% 50% 45% 45%;background:radial-gradient(circle at 40% 30%,#fff,#e6dff0 70%);box-shadow:0 2px 3px #0005,inset 0 -3px 0 #c9bfd8;z-index:2}
+.sgn .pw.l{left:6px}.sgn .pw.r{right:6px}
+.sgn.drag{filter:drop-shadow(0 12px 10px #0008);z-index:9}
+.card.catbox>.sgn.hold{left:50%;margin-left:-46px;right:auto;top:176px;bottom:auto}
+.pair .sgn.hold{left:50%;margin-left:-46px;right:auto;top:58%;bottom:auto}
+.pair #cat-mini .sgn.hold{width:70px;margin-left:-35px}
+.sgr{display:none;position:absolute;top:-14px;right:-14px;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid #5a3818;color:#5a3818;font:700 15px/22px sans-serif;text-align:center;z-index:5;box-shadow:0 2px 4px #0006;cursor:grab;touch-action:none}
+.sgn.rot .sgr{display:block;animation:sgpop .25s}@keyframes sgpop{from{transform:scale(.3)}to{transform:scale(1)}}
+.card.catbox>.sgn{right:12px;left:auto;top:50px;bottom:auto}
+.pair #cat-mini .sgn{right:-16px;top:auto;bottom:22px;width:80px}.pair #cat-mini .sgn .sgb{font-size:13px;min-height:40px;padding:7px 5px 6px}.pair #cat-partner .sgn{right:-2px;top:auto;bottom:34px}
 .pair{display:flex;align-items:flex-end;justify-content:center}.pair .cat{width:120px;height:120px}.pair .big .cat{width:170px;height:170px}
 .stand .cat{animation:std 1.5s both}@keyframes std{0%{transform:none}25%{transform:scale(1.1,1.35) translateY(-14px) rotate(-8deg)}55%{transform:translate(60px,-14px) scale(1.1,1.35) rotate(16deg)}80%{transform:translate(60px,-14px) rotate(8deg)}100%{transform:none}}
 .hit .cat{animation:ht 1.3s .5s both}@keyframes ht{0%{transform:none}20%{transform:translateX(24px) scaleX(.8) rotate(14deg)}45%{transform:translateX(-12px) rotate(-8deg)}75%{transform:translateX(5px)}100%{transform:none}}
@@ -311,23 +349,46 @@ const fmt=i=>{try{return new Date(i).toLocaleString('ru',{day:'2-digit',month:'2
 function toast(t,ms){const e=q('#toast');e.textContent=t;e.className='show';clearTimeout(toast.t);toast.t=setTimeout(()=>e.className='',ms||2800)}
 function ask(t,cb){tg&&tg.showConfirm?tg.showConfirm(t,ok=>ok&&cb()):confirm(t)&&cb()}
 function burst(t){const e=document.createElement('div');e.className='float';e.textContent=t;document.body.appendChild(e);setTimeout(()=>e.remove(),1800);try{tg.HapticFeedback.notificationOccurred('success')}catch(x){}}
+const LOCKRE=/блокировк|lock|busy|занят/i;
+const fe=m=>{m=String(m||'');return LOCKRE.test(m)?'Сервер занят, попробуйте ещё раз через секунду':/Failed to fetch|NetworkError|Load failed|abort/i.test(m)?'Нет связи, проверьте интернет':m};
 async function api(action,params,reqId){
-  const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({initData:tg?tg.initData:'',action,params:params||{},reqId})});
-  const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data}
-const SENT=new Set();let inflight=0,bgT=0;
+  let last;
+  for(let t=0;t<3;t++){
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),40000);
+    try{
+      const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({initData:tg?tg.initData:'',action,params:params||{},reqId}),signal:ac.signal});
+      const j=await r.json();if(!j.ok)throw new Error(j.error);return j.data}
+    catch(e){last=e;
+      // повторяем только если действие точно не выполнилось: сервер был занят
+      if(LOCKRE.test(e.message||'')&&t<2){await wait(900*(t+1));continue}
+      throw new Error(fe(e.message))}
+    finally{clearTimeout(tm)}}
+  throw new Error(fe(last&&last.message))}
+const SENT=new Set();let inflight=0,bgT=0,QQ=Promise.resolve();
+let QLEN=0;
+const enq=(action,params,id)=>{QLEN++;const r=QQ.then(()=>api(action,params,id));QQ=r.catch(()=>{}).then(()=>{QLEN--});return r};
 function bg(){clearTimeout(bgT);bgT=setTimeout(()=>{if(inflight>0)return bg();load()},600)}
 function act(action,params,msg,opt){
   const key=action+JSON.stringify(params);if(SENT.has(key))return Promise.resolve(false);SENT.add(key);setTimeout(()=>SENT.delete(key),1200);
   try{tg.HapticFeedback.impactOccurred('light')}catch(e){}
   if(opt){try{opt()}catch(e){}render()}
   if(msg!==null)toast(msg||'Готово ✨');inflight++;
-  return api(action,params,uuid()).then(()=>{inflight--;bg();return true}).catch(e=>{inflight--;toast('⚠️ '+e.message);load();return false})}
+  return enq(action,params,uuid()).then(()=>{inflight--;bg();return true}).catch(e=>{inflight--;toast('⚠️ '+e.message);load();return false})}
+const PF={sw:null,mt:null};let PFT=0;
+function pfGet(k){const x=PF[k];PF[k]=null;return x&&Date.now()-x.t<90000?x.d:null}
+function prefetch(){clearTimeout(PFT);PFT=setTimeout(()=>{if(q('#swscr')||inflight>0||document.hidden)return;
+  const go=(k,a)=>{if(PF[k]&&Date.now()-PF[k].t<60000)return;api(a).then(d=>{PF[k]={d,t:Date.now()}}).catch(()=>{})};
+  go('sw','swipeDeck');go('mt','matchDeck')},1500)}
+let LOADING=false,LOADQ=false;
 async function load(first){
   if(FXBUSY){setTimeout(()=>load(first),700);return}
+  if(LOADING){LOADQ=true;return}
+  LOADING=true;
   try{const n=await api('getState');
     if(S){const d=Number(n.me.balance)-Number(S.me.balance);if(d>0)burst('+'+d+' XP')}
-    S=n;{const so=Date.parse(n.now);if(so)OFF=so-Date.now()}try{localStorage.setItem('st',JSON.stringify(n))}catch(e){}render()}
-  catch(e){if(first&&!S)q('#app').innerHTML='<div class="card">⚠️ '+esc(e.message)+'</div>';else toast('⚠️ '+e.message)}}
+    S=n;{const so=Date.parse(n.now);if(so)OFF=so-Date.now()}try{localStorage.setItem('st',JSON.stringify(n))}catch(e){}render();prefetch()}
+  catch(e){if(first&&!S)q('#app').innerHTML='<div class="card">⚠️ '+esc(e.message)+'</div>';else toast('⚠️ '+e.message)}
+  finally{LOADING=false;if(LOADQ){LOADQ=false;bg()}}}
 const nowIso=()=>new Date().toISOString(),tmp=()=>'tmp'+Date.now()+Math.random().toString(36).slice(2,6);
 
 /* ===== Спецакция: задание на 24 часа за XP ===== */
@@ -460,7 +521,7 @@ function render(){
   checkHit();bind3d();spAuto();checkPetted()}
 
 function home(){
-  let h=banner()+hero(S.me,'Привет, '+esc(S.me.name)+' 💗')+spPill()+swPill()+catCard(S.me,'me')+'<h2>Мои задания</h2>';
+  let h=banner()+hero(S.me,'Привет, '+esc(S.me.name)+' 💗')+spPill()+swPill()+whPill()+pgCard()+catCard(S.me,'me')+'<h2>Мои задания</h2>';
   S.tasks.forEach(t=>{const n=S.requests.filter(r=>r.type==='task'&&r.status==='pending'&&String(r.item_id)===String(t.id)).length;
     h+=`<div class="card"><div class="row"><div class="ico">${esc(t.icon)||'⭐'}</div><div class="grow"><b>${esc(t.title)}</b>${hid(t.active)}<div class="mu sm">${esc(t.description)}</div><div class="xp">+${t.xp} XP</div>${n?'<div class="mu sm">⏳ на проверке: '+n+'</div>':''}</div>${on(t.active)?`<button data-a="task" data-id="${esc(t.id)}">Готово</button>`:''}</div><div class="rt">${edt('Tasks',t)}</div></div>`});
   h+=add('Tasks','Добавить задание')+'<h2>Мои штрафы (согласованные)</h2>';
@@ -580,9 +641,57 @@ function draw3d(now){const t=now/1000;
 function tick(now){RAF=requestAnimationFrame(tick);if(document.hidden||!V3.length||lvl>=3)return;
   if(lastT){const d=now-lastT;if(d>45)bad++;else bad=Math.max(0,bad-.2);if(bad>20){lvl++;bad=0}}lastT=now;
   if(++fr%[2,4,8][lvl])return;draw3d(now)}
-function catCard(u,w){const m=moodNow(u);return `<div class="card catbox m-${m}" id="cat-${w}" data-a="petme">${w==='me'?bdLayer():''}${catSVG(u,w)}<div class="nm">${esc(u.cat_name||'Котик')} <span class="mu sm">· тапни, чтобы погладить</span></div><div class="moods">${MOODS.map(x=>`<button class="${m===x[0]?'on':''}" data-a="mood" data-id="${x[0]}">${x[1]}</button>`).join('')}</div></div>`}
-function partnerCat(){const P=S.partner,m=moodNow(P),kissable=bruiseLvl(P)>.25&&String(P.hit_by)===String(S.me.tg_id),left=36e5-(Date.now()-(Date.parse(S.me.last_slap)||0));
-  return `<div class="card"><div class="pair"><div id="cat-mini" class="catbox">${catSVG(S.me,'mini')}</div><div id="cat-partner" class="catbox big m-${m}" data-a="petp">${catSVG(P,'pp')}</div></div><div class="catbox"><div class="nm">${esc(P.cat_name||'Котик')} · <span id="pmood">${MOODS.find(x=>x[0]===m)[2]}</span></div>${kissable?'<div class="mu sm" style="margin-top:6px">У котика синяки 🟣 Они пройдут за день, или вылечи поцелуем</div><button class="g" style="margin-top:6px" data-a="kiss">💋 Вылечить поцелуем</button>':''}<button style="margin-top:8px" data-a="slap" ${left>0?'disabled':''}>🥊 ${left>0?'Бонк через '+Math.ceil(left/6e4)+' мин':'Дать бонк мягкой битой'}</button></div></div>`}
+const sgText=w=>String((w==='me'?S.me:S.partner).sign_text||'').trim();
+const SGP=(()=>{try{return JSON.parse(localStorage.getItem('sgp')||'{}')}catch(e){return{}}})();
+const sgSave=()=>{try{localStorage.setItem('sgp',JSON.stringify(SGP))}catch(e){}};
+const sgAng=(o,hold)=>o.a!=null?o.a:(hold?-3:4);
+const sgPos=o=>o.x!=null?`left:${o.x}%;top:${o.y}%;right:auto;bottom:auto;margin:0`:'';
+function signHTML(w,hid){const t=sgText(w),ed=w==='me';if(!t&&!ed)return'';const o=SGP[hid]||{},st=sgPos(o);
+  return `<div class="sgn ${ed?'ed':''}${o.h?' hold':''}" data-w="${w}" data-hid="${hid}" ${ed?'data-a="signedit"':''} ${st?`style="${st}"`:''}><div class="sgb ${t?'':'emp'}" style="transform:rotate(${sgAng(o,o.h)}deg)">${t?esc(t):'✎'}<b class="pw l"></b><b class="pw r"></b><span class="sgr" title="Повернуть">↻</span></div><i></i></div>`}
+function sgHold(hids){hids.forEach(h=>{const o=SGP[h]||{};SGP[h]={h:!o.h}});sgSave();render()}
+let SGD=null,SGT=0,SGR=null,SGLP=0,SGRT=0;
+function sgRotOff(){document.querySelectorAll('.sgn.rot').forEach(x=>x.classList.remove('rot'))}
+document.addEventListener('pointerdown',e=>{const hd=e.target.closest&&e.target.closest('.sgr');
+  if(hd){const el=hd.closest('.sgn'),b=el.querySelector('.sgb'),host=el.parentElement,hr=host.getBoundingClientRect(),hold=el.classList.contains('hold'),o=SGP[el.dataset.hid]||{};
+    const px=hr.left+el.offsetLeft+el.offsetWidth/2,py=hr.top+el.offsetTop+b.offsetTop+(hold?b.offsetHeight/2:b.offsetHeight);
+    clearTimeout(SGRT);SGR={el,b,px,py,a0:Math.atan2(e.clientY-py,e.clientX-px)*180/Math.PI,r0:sgAng(o,hold),id:e.pointerId,moved:false};try{hd.setPointerCapture(e.pointerId)}catch(x){}e.preventDefault();return}
+  const el=e.target.closest&&e.target.closest('.sgn');
+  if(!el||!el.classList.contains('rot'))sgRotOff();
+  if(!el)return;const host=el.parentElement,r=el.getBoundingClientRect();
+  clearTimeout(SGLP);SGLP=setTimeout(()=>{if(SGD&&SGD.el===el&&!SGD.moved){SGD.long=true;sgRotOff();el.classList.add('rot');try{tg.HapticFeedback.impactOccurred('medium')}catch(x){}clearTimeout(SGRT);SGRT=setTimeout(sgRotOff,8000)}},450);
+  SGD={el,host,sx:e.clientX,sy:e.clientY,ox:e.clientX-r.left,oy:e.clientY-r.top,moved:false,id:e.pointerId};try{el.setPointerCapture(e.pointerId)}catch(x){}});
+document.addEventListener('pointermove',e=>{
+  if(SGR&&e.pointerId===SGR.id){const d=SGR;let a=d.r0+(Math.atan2(e.clientY-d.py,e.clientX-d.px)*180/Math.PI-d.a0);a=((a+540)%360)-180;
+    const sn=Math.round(a/15)*15;if(Math.abs(a-sn)<3)a=sn;d.moved=true;d.ang=Math.round(a);d.el.classList.add('drag');d.b.style.transform=`rotate(${d.ang}deg)`;return}
+  if(!SGD||e.pointerId!==SGD.id)return;const d=SGD;
+  if(!d.moved&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)<7)return;if(d.long)return;d.moved=true;clearTimeout(SGLP);d.el.classList.add('drag');
+  const hr=d.host.getBoundingClientRect(),w=d.el.offsetWidth,h=d.el.offsetHeight;
+  let x=e.clientX-d.ox-hr.left,y=e.clientY-d.oy-hr.top;x=Math.max(-10,Math.min(hr.width-w+10,x));y=Math.max(0,Math.min(hr.height-h+6,y));
+  d.px=+(x/hr.width*100).toFixed(1);d.py=+(y/hr.height*100).toFixed(1);
+  d.el.style.cssText=`left:${d.px}%;top:${d.py}%;right:auto;bottom:auto;margin:0`});
+const sgEnd=e=>{
+  if(SGR&&e.pointerId===SGR.id){const d=SGR;SGR=null;d.el.classList.remove('drag');if(d.moved){SGT=Date.now();const hid=d.el.dataset.hid;SGP[hid]=Object.assign(SGP[hid]||{},{a:d.ang});sgSave();clearTimeout(SGRT);SGRT=setTimeout(sgRotOff,8000)}return}
+  const d=SGD;if(!d||e.pointerId!==d.id)return;SGD=null;clearTimeout(SGLP);d.el.classList.remove('drag');
+  if(d.long)SGT=Date.now();
+  if(d.moved){SGT=Date.now();const hid=d.el.dataset.hid;SGP[hid]=Object.assign(SGP[hid]||{},{x:d.px,y:d.py});sgSave()}};
+document.addEventListener('pointerup',sgEnd);document.addEventListener('pointercancel',sgEnd);
+window.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('.sgn');if(!el)return;
+  if(e.target.closest('.sgr')){e.stopPropagation();e.preventDefault();return}
+  if(Date.now()-SGT<400){e.stopPropagation();e.preventDefault();return}
+  if(el.dataset.w==='partner'){e.stopPropagation();e.preventDefault();sgHold([el.dataset.hid])}},true);
+function signApply(w,flash){const e=q('.sgn[data-w="'+w+'"]'),t=sgText(w);
+  if(!e){const host=w==='me'?(q('#cat-me')||q('#cat-mini')):q('#cat-partner');if(host&&(t||w==='me')){host.insertAdjacentHTML('beforeend',signHTML(w,host.id))}return}
+  if(!t&&w!=='me'){e.remove();return}
+  const b=e.querySelector('.sgb');b.textContent=t||'✎';b.classList.toggle('emp',!t);
+  if(flash){e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}}
+let SGLAST='';
+function signPoll(){if(document.hidden||!S||PREV||inflight>0||QLEN>0||!['home','partner'].includes(tab)||q('#modal').innerHTML.trim())return;
+  api('signGet').then(r=>{if(!S)return;const pm=r.mine.text,pp=r.partner.text;
+    const ch=pp!==sgText('partner');S.me.sign_text=pm;S.partner.sign_text=pp;signApply('me');signApply('partner',ch&&pp)}).catch(()=>{})}
+setInterval(signPoll,6000);
+function catCard(u,w){const m=moodNow(u);return `<div class="card catbox m-${m}" id="cat-${w}" data-a="petme">${w==='me'?bdLayer():''}${catSVG(u,w)}${w==='me'?signHTML('me','cat-me'):''}<div class="nm">${esc(u.cat_name||'Котик')} <span class="mu sm">· тапни, чтобы погладить</span></div><div class="moods">${MOODS.map(x=>`<button class="${m===x[0]?'on':''}" data-a="mood" data-id="${x[0]}">${x[1]}</button>`).join('')}</div></div>`}
+function partnerCat(){const P=S.partner,m=moodNow(P),kissable=bruiseLvl(P)>.25&&String(P.hit_by)===String(S.me.tg_id),left=36e5-(Date.now()-(Date.parse(S.me.last_slap)||0)),kleft=6e5-(Date.now()-(Number(S.me.last_kiss)||0));
+  return `<div class="card"><div class="pair"><div id="cat-mini" class="catbox">${catSVG(S.me,'mini')}${signHTML('me','cat-mini')}</div><div id="cat-partner" class="catbox big m-${m}" data-a="petp">${catSVG(P,'pp')}${signHTML('partner','cat-partner')}</div></div><div class="catbox"><div class="nm">${esc(P.cat_name||'Котик')} · <span id="pmood">${MOODS.find(x=>x[0]===m)[2]}</span></div>${kissable?'<div class="mu sm" style="margin-top:6px">У котика синяки 🟣 Они пройдут за день, или вылечи поцелуем</div>':''}<button class="g" style="margin-top:6px" data-a="kiss" ${kleft>0?'disabled':''}>💋 ${kleft>0?'Поцелуй через '+Math.ceil(kleft/6e4)+' мин':(kissable?'Вылечить поцелуем':'Поцеловать котика')}</button><button style="margin-top:8px" data-a="slap" ${left>0?'disabled':''}>🥊 ${left>0?'Бонк через '+Math.ceil(left/6e4)+' мин':'Дать бонк мягкой битой'}</button></div></div>`}
 const GL=()=>S.achievements.some(a=>a.id==='A19'&&a.earned);
 const BDU=()=>!!(S&&S.achievements&&S.achievements.some(a=>a.id==='A20'&&a.earned));
 const EXL=()=>[['none','Без аксессуара']].concat(GL()?[['glasses','Очки 🤓']]:[]).concat(BDU()?[['crown','Корона именинницы 👑'],['hat','Праздничный колпак 🎉'],['teddy','Плюшевый мишка в лапах 🧸']]:[]);
@@ -702,13 +811,58 @@ const swAd=g=>g==='adult'||g==='rewa';
 const swh=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return h};
 const swInc=()=>S.proposals.filter(x=>String(x.to_id)===String(S.me.tg_id)&&x.status==='pending');
 function swAd0(){try{return localStorage.getItem('swadult')==='1'}catch(e){return false}}
+/* ===== Кнопки инициативы ===== */
+const PGK=[['miss','💙','Скучаю',10],['think','💭','Думаю о тебе',10],['evening','🌙','Что делаем вечером?',15]];
+function pgLog(){try{const l=JSON.parse(S.me.ping_log||'{}')||{};return l}catch(e){return{}}}
+function pgCard(){if(PREV)return'';const l=pgLog();
+  return `<div class="card pgc"><div class="pgt">Проявить внимание 💞</div><div class="mu sm">Нажми, и партнёру придёт сообщение, а тебе +XP за инициативу.</div><div class="pgs">`+
+  PGK.map(k=>{const left=1.08e7-(Date.now()-Number((l.t||{})[k[0]]||0)),dis=left>0;
+   return `<button class="${dis?'g':''}" data-a="ping" data-k="${k[0]}" ${dis?'disabled':''}><b>${k[1]}</b>${esc(k[2])}<small>${dis?'через '+(left>36e5?Math.ceil(left/36e5)+' ч':Math.ceil(left/6e4)+' мин'):'+'+k[3]+' XP'}</small></button>`}).join('')+`</div></div>`}
+/* ===== Колесо дня ===== */
+const WH_KINDS=['x10','task','x25','q','x10','task','x50','q','x25','task','q','super'];
+const WH_LAB={x10:['+10','⭐'],x25:['+25','✨'],x50:['+50','💫'],task:['ЗАДАНИЕ','🎯'],q:['ВОПРОС','💬'],super:['+200','👑']};
+const WH_COL={x10:['#8a76ff','#4a37c9'],x25:['#ff6fb4','#c42a78'],x50:['#3fe0ab','#119a72'],task:['#ffb04f','#d36d14'],q:['#5db5ff','#2872d6'],super:['#ffe27a','#e0a000']};
+function whSvg(){const N=12,A=360/N,R=130,pt=(a,r)=>{const t=a*Math.PI/180;return [+(r*Math.sin(t)).toFixed(2),+(-r*Math.cos(t)).toFixed(2)]};
+  let defs='',sl='',lb='';
+  WH_KINDS.forEach((k,i)=>{const a0=i*A,a1=(i+1)*A,p0=pt(a0,R),p1=pt(a1,R),c=WH_COL[k],mid=a0+A/2;
+    defs+=`<radialGradient id="whg${i}" cx="0" cy="0" r="${R}" gradientUnits="userSpaceOnUse"><stop offset="0.25" stop-color="${c[1]}"/><stop offset="1" stop-color="${c[0]}"/></radialGradient>`;
+    sl+=`<path id="whs${i}" d="M0 0L${p0[0]} ${p0[1]}A${R} ${R} 0 0 1 ${p1[0]} ${p1[1]}Z" fill="url(#whg${i})" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/>`;
+    const dk=k==='super',tc=dk?'#5a3700':'#fff',L=WH_LAB[k];
+    lb+=`<g transform="rotate(${mid})"><text transform="translate(0,-82) rotate(-90)" text-anchor="middle" dominant-baseline="central" font-size="${L[0].length>5?10.5:14}" font-weight="800" fill="${tc}" stroke="${dk?'#fff6':'#0006'}" stroke-width=".4" style="letter-spacing:.02em">${L[0]}</text><text transform="translate(0,-117)" text-anchor="middle" dominant-baseline="central" font-size="14">${L[1]}</text></g>`});
+  return `<svg class="whd" id="whd" viewBox="-150 -150 300 300"><defs>${defs}</defs><circle r="145" fill="url(#whrim)"/><circle r="133" fill="#2a1a4a"/>${sl}<g id="whlab">${lb}</g></svg>`}
+function whFix(){let bulbs='';for(let i=0;i<24;i++){const t=i*15*Math.PI/180;bulbs+=`<circle class="whb" cx="${(139*Math.sin(t)).toFixed(1)}" cy="${(-139*Math.cos(t)).toFixed(1)}" r="3" fill="${i%2?'#fff':'#ffe27a'}"/>`}
+  return `<svg class="whfx" viewBox="-150 -150 300 300"><defs><linearGradient id="whrim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe27a"/><stop offset=".5" stop-color="#c88a00"/><stop offset="1" stop-color="#ffe27a"/></linearGradient><radialGradient id="whhub" cx=".35" cy=".3"><stop offset="0" stop-color="#b79bff"/><stop offset="1" stop-color="#5a2fd0"/></radialGradient></defs>${bulbs}<circle r="37" fill="#ffd54a"/><circle r="32" fill="url(#whhub)"/><path d="M-13 -146 L13 -146 L0 -112 Z" fill="#fff" stroke="#c88a00" stroke-width="3" stroke-linejoin="round" style="filter:drop-shadow(0 3px 3px #0009)"/></svg>`}
+const dayMsk=()=>new Date(nowS()+3*36e5).toISOString().slice(0,10);
+function whRes(){try{return S.me.wheel_day===dayMsk()&&S.me.wheel_res?JSON.parse(S.me.wheel_res):null}catch(e){return null}}
+function whText(r){if(!r)return'';if(r.kind==='task')return '🎯 '+r.title+' (+'+r.xp+' XP, на 24 часа)';if(r.kind==='q')return '💬 '+r.title+' Вам обоим +'+r.xp+' XP';return '+'+r.xp+' XP'+(r.busy?' (задание отложено: идёт другое)':'')}
+function whPill(){if(PREV)return'';const r=whRes();
+  return r?`<div class="whpill dn" data-a="wheel"><span class="spi">🎡</span><span class="spn"><b>Колесо дня</b><small>Сегодня: ${esc(r.kind==='task'?'задание 🎯':r.kind==='q'?'вопрос дня 💬':'+'+r.xp+' XP')} · завтра снова</small></span></div>`
+   :`<div class="whpill" data-a="wheel"><span class="spi">🎡</span><span class="spn"><b>Колесо дня</b><small>Крутани и получи приз</small></span><span class="spm">›</span></div>`}
+function wheelOpen(){const r=whRes();
+  q('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)H.close()"><div class="card whc"><div class="row"><h3>🎡 Колесо дня</h3><button class="g" data-a="close">✕</button></div>
+  <div class="whw">${whSvg()}${whFix()}<button class="whgo" id="whgo" data-a="whspin" ${r?'disabled':''}>${r?'ЗАВТРА':'КРУТИТЬ'}</button></div>
+  <div id="whres">${r?`<div class="whr"><b>Сегодня выпало</b>${esc(whText(r))}</div>`:'<div class="mu sm" style="margin-top:8px">Один раз в день. Может выпасть XP, задание, вопрос дня или супер-приз +200 XP.</div>'}</div></div></div>`;
+  const d=q('#whd');if(d){if(r)d.style.transform=`rotate(${-(r.seg*30+15)}deg)`;d.style.transformOrigin='50% 50%'}}
+let WHBUSY=false;
+async function wheelSpin(){if(WHBUSY||whRes())return;WHBUSY=true;const b=q('#whgo');if(b)b.disabled=true;
+  let r;try{r=await api('wheelSpin',{},uuid())}catch(e){WHBUSY=false;if(b)b.disabled=false;return toast('⚠️ '+e.message)}
+  const d=q('#whd');if(!d){WHBUSY=false;load();return}
+  if(r.already){WHBUSY=false;load();return}
+  const to=360*6-(r.seg*30+15)+(Math.random()*14-7);
+  d.style.transformOrigin='50% 50%';d.style.transition='transform 5s cubic-bezier(.1,.72,.12,1)';d.style.transform=`rotate(${to}deg)`;
+  setTimeout(()=>{WHBUSY=false;S.me.wheel_day=dayMsk();S.me.wheel_res=JSON.stringify(r);
+    if(r.xp&&r.kind!=='task')S.me.balance=Number(S.me.balance)+r.xp;
+    const rs=q('#whres');if(rs)rs.innerHTML=`<div class="whr"><b>${r.kind==='super'?'👑 СУПЕР-ПРИЗ!':r.kind==='task'?'🎯 Задание дня':r.kind==='q'?'💬 Вопрос дня':'🎉 Выпало'}</b>${esc(whText(r))}</div>`;
+    const g=q('#whgo');if(g)g.textContent='ЗАВТРА';
+    if(r.xp&&r.kind!=='task')burst('+'+r.xp+' XP');try{tg.HapticFeedback.notificationOccurred('success')}catch(e){}
+    const w=q('#whs'+r.seg);if(w){w.setAttribute('stroke','#fff');w.setAttribute('stroke-width','4')}load()},5100)}
 function swPill(){const n=swInc().length,l=S.swipe?S.swipe.left:0;if(PREV||(!n&&!l))return'';
   if(String(S.me.tg_id)===String(S.bdayId)&&S.bdayPhase&&S.bdayPhase!=='off')return'';/* пока идёт сюрприз, на главном экране ничего лишнего */
   return `<div class="swpill" data-a="swopen"><span class="spi">${n?'💌':'🎴'}</span><span class="spn"><b>${n?'Новое от '+esc(S.partner.name):'Выбери, что тебе по душе'}</b><small>${n?'предложений: '+n:'осталось идей: '+l}</small></span><span class="spm">›</span></div>`}
 function swCard(){const n=swInc().length,l=S.swipe?S.swipe.left:0;
   return `<h2>🎴 Выбор идей</h2><div class="card"><div class="mu sm" style="margin:0 0 10px">Смахивайте идеи: вправо берём, влево не надо. Принятое попадает в ваш список. ${esc(S.partner.name)} видит, что вы выбрали.</div><div class="row"><button data-a="swopen" style="flex:1">🎴 ${l||n?'Продолжить':'Открыть'}${l?' ('+l+')':''}</button><button class="g" data-a="swopen" data-v="send" style="flex:1">💌 Предложить</button></div>${n?`<div class="mu sm" style="margin-top:8px">💌 Новых предложений: ${n}</div>`:''}</div>`}
 async function openSwipe(view){
-  try{const d=await api('swipeDeck');SW=Object.assign(d,{view:view||'deck',f:'all',pf:'task',lf:'y',adult:swAd0(),skip:[],hist:[],xp:{},sent:{},busy:false})}catch(e){return toast('⚠️ '+e.message)}
+  try{const d=pfGet('sw')||await api('swipeDeck');SW=Object.assign(d,{view:view||'deck',f:'all',pf:'task',lf:'y',adult:swAd0(),skip:[],hist:[],xp:{},sent:{},busy:false})}catch(e){return toast('⚠️ '+e.message)}
   q('#modal').innerHTML='<div class="swscr" id="swscr"></div>';swRender()}
 function swDeckAll(){
   const mine=SW.mine,out=[],inc=swInc().map(x=>({kind:'prop',id:'p:'+x.id,pid:x.id,tab:SWKB[x.kind]||'task',title:x.title,desc:x.description,xp:Number(x.amount)||10,icon:x.icon||'',from:nameOf(x.from_id)}));
@@ -739,7 +893,10 @@ function swBody(){const b=q('#swbody');if(!b)return;const D=swDeck();
   el.onpointermove=e=>{if(x0===null)return;dx=e.clientX-x0;el.style.transform='translateX('+dx+'px) rotate('+(dx/22)+'deg)';sy.style.opacity=Math.max(0,Math.min(1,dx/90));sn.style.opacity=Math.max(0,Math.min(1,-dx/90))};
   const end=()=>{if(x0===null)return;const d=dx;x0=null;if(Math.abs(d)>90)swDecide(d>0?'y':'n');else{el.classList.add('back');el.style.transform='';sy.style.opacity=sn.style.opacity=0}};
   el.onpointerup=end;el.onpointercancel=end}
-function swPost(action,params){inflight++;api(action,params,uuid()).then(()=>{inflight--;bg()}).catch(e=>{inflight--;toast('⚠️ '+e.message);load()})}
+let SWQ=Promise.resolve(),SWN=0;
+function swPost(action,params){ // отправки идут по одной, без перезагрузки после каждой: экран уже обновлён локально
+  SWN++;inflight++;const id=uuid();
+  SWQ=enq(action,params,id).catch(e=>{toast('⚠️ '+e.message)}).then(()=>{inflight--;SWN--;if(!SWN&&!SW)bg()})}
 function swReact(v){const w=q('#swcat'),c=q('#swcat canvas'),V=V3.find(x=>x.id==='sw');if(!w)return;
   const m=v==='y'?'joy':v==='n'?'sad':'shy',base=moodNow(S.partner);
   if(V&&c){V.mood=m;c.dataset.mood=m;V.bT=performance.now();draw3d(performance.now())}
@@ -801,7 +958,7 @@ const mtLayerOf=k=>k.charAt(0)==='g'?k.charAt(1):k.charAt(0);
 const mt18=()=>{try{return localStorage.getItem('mx18')==='1'}catch(e){return false}};
 function mtInfo(k){const c=MT.items.find(x=>x.key===k);if(c)return c;const m=/^g([ax])-(\d+)$/.exec(k);if(m){const g=MT.gt&&MT.gt[k]?MT.gt[k]:mtGen(m[1],+m[2]);return {key:k,layer:m[1],text:g.text,icon:g.icon}}return {key:k,layer:mtLayerOf(k),text:k,icon:''}}
 async function openMatch(){
-  try{const d=await api('matchDeck');MT=Object.assign(d,{view:'play',layer:'a',mode:'cat',hist:[],gt:{},busy:false})}catch(e){return toast('⚠️ '+e.message)}
+  try{const d=pfGet('mt')||await api('matchDeck');MT=Object.assign(d,{view:'play',layer:'a',mode:'cat',hist:[],gt:{},busy:false})}catch(e){return toast('⚠️ '+e.message)}
   q('#modal').innerHTML='<div class="swscr" id="swscr"></div>';mtRender()}
 function mtNext(){const L=MT.layer,mine=MT.mine;
   if(MT.mode==='cat'){const list=MT.items.filter(it=>it.layer===L&&!mine[it.key]).sort((a,b)=>mth(a.key)-mth(b.key));return list[0]?Object.assign({left:list.length},list[0]):null}
@@ -844,7 +1001,7 @@ const H={
   petme:(d,e)=>pet('me',e),petp:(d,e)=>pet('partner',e),
   mood:d=>act('setMood',{mood:d.id},'Настроение обновлено',()=>{S.me.mood=d.id;S.me.mood_ts=new Date(nowS()+1).toISOString()}),
   slap:()=>{const P=S.partner;act('slap',{},null);runAt(q('#cat-mini'),q('#cat-partner'),'punch',()=>{S.me.last_slap=nowIso();P.bruises=Math.min(5,Math.round(bruiseLvl(P))+1);P.hit_at=nowIso();P.hit_by=S.me.tg_id;liveBruise('partner')})},
-  kiss:()=>{const P=S.partner;act('kiss',{},null);runAt(q('#cat-mini'),q('#cat-partner'),'kiss',()=>{P.bruises=Math.max(0,Math.ceil(bruiseLvl(P))-1);P.pet_at=new Date(nowS()).toISOString();P.pet_by=S.me.tg_id;liveBruise('partner');liveMood('partner')})},
+  kiss:()=>{const P=S.partner,heal=bruiseLvl(P)>.25&&String(P.hit_by)===String(S.me.tg_id);S.me.last_kiss=Date.now();act('kiss',{},null);runAt(q('#cat-mini'),q('#cat-partner'),'kiss',()=>{if(heal)P.bruises=Math.max(0,Math.ceil(bruiseLvl(P))-1);P.pet_at=new Date(nowS()).toISOString();P.pet_by=S.me.tg_id;liveBruise('partner');liveMood('partner')})},
   savecat:()=>{const n=q('#c_name').value,c=q('#c_col').value,e=q('#c_ext').value,nu=q('#c_nud').value;act('setCat',{name:n,color:c,extra:e,nudges:nu},'Котик сохранён 🐾',()=>{S.me.cat_name=n;S.me.cat_color=c;S.me.cat_extra=e;S.me.nudges=nu})},
   tab:d=>{tab=d.id;render();scrollTo(0,0)},
   task:d=>act('submitTask',{taskId:d.id},'Отправлено на проверку 💌',()=>{const t=S.tasks.find(x=>String(x.id)===d.id)||{};addReq({type:'task',item_id:d.id,title:t.title,amount:t.xp})}),
@@ -864,7 +1021,7 @@ const H={
   mtundo:()=>{const k=MT.hist.pop();if(!k)return toast('Нечего отменять');delete MT.mine[k];api('matchSet',{key:k,a:'u'},uuid()).then(()=>api('matchDeck')).then(x=>{MT.hits=x.hits;MT.pdone=x.pdone;if(MT)mtRender()}).catch(e=>toast('⚠️ '+e.message));mtRender()},
   mtset:d=>{const it=mtInfo(d.key);MT.mine[d.key]=d.v;api('matchSet',{key:d.key,a:d.v,text:/^g/.test(d.key)?it.text:''},uuid()).then(()=>api('matchDeck')).then(x=>{MT.hits=x.hits;MT.pdone=x.pdone;if(MT)mtRender()}).catch(e=>toast('⚠️ '+e.message));mtRender()},
 
-  swopen:d=>openSwipe(d.v),swclose:()=>{const n=SW?Object.keys(SW.sent).length:0;if(n)api('proposeDigest',{},uuid()).catch(()=>{});SW=null;H.close();bg()},
+  swopen:d=>openSwipe(d.v),swclose:()=>{const n=SW?Object.keys(SW.sent).length:0;if(n)api('proposeDigest',{},uuid()).catch(()=>{});SW=null;H.close();bg();QQ.then(prefetch)},
   swview:d=>{SW.view=d.v;swRender();const s=q('#swscr');if(s)s.scrollTop=0},
   swf:d=>{SW[d.k]=d.v;swRender()},
   swadult:()=>{SW.adult=!SW.adult;try{localStorage.setItem('swadult',SW.adult?'1':'0')}catch(e){}swRender()},
@@ -880,6 +1037,13 @@ const H={
     if(!o.title)return toast('Напишите, что нужно сделать');const x=Math.floor(Number(o.xp));if(!(x>=1&&x<=2000))return toast('Награда от 1 до 2000 XP');
     ask('Спецзадание нельзя будет отменить в течение 24 часов. Отправить?',()=>{q('#modal').innerHTML='';
       act('createSpecial',o,'Спецзадание отправлено 🎯',()=>{S.specials=S.specials||[];S.specials.unshift({id:tmp(),from_id:S.me.tg_id,to_id:S.partner.tg_id,title:o.title,description:o.description,xp:x,icon:o.icon||'🎯',created_at:nowIso(),expires_at:new Date(nowS()+864e5).toISOString(),status:'active',request_id:''})})})},
+  signedit:()=>{q('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)H.close()"><div class="card"><div class="row"><h3>🪧 Табличка у котика</h3><button class="g" data-a="close">✕</button></div><div class="mu sm" style="margin-bottom:8px">Коротко, до 40 знаков. Партнёр увидит надпись у вашего котика. Табличку можно перетащить пальцем, куда нравится. Чтобы повернуть доску, подержите на ней палец около секунды: появится значок ↻, потяните за него. Нажмите на табличку партнёра, чтобы его котик взял её в лапы или поставил на палку.</div><input id="sg_t" maxlength="40" placeholder="Что написать?" value="${esc(sgText('me'))}"><div class="row" style="margin-top:10px"><button data-a="signsave">Повесить</button><button class="g" data-a="signclear">Стереть</button></div><div class="row" style="margin-top:8px"><button class="g" data-a="signhold">🐾 В лапы / 🪧 на палку</button><button class="g" data-a="signreset">↺ На место</button></div></div></div>`;setTimeout(()=>{const i=q('#sg_t');if(i){i.focus();i.select()}},50)},
+  signsave:()=>{const t=(q('#sg_t').value||'').replace(/\s+/g,' ').trim().slice(0,40);q('#modal').innerHTML='';act('setSign',{text:t},t?'Табличка обновлена 🪧':'Табличка стёрта',()=>{S.me.sign_text=t})},
+  signhold:()=>{q('#modal').innerHTML='';sgHold(['cat-me','cat-mini'])},
+  signreset:()=>{q('#modal').innerHTML='';delete SGP['cat-me'];delete SGP['cat-mini'];sgSave();render()},
+  signclear:()=>{q('#modal').innerHTML='';act('setSign',{text:''},'Табличка стёрта',()=>{S.me.sign_text=''})},
+  wheel:()=>wheelOpen(),whspin:()=>wheelSpin(),
+  ping:d=>{const k=PGK.find(x=>x[0]===d.k);if(!k)return;act('ping',{kind:d.k},k[1]+' Отправлено',()=>{const l=pgLog();l.t=l.t||{};l.t[d.k]=Date.now();S.me.ping_log=JSON.stringify(l)})},
   close:()=>{q('#modal').innerHTML='';PREV=null;stopMic()},
   gbear:(d,e)=>{const inPv=!!q('#pvroom'),b=inPv?PREV:S.birthday;if(!b||!b.bear)return;const st=b.bear.stage;if(st<4)return;
     if(st===4){const el=e&&e.target.closest('.gbear');if(el){el.classList.remove('tw');void el.offsetWidth;el.classList.add('tw');setTimeout(()=>el.classList.remove('tw'),1000)}return}
