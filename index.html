@@ -541,7 +541,10 @@ function partner(){
   h+=`<h2>Бонус партнёру</h2><div class="card"><input id="amt" type="number" inputmode="numeric" placeholder="Сколько XP"><input id="why" placeholder="За что (видно обоим)"><button data-a="adj">＋ Начислить</button></div>`;
   h+=`<h2>Согласованные штрафы партнёра</h2>`+(S.partnerPenalties.map(p=>`<div class="card row"><div class="grow"><b>${esc(p.title)}</b><div class="minus">−${p.xp} XP</div></div><button class="g" data-a="pen" data-id="${esc(p.id)}" data-n="${esc(p.title)}">Применить</button></div>`).join('')||'<div class="card mu">Пока нет. Предложите штраф, и он станет действующим после согласия</div>');
   h+=`<div class="card"><button data-a="prop">💡 Предложить партнёру</button></div><h2>Список партнёра</h2>`;
-  h+=S.partnerTasks.concat(S.partnerRewards).map(i=>`<div class="card row"><span>${esc(i.icon||'')} ${esc(i.title)}</span><span class="xp">${i.xp||i.cost} XP</span></div>`).join('')||'<div class="card mu">Пусто</div>';
+  h+=S.partnerTasks.map(i=>`<div class="card row"><span>${esc(i.icon||'')} ${esc(i.title)}</span><span class="xp">${i.xp} XP</span></div>`).join('');
+  h+=S.partnerRewards.length?`<h2>🛒 Заказать у партнёра</h2><div class="mu sm" style="margin:-4px 18px 10px">Нажмите на награду, чтобы заказать её за свои XP. Партнёр получит уведомление.</div>`+S.partnerRewards.map(i=>{const can=num(S.me.balance)>=num(i.cost);
+    return `<div class="card row"><span class="grow">${esc(i.icon||'🎁')} ${esc(i.title)}</span><span class="xp">${i.cost} XP</span><button class="${can?'':'g'}" data-a="buyp" data-id="${esc(i.id)}" data-n="${esc(i.title)}" data-c="${i.cost}">Заказать</button></div>`}).join(''):'';
+  if(!S.partnerTasks.length&&!S.partnerRewards.length)h+='<div class="card mu">Пусто</div>';
   return h}
 
 function props(){
@@ -836,8 +839,13 @@ function whFix(){let bulbs='';for(let i=0;i<24;i++){const t=i*15*Math.PI/180;bul
 const dayMsk=()=>new Date(nowS()+3*36e5).toISOString().slice(0,10);
 function whRes(){try{return S.me.wheel_day===dayMsk()&&S.me.wheel_res?JSON.parse(S.me.wheel_res):null}catch(e){return null}}
 function whText(r){if(!r)return'';if(r.kind==='task')return '🎯 '+r.title+' (+'+r.xp+' XP, на 24 часа)';if(r.kind==='q')return '💬 '+r.title+' Вам обоим +'+r.xp+' XP';return '+'+r.xp+' XP'+(r.busy?' (задание отложено: идёт другое)':'')}
+const whLeft=()=>{const n=nowS()+3*36e5;return Math.max(0,(Math.floor(n/864e5)+1)*864e5-n)};
+const whFmt=ms=>{const t=Math.floor(ms/1000),p=x=>String(x).padStart(2,'0');return p(Math.floor(t/3600))+':'+p(Math.floor(t%3600/60))+':'+p(t%60)};
+setInterval(()=>{if(document.hidden)return;const has=document.querySelector('.whtm,#whgo');if(!has)return;
+  if(whRes()){const f=whFmt(whLeft());document.querySelectorAll('.whtm').forEach(e=>e.textContent=f);const g=q('#whgo');if(g&&g.disabled&&!WHBUSY){g.innerHTML='ЧЕРЕЗ<br>'+f;g.style.fontSize='10px';g.style.lineHeight='1.2'}}
+  else if(q('.whpill.dn')||(q('#whgo')&&q('#whgo').disabled&&!WHBUSY)){if(q('#whgo')){const g=q('#whgo');g.disabled=false;g.textContent='КРУТИТЬ';g.style.fontSize=''}else render()}},1000);
 function whPill(){if(PREV)return'';const r=whRes();
-  return r?`<div class="whpill dn" data-a="wheel"><span class="spi">🎡</span><span class="spn"><b>Колесо дня</b><small>Сегодня: ${esc(r.kind==='task'?'задание 🎯':r.kind==='q'?'вопрос дня 💬':'+'+r.xp+' XP')} · завтра снова</small></span></div>`
+  return r?`<div class="whpill dn" data-a="wheel"><span class="spi">🎡</span><span class="spn"><b>Колесо дня</b><small>Сегодня: ${esc(r.kind==='task'?'задание 🎯':r.kind==='q'?'вопрос дня 💬':'+'+r.xp+' XP')} · новое через <span class="whtm">${whFmt(whLeft())}</span></small></span></div>`
    :`<div class="whpill" data-a="wheel"><span class="spi">🎡</span><span class="spn"><b>Колесо дня</b><small>Крутани и получи приз</small></span><span class="spm">›</span></div>`}
 function wheelOpen(){const r=whRes();
   q('#modal').innerHTML=`<div class="ov" onclick="if(event.target===this)H.close()"><div class="card whc"><div class="row"><h3>🎡 Колесо дня</h3><button class="g" data-a="close">✕</button></div>
@@ -1006,6 +1014,7 @@ const H={
   savecat:()=>{const n=q('#c_name').value,c=q('#c_col').value,e=q('#c_ext').value,nu=q('#c_nud').value;act('setCat',{name:n,color:c,extra:e,nudges:nu},'Котик сохранён 🐾',()=>{S.me.cat_name=n;S.me.cat_color=c;S.me.cat_extra=e;S.me.nudges=nu})},
   tab:d=>{tab=d.id;render();scrollTo(0,0)},
   task:d=>act('submitTask',{taskId:d.id},'Отправлено на проверку 💌',()=>{const t=S.tasks.find(x=>String(x.id)===d.id)||{};addReq({type:'task',item_id:d.id,title:t.title,amount:t.xp})}),
+  buyp:d=>{if(num(S.me.balance)<num(d.c))return toast('Не хватает XP: нужно '+d.c);ask('Заказать у партнёра «'+d.n+'» за '+d.c+' XP?',()=>act('buyReward',{rewardId:d.id,fromPartner:true},'Заказ отправлен 🛒',()=>{S.me.balance=num(S.me.balance)-num(d.c);addReq({type:'reward',item_id:d.id,title:d.n,amount:d.c})}))},
   buy:d=>ask('Взять награду «'+d.n+'» за '+d.c+' XP?',()=>act('buyReward',{rewardId:d.id},'Заявка отправлена 🎁',()=>{S.me.balance=num(S.me.balance)-num(d.c);addReq({type:'reward',item_id:d.id,title:d.n,amount:d.c})})),
   ok:d=>act('approveRequest',{requestId:d.id},'Подтверждено ✅',()=>{const r=S.requests.find(x=>String(x.id)===d.id);if(!r)return;if(r.type==='task'){S.partner.balance=num(S.partner.balance)+num(r.amount);S.partner.total_earned=num(S.partner.total_earned)+num(r.amount);r.status='approved'}else r.status='done'}),
   no:d=>ask('Отклонить заявку?',()=>act('rejectRequest',{requestId:d.id},'Отклонено',()=>{const r=S.requests.find(x=>String(x.id)===d.id);if(!r)return;if(r.type==='reward')S.partner.balance=num(S.partner.balance)+num(r.amount);r.status='rejected'})),
